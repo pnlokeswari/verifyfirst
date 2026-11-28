@@ -382,6 +382,7 @@
   <a href="#why" onclick="closeMenu()">ℹ️ About Us</a>
   <a href="#news" onclick="closeMenu()">📰 Nellore News</a>
   <a href="#contact" onclick="closeMenu()">📞 Contact</a>
+  <a href="/homes/post-property.html" onclick="closeMenu()">📋 Post Property FREE</a>
   <a href="https://wa.me/919989224582?text=Hi%2C%20I%20want%20to%20enquire%20about%20property%20in%20Nellore" class="mobile-cta" target="_blank" rel="noopener">💬 WhatsApp: +91 9989224582</a>
 </div>
 
@@ -402,7 +403,7 @@
     <a href="#properties" class="btn-primary">
       🔍 Browse Properties
     </a>
-    <a href="https://wa.me/919989224582?text=Hi%2C%20I%20want%20to%20list%20my%20property%20in%20Nellore%20for%20free" class="btn-outline" target="_blank" rel="noopener">
+    <a href="/homes/post-property.html" class="btn-outline">
       📲 List Your Property FREE
     </a>
   </div>
@@ -460,21 +461,57 @@
   </div>
 </div>
 
+<!-- ===== POST YOUR PROPERTY CTA ===== -->
+<section class="section" style="padding-bottom:0; padding-top:50px; background:var(--gray-bg);">
+  <div style="background:linear-gradient(135deg,#004274,#006bb3);border-radius:16px;padding:2rem 2.5rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;">
+    <div>
+      <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.3rem;color:#fff;margin-bottom:0.4rem;">🏠 Own a Property in Nellore? List it FREE!</h3>
+      <p style="color:rgba(255,255,255,0.75);font-size:0.9rem;">Post your plot, flat, villa or commercial space. Buyers &amp; tenants contact you <strong style="color:#fff">directly on your WhatsApp</strong> — zero brokerage, zero fee, forever free.</p>
+    </div>
+    <a href="/homes/post-property.html" style="background:#fff;color:#004274;padding:0.9rem 2rem;border-radius:8px;font-weight:700;font-size:0.95rem;white-space:nowrap;transition:all 0.2s;display:inline-block;flex-shrink:0;">📋 Post Property FREE →</a>
+  </div>
+</section>
+
 <!-- ===== FEATURED PROPERTIES ===== -->
 <section class="section" id="properties">
   <div class="section-header">
     <div>
-      <h2 class="section-title">Featured Properties for Sale</h2>
+      <h2 class="section-title">Properties for Sale in Nellore</h2>
       <p class="section-sub">
-        Handpicked genuine listings from verified owners &amp; developers
-        <span class="telugu">· నెల్లూరులో అత్యుత్తమ ప్రాపర్టీలు</span>
+        Genuine listings from verified owners, agents &amp; developers · <strong>Enquire directly on owner's WhatsApp</strong>
+        <span class="telugu"> · నెల్లూరులో అత్యుత్తమ ప్రాపర్టీలు</span>
       </p>
     </div>
-    <a href="https://wa.me/919989224582?text=Hi%2C%20please%20send%20me%20all%20available%20properties%20in%20Nellore" class="view-all" target="_blank" rel="noopener">View All →</a>
+    <a href="/homes/post-property.html" class="view-all">+ Add Your Property</a>
+  </div>
+
+  <!-- How it works strip -->
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2rem;background:rgba(0,174,255,0.06);border:1.5px solid rgba(0,174,255,0.2);border-radius:12px;padding:1.2rem;">
+    <div style="text-align:center;">
+      <div style="font-size:1.6rem;margin-bottom:0.3rem;">📋</div>
+      <div style="font-size:0.82rem;font-weight:700;color:var(--blue);">Owner Lists FREE</div>
+      <div style="font-size:0.76rem;color:var(--text-muted);">Post property with WhatsApp number</div>
+    </div>
+    <div style="text-align:center;">
+      <div style="font-size:1.6rem;margin-bottom:0.3rem;">🔍</div>
+      <div style="font-size:0.82rem;font-weight:700;color:var(--blue);">Buyer Discovers</div>
+      <div style="font-size:0.76rem;color:var(--text-muted);">Browse listings on this page</div>
+    </div>
+    <div style="text-align:center;">
+      <div style="font-size:1.6rem;margin-bottom:0.3rem;">💬</div>
+      <div style="font-size:0.82rem;font-weight:700;color:var(--blue);">Direct WhatsApp Contact</div>
+      <div style="font-size:0.76rem;color:var(--text-muted);">Buyer contacts owner directly — no middleman</div>
+    </div>
+  </div>
+
+  <!-- Dynamic listings from Google Sheet (auto-loads when GAS is connected) -->
+  <div id="dynamic-listings-wrap" style="display:none;">
+    <h3 style="font-size:1rem;font-weight:700;color:var(--blue);margin-bottom:1rem;">📌 Latest Owner / Agent Listings</h3>
+    <div id="dynamic-grid" class="cards-grid"></div>
   </div>
 
   <!-- Filter Tabs -->
-  <div class="filter-tabs">
+  <div class="filter-tabs" style="margin-top:1.5rem;">
     <button class="filter-tab active" onclick="filterCards('all',this)">All</button>
     <button class="filter-tab" onclick="filterCards('plot',this)">Plots</button>
     <button class="filter-tab" onclick="filterCards('flat',this)">Flats / Apartments</button>
@@ -1014,7 +1051,7 @@
   function filterCards(type, btn) {
     document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
     btn.classList.add('active');
-    document.querySelectorAll('#prop-grid .prop-card').forEach(card => {
+    document.querySelectorAll('#prop-grid .prop-card, #dynamic-grid .prop-card').forEach(card => {
       card.style.display = (type === 'all' || card.dataset.type === type) ? 'block' : 'none';
     });
   }
@@ -1040,11 +1077,94 @@ Message: ${f.message.value || 'No additional message'}`;
     window.open('https://wa.me/919989224582?text=' + encodeURIComponent(msg), '_blank');
   }
 
-  // WA enquiry from card button
-  function waEnquiry(propertyName) {
-    const msg = `Hi, I am interested in: ${propertyName}. Please share more details, photos and price.`;
-    window.open('https://wa.me/919989224582?text=' + encodeURIComponent(msg), '_blank');
+  // WA enquiry from card button (connects directly to owner/agent WhatsApp)
+  function waEnquiry(propertyName, ownerWa) {
+    const cleanPhone = String(ownerWa || '9989224582').replace(/\D/g, '').slice(-10);
+    const msg = `Hi, I saw your property "${propertyName}" on Nellore Properties (verifyfirst.co.in/homes). Please share more details, photos and price.`;
+    window.open('https://wa.me/91' + cleanPhone + '?text=' + encodeURIComponent(msg), '_blank');
   }
+
+  // Dynamic listings loader from Google Apps Script
+  const GAS_LISTINGS_URL = 'https://script.google.com/macros/s/PLACEHOLDER_GAS_URL/exec';
+
+  function mapPropType(pt) {
+    const v = String(pt || '').toLowerCase();
+    if (v.includes('plot') || v.includes('agri')) return 'plot';
+    if (v.includes('flat') || v.includes('apartment')) return 'flat';
+    if (v.includes('villa') || v.includes('house')) return 'villa';
+    if (v.includes('shop') || v.includes('office') || v.includes('godown') || v.includes('commercial')) return 'commercial';
+    return 'plot';
+  }
+
+  function escapeHtml(str) {
+    return String(str || '').replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+  }
+
+  async function loadDynamicListings() {
+    if (GAS_LISTINGS_URL.includes('PLACEHOLDER')) return;
+    try {
+      const res = await fetch(GAS_LISTINGS_URL);
+      const data = await res.json();
+      if (!data.success || !Array.isArray(data.listings) || data.listings.length === 0) return;
+
+      const wrap = document.getElementById('dynamic-listings-wrap');
+      const grid = document.getElementById('dynamic-grid');
+      if (!wrap || !grid) return;
+
+      grid.innerHTML = data.listings.map(item => {
+        const typeKey = mapPropType(item['Property Type']);
+        const waNum = String(item['WhatsApp Number'] || '9989224582').replace(/\D/g, '').slice(-10);
+        const title = escapeHtml(item['Title']);
+        const ownerName = escapeHtml(item['Owner Name'] || 'Owner');
+        const ownerType = escapeHtml(item['Owner Type'] || 'Owner');
+        const price = escapeHtml(item['Price'] || 'Price on Request');
+        const area = escapeHtml(item['Area / Locality'] || '');
+        const city = escapeHtml(item['City'] || 'Nellore');
+        const listingFor = escapeHtml(item['Listing For'] || 'Sale').toUpperCase();
+        const propType = escapeHtml(item['Property Type'] || 'Property');
+        const status = escapeHtml(item['Status'] || '');
+        const bhk = escapeHtml(item['BHK'] || '');
+        const sqft = escapeHtml(item['Size Sq Ft'] || '');
+        const ankana = escapeHtml(item['Size Ankanams'] || '');
+
+        const firstPhoto = String(item['Photo Links'] || '').split(/\r?\n/).find(u => u.trim().startsWith('http'));
+        const imgUrl = firstPhoto ? firstPhoto.trim() : 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&q=80';
+        const waMsg = encodeURIComponent(`Hi ${item['Owner Name'] || ''}, I saw your property "${item['Title']}" on Nellore Properties (verifyfirst.co.in/homes). Please share more details.`);
+
+        return `
+          <div class="prop-card" data-type="${typeKey}">
+            <div class="card-img">
+              <img src="${escapeHtml(imgUrl)}" alt="${title}" loading="lazy" />
+              <div class="card-badges">
+                <span class="badge badge-green">VERIFIED</span>
+                <span class="badge badge-dark">${listingFor}</span>
+                ${status ? `<span class="badge badge-dark">${status.toUpperCase()}</span>` : ''}
+              </div>
+              <div class="card-price">${price}</div>
+            </div>
+            <div class="card-body">
+              <div class="card-title">${title}</div>
+              <div class="card-loc">📍 ${area ? area + ', ' : ''}${city}</div>
+              <div class="card-specs">
+                ${bhk ? `<span class="card-spec">🛏 ${bhk}</span>` : ''}
+                ${sqft ? `<span class="card-spec">📐 ${sqft} Sq Ft</span>` : ''}
+                ${ankana ? `<span class="card-spec">📏 ${ankana} Ankanams</span>` : ''}
+              </div>
+              <div class="card-type">${propType} · Listed by ${ownerType} (${ownerName})</div>
+              <a href="https://wa.me/91${waNum}?text=${waMsg}" class="card-wa-btn" target="_blank" rel="noopener">
+                💬 WhatsApp ${ownerType} Directly
+              </a>
+            </div>
+          </div>`;
+      }).join('');
+
+      wrap.style.display = 'block';
+    } catch (err) {
+      console.warn('Could not load dynamic listings:', err);
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', loadDynamicListings);
 </script>
 
 </body>
