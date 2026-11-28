@@ -46,6 +46,14 @@
     .photo-hint{background:rgba(0,174,255,0.07);border:1.5px dashed rgba(0,174,255,0.4);border-radius:8px;padding:1.2rem;text-align:center;font-size:0.85rem;color:var(--muted);cursor:pointer;transition:all 0.2s}
     .photo-hint:hover{background:rgba(0,174,255,0.12)}
     .photo-hint strong{display:block;color:var(--cyan);margin-bottom:0.3rem;font-size:1rem}
+    .upload-dropzone{border:2px dashed var(--cyan);background:rgba(0,174,255,0.04);border-radius:10px;padding:1.6rem 1rem;text-align:center;cursor:pointer;transition:all 0.2s;margin-bottom:1rem}
+    .upload-dropzone:hover{background:rgba(0,174,255,0.1)}
+    .upload-dropzone strong{display:block;color:var(--blue);font-size:1rem;margin-bottom:0.3rem}
+    .upload-dropzone span{font-size:0.8rem;color:var(--muted)}
+    .photo-previews{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:0.7rem;margin-bottom:1rem}
+    .preview-item{position:relative;height:90px;border-radius:8px;overflow:hidden;border:1px solid var(--border);background:#f0f2f5}
+    .preview-item img{width:100%;height:100%;object-fit:cover}
+    .preview-remove{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,0.7);color:#fff;border:none;font-size:0.75rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
 
     /* WhatsApp highlight */
     .wa-highlight{background:linear-gradient(135deg,rgba(37,211,102,0.08),rgba(37,211,102,0.14));border:1.5px solid rgba(37,211,102,0.4);border-radius:10px;padding:1rem 1.2rem;margin-bottom:1rem}
@@ -286,17 +294,25 @@
     <div class="form-card" id="sec-photos">
       <span class="section-label">📸 Property Photos</span>
 
+      <div class="upload-dropzone" onclick="document.getElementById('photo_files').click()">
+        <strong>📤 Tap Here to Upload Property Photos (Up to 5 Photos)</strong>
+        <span>Select JPG / PNG / WebP from your phone or computer — auto-optimized for fast upload</span>
+        <input type="file" id="photo_files" accept="image/*" multiple style="display:none" onchange="handlePhotoSelect(this.files)" />
+      </div>
+
+      <div class="photo-previews" id="photo-previews"></div>
+
       <div class="form-grid single">
         <div class="field">
-          <label for="photo_links">Photo Links (Google Drive / Google Photos / WhatsApp)</label>
-          <textarea id="photo_links" name="photo_links" placeholder="Paste photo links here, one per line.&#10;e.g. https://drive.google.com/file/d/...&#10;OR simply WhatsApp your photos to +91 9989224582 after submitting — we'll add them." style="min-height:80px;"></textarea>
-          <span class="hint">💡 Listings with photos get 5× more enquiries. WhatsApp photos to us after submitting.</span>
+          <label for="photo_links">Or Paste Photo Links (Optional — Google Drive / Google Photos)</label>
+          <textarea id="photo_links" name="photo_links" placeholder="Paste photo links here, one per line (optional)&#10;e.g. https://drive.google.com/file/d/..." style="min-height:70px;"></textarea>
+          <span class="hint">💡 Listings with photos get 5× more enquiries.</span>
         </div>
       </div>
 
-      <div class="photo-hint" onclick="document.getElementById('photo_links').focus()">
-        <strong>📲 Easy Option: WhatsApp Your Photos</strong>
-        After submitting this form, WhatsApp your property photos to <strong>+91 9989224582</strong> with your name. We'll add them to your listing within 24 hours — FREE.
+      <div class="photo-hint" onclick="window.open('https://wa.me/919989224582?text=' + encodeURIComponent('Hi, I am sending my property photos for Nellore Properties.'), '_blank')">
+        <strong>📲 Or Send Photos via WhatsApp (+91 9989224582)</strong>
+        Prefer WhatsApp? Tap here or message your photos to <strong>+91 9989224582</strong> with your name — we'll attach them FREE.
       </div>
     </div>
 
@@ -379,6 +395,64 @@
     );
   }
 
+  // Client-side photo compression & preview (max 5 photos, 1200px JPEG)
+  let uploadedPhotos = [];
+
+  function compressImage(file) {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 1200;
+          const scale = img.width > maxW ? (maxW / img.width) : 1;
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+          resolve({
+            name: (file.name || 'photo.jpg').replace(/\.[^.]+$/, '') + '.jpg',
+            mimeType: 'image/jpeg',
+            data: dataUrl.split(',')[1],
+            previewUrl: dataUrl
+          });
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function handlePhotoSelect(files) {
+    const remaining = 5 - uploadedPhotos.length;
+    if (remaining <= 0) { alert('Maximum 5 photos allowed per listing.'); return; }
+    const selected = Array.from(files).slice(0, remaining);
+    for (const file of selected) {
+      if (!file.type.startsWith('image/')) continue;
+      const compressed = await compressImage(file);
+      uploadedPhotos.push(compressed);
+    }
+    renderPhotoPreviews();
+    document.getElementById('photo_files').value = '';
+  }
+
+  function removePhoto(index) {
+    uploadedPhotos.splice(index, 1);
+    renderPhotoPreviews();
+  }
+
+  function renderPhotoPreviews() {
+    const container = document.getElementById('photo-previews');
+    container.innerHTML = uploadedPhotos.map((p, i) => `
+      <div class="preview-item">
+        <img src="${p.previewUrl}" alt="Property photo ${i + 1}" />
+        <button type="button" class="preview-remove" onclick="removePhoto(${i})" title="Remove">✕</button>
+      </div>
+    `).join('');
+  }
+
   function getFormData() {
     const f = document.getElementById('listingForm');
     return {
@@ -399,6 +473,7 @@
       status: f.status ? f.status.value : '',
       description: f.description.value.trim(),
       photo_links: f.photo_links.value.trim(),
+      photos_base64: uploadedPhotos.map(p => ({ name: p.name, mimeType: p.mimeType, data: p.data })),
       submitted_at: new Date().toLocaleString('en-IN', {timeZone:'Asia/Kolkata'})
     };
   }
@@ -462,7 +537,7 @@ ${d.status ? '🏗 Status: ' + d.status : ''}
 📝 Description:
 ${d.description}
 
-${d.photo_links ? '🔗 Photos: ' + d.photo_links : '📸 Photos: To be sent separately'}
+${d.photo_links ? '🔗 Photos: ' + d.photo_links : (d.photos_base64 && d.photos_base64.length ? '📸 Photos: ' + d.photos_base64.length + ' photo(s) uploaded on website' : '📸 Photos: To be sent via WhatsApp')}
 
 📅 Submitted: ${d.submitted_at}`;
   }
