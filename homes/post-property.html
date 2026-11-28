@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>List Your Property FREE – Nellore Properties</title>
+  <meta name="description" content="List your plot, flat, villa or commercial property in Nellore for FREE. Connect directly with buyers and tenants on WhatsApp. Zero brokerage, zero fee." />
+  <link rel="canonical" href="https://verifyfirst.co.in/homes/post-property.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --blue:#004274; --cyan:#00AEFF; --green:#77C720; --gray:#F7F8F9; --border:#DCE0E0; --text:#333; --muted:#717F7F; }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Roboto',sans-serif;color:var(--text);background:var(--gray);min-height:100vh}
+    a{text-decoration:none;color:inherit}
+
+    /* Header */
+    header{background:var(--blue);padding:1rem 5%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,0.2)}
+    .logo{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.3rem;font-weight:700;color:#fff}.logo span{color:var(--cyan)}
+    .back-btn{color:rgba(255,255,255,0.8);font-size:0.85rem;display:flex;align-items:center;gap:0.4rem;border:1px solid rgba(255,255,255,0.3);padding:0.4rem 0.9rem;border-radius:20px;transition:all 0.2s}
+    .back-btn:hover{background:rgba(255,255,255,0.15);color:#fff}
+
+    /* Hero strip */
+    .page-hero{background:linear-gradient(135deg,var(--blue),#006bb3);padding:3rem 5%;text-align:center;color:#fff}
+    .page-hero h1{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(1.5rem,4vw,2.5rem);font-weight:700;margin-bottom:0.7rem}
+    .page-hero p{color:rgba(255,255,255,0.8);font-size:1rem;max-width:600px;margin:0 auto 1.5rem}
+    .pills{display:flex;justify-content:center;gap:0.7rem;flex-wrap:wrap}
+    .pill{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:#fff;padding:0.35rem 1rem;border-radius:20px;font-size:0.82rem;font-weight:500}
+
+    /* Form container */
+    .form-wrap{max-width:780px;margin:2.5rem auto;padding:0 1.5rem 3rem}
+    .form-card{background:#fff;border-radius:16px;box-shadow:0 4px 24px rgba(0,0,0,0.08);padding:2.5rem;margin-bottom:1.5rem}
+    .section-label{font-family:'Plus Jakarta Sans',sans-serif;font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--cyan);border-bottom:2px solid var(--cyan);padding-bottom:0.4rem;margin-bottom:1.5rem;display:inline-block}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+    .form-grid.single{grid-template-columns:1fr}
+    .field{display:flex;flex-direction:column;gap:0.4rem}
+    label{font-size:0.85rem;font-weight:600;color:var(--blue)}
+    label .req{color:#e53e3e;margin-left:2px}
+    input,select,textarea{padding:0.75rem 1rem;border:1.5px solid var(--border);border-radius:8px;font-size:0.9rem;font-family:'Roboto',sans-serif;color:var(--text);transition:border-color 0.2s;background:#fafafa;width:100%}
+    input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cyan);background:#fff}
+    input.error,select.error,textarea.error{border-color:#e53e3e}
+    textarea{min-height:100px;resize:vertical}
+    .hint{font-size:0.75rem;color:var(--muted);margin-top:0.2rem}
+
+    /* Photo upload hint */
+    .photo-hint{background:rgba(0,174,255,0.07);border:1.5px dashed rgba(0,174,255,0.4);border-radius:8px;padding:1.2rem;text-align:center;font-size:0.85rem;color:var(--muted);cursor:pointer;transition:all 0.2s}
+    .photo-hint:hover{background:rgba(0,174,255,0.12)}
+    .photo-hint strong{display:block;color:var(--cyan);margin-bottom:0.3rem;font-size:1rem}
+
+    /* WhatsApp highlight */
+    .wa-highlight{background:linear-gradient(135deg,rgba(37,211,102,0.08),rgba(37,211,102,0.14));border:1.5px solid rgba(37,211,102,0.4);border-radius:10px;padding:1rem 1.2rem;margin-bottom:1rem}
+    .wa-highlight h4{color:#1a7a3e;font-size:0.9rem;font-weight:700;display:flex;align-items:center;gap:0.5rem;margin-bottom:0.3rem}
+    .wa-highlight p{font-size:0.82rem;color:#2d6a4f}
+
+    /* Terms */
+    .terms-box{font-size:0.82rem;color:var(--muted);display:flex;align-items:flex-start;gap:0.6rem;margin-bottom:1.5rem}
+    .terms-box input[type=checkbox]{width:18px;height:18px;margin-top:1px;accent-color:var(--cyan);flex-shrink:0}
+
+    /* Submit */
+    .submit-btn{width:100%;background:var(--cyan);color:#fff;padding:1rem;border:none;border-radius:10px;font-weight:700;font-size:1.05rem;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:0.5rem}
+    .submit-btn:hover{background:#008fd4;transform:translateY(-1px)}
+    .submit-btn:disabled{opacity:0.6;cursor:not-allowed;transform:none}
+    .or-divider{text-align:center;margin:1.2rem 0;color:var(--muted);font-size:0.85rem;position:relative}
+    .or-divider::before,.or-divider::after{content:'';position:absolute;top:50%;width:42%;height:1px;background:var(--border)}
+    .or-divider::before{left:0}.or-divider::after{right:0}
+    .wa-submit{width:100%;background:#25D366;color:#fff;padding:1rem;border:none;border-radius:10px;font-weight:700;font-size:1rem;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:0.5rem}
+    .wa-submit:hover{background:#1aaa52}
+
+    /* Success state */
+    .success-screen{display:none;text-align:center;padding:3rem 1rem}
+    .success-screen .icon{font-size:4rem;margin-bottom:1rem}
+    .success-screen h2{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.8rem;color:var(--blue);margin-bottom:0.8rem}
+    .success-screen p{color:var(--muted);max-width:450px;margin:0 auto 1.5rem}
+    .success-btn{display:inline-block;background:var(--cyan);color:#fff;padding:0.8rem 2rem;border-radius:8px;font-weight:700;margin:0.4rem}
+    .success-btn.outline{background:transparent;border:2px solid var(--cyan);color:var(--cyan)}
+
+    /* Steps indicator */
+    .steps-bar{display:flex;gap:0;margin-bottom:2rem;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+    .step{flex:1;padding:0.9rem 0.5rem;text-align:center;background:#fff;font-size:0.78rem;font-weight:600;color:var(--muted);border-right:1px solid var(--border);transition:all 0.3s;cursor:pointer}
+    .step:last-child{border-right:none}
+    .step.active{background:var(--blue);color:#fff}
+    .step.done{background:var(--cyan);color:#fff}
+    .step-num{display:block;font-size:1.2rem;margin-bottom:0.2rem}
+
+    @media(max-width:600px){
+      .form-grid{grid-template-columns:1fr}
+      .form-card{padding:1.5rem}
+      .steps-bar{flex-wrap:wrap}
+      .step{flex:1 1 50%}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <a href="/homes/" class="logo">Nellore<span>Properties</span></a>
+  <a href="/homes/" class="back-btn">← Back to Listings</a>
+</header>
+
+<div class="page-hero">
+  <h1>List Your Property — 100% FREE</h1>
+  <p>Reach thousands of genuine buyers &amp; tenants in Nellore. Post for free, get contacted directly on WhatsApp — no brokerage, no login needed.</p>
+  <div class="pills">
+    <span class="pill">✅ Zero Listing Fee</span>
+    <span class="pill">💬 Direct WhatsApp Leads</span>
+    <span class="pill">🏠 For Owners &amp; Agents</span>
+    <span class="pill">📲 Listed in 24 Hours</span>
+  </div>
+</div>
+
+<div class="form-wrap">
+
+  <!-- Step indicator -->
+  <div class="steps-bar">
+    <div class="step done" id="step1-tab"><span class="step-num">✓</span>Your Details</div>
+    <div class="step active" id="step2-tab"><span class="step-num">2</span>Property Info</div>
+    <div class="step" id="step3-tab"><span class="step-num">3</span>Photos &amp; Review</div>
+  </div>
+
+  <!-- FORM -->
+  <form id="listingForm" onsubmit="handleSubmit(event)" novalidate>
+
+    <!-- Section 1: Contact Info -->
+    <div class="form-card" id="sec-contact">
+      <span class="section-label">📞 Your Contact Details (Visible to Enquirers)</span>
+
+      <div class="wa-highlight">
+        <h4>💬 WhatsApp is How Buyers Will Contact You</h4>
+        <p>Enquirers will click a "Contact on WhatsApp" button that opens your WhatsApp directly. Make sure your WhatsApp number is active and correct.</p>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="owner_name">Your Name <span class="req">*</span></label>
+          <input type="text" id="owner_name" name="owner_name" placeholder="e.g. Ramesh Kumar" required />
+        </div>
+        <div class="field">
+          <label for="owner_type">You Are <span class="req">*</span></label>
+          <select id="owner_type" name="owner_type" required>
+            <option value="">Select...</option>
+            <option value="Owner">🏠 Property Owner</option>
+            <option value="Agent">👔 Real Estate Agent / Broker</option>
+            <option value="Developer">🏗 Developer / Builder</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="wa_number">WhatsApp Number <span class="req">*</span></label>
+          <input type="tel" id="wa_number" name="wa_number" placeholder="e.g. 9989224582" required maxlength="10" pattern="[6-9][0-9]{9}" />
+          <span class="hint">10-digit Indian mobile number. Buyers will WhatsApp this number directly.</span>
+        </div>
+        <div class="field">
+          <label for="alt_phone">Alternate Phone (optional)</label>
+          <input type="tel" id="alt_phone" name="alt_phone" placeholder="e.g. 9876543210" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 2: Property Details -->
+    <div class="form-card" id="sec-property">
+      <span class="section-label">🏠 Property Details</span>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="prop_type">Property Type <span class="req">*</span></label>
+          <select id="prop_type" name="prop_type" required onchange="toggleFields()">
+            <option value="">Select type...</option>
+            <optgroup label="Residential">
+              <option value="Plot">Plot / Open Site</option>
+              <option value="Apartment">Apartment / Flat</option>
+              <option value="Villa">Independent House / Villa</option>
+            </optgroup>
+            <optgroup label="Commercial">
+              <option value="Shop">Shop / Retail Space</option>
+              <option value="Office">Office Space</option>
+              <option value="Godown">Godown / Warehouse</option>
+            </optgroup>
+            <optgroup label="Agriculture">
+              <option value="AgriLand">Agricultural Land</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="field">
+          <label for="listing_type">Listing For <span class="req">*</span></label>
+          <select id="listing_type" name="listing_type" required>
+            <option value="">Select...</option>
+            <option value="Sale">🏷 Sale (Buy)</option>
+            <option value="Rent">🔑 Rent / Lease</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="title">Property Title <span class="req">*</span></label>
+          <input type="text" id="title" name="title" placeholder="e.g. 3BHK Flat near Bus Stand, Nellore" required />
+          <span class="hint">Be specific — good titles get more enquiries</span>
+        </div>
+        <div class="field">
+          <label for="price">Price <span class="req">*</span></label>
+          <input type="text" id="price" name="price" placeholder="e.g. ₹35,00,000 or ₹8,000/month" required />
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="city">City / Town <span class="req">*</span></label>
+          <select id="city" name="city" required>
+            <option value="">Select city...</option>
+            <option>Nellore</option>
+            <option>Gudur</option>
+            <option>Kavali</option>
+            <option>Kovur</option>
+            <option>Manubolu</option>
+            <option>Venkatachalam</option>
+            <option>Dhanalakshmipuram</option>
+            <option>Other (Nellore District)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="area_locality">Locality / Area <span class="req">*</span></label>
+          <input type="text" id="area_locality" name="area_locality" placeholder="e.g. Ashok Nagar, MS Nagar..." required />
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="size_sqft">Size (Sq Ft)</label>
+          <input type="number" id="size_sqft" name="size_sqft" placeholder="e.g. 1200" min="1" />
+        </div>
+        <div class="field" id="ankana-field">
+          <label for="size_ankana">Size (Ankanams) — for Plots</label>
+          <input type="number" id="size_ankana" name="size_ankana" placeholder="e.g. 25" min="1" />
+          <span class="hint">1 Ankana = 72 Sq Ft</span>
+        </div>
+      </div>
+
+      <!-- BHK field — shown for Flat/Villa -->
+      <div class="form-grid" id="bhk-row" style="display:none">
+        <div class="field">
+          <label for="bhk">BHK Configuration</label>
+          <select id="bhk" name="bhk">
+            <option value="">Select...</option>
+            <option>1 BHK</option>
+            <option>2 BHK</option>
+            <option>3 BHK</option>
+            <option>4 BHK</option>
+            <option>5 BHK+</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="status">Property Status</label>
+          <select id="status" name="status">
+            <option value="">Select...</option>
+            <option>Ready to Move</option>
+            <option>Under Construction</option>
+            <option>New Launch</option>
+            <option>Resale</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-grid single">
+        <div class="field">
+          <label for="description">Property Description <span class="req">*</span></label>
+          <textarea id="description" name="description" placeholder="Describe your property — nearby landmarks, amenities, road access, water/electricity, special features, loan eligible, etc." required></textarea>
+          <span class="hint">More detail = more genuine enquiries</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 3: Photos -->
+    <div class="form-card" id="sec-photos">
+      <span class="section-label">📸 Property Photos</span>
+
+      <div class="form-grid single">
+        <div class="field">
+          <label for="photo_links">Photo Links (Google Drive / Google Photos / WhatsApp)</label>
+          <textarea id="photo_links" name="photo_links" placeholder="Paste photo links here, one per line.&#10;e.g. https://drive.google.com/file/d/...&#10;OR simply WhatsApp your photos to +91 9989224582 after submitting — we'll add them." style="min-height:80px;"></textarea>
+          <span class="hint">💡 Listings with photos get 5× more enquiries. WhatsApp photos to us after submitting.</span>
+        </div>
+      </div>
+
+      <div class="photo-hint" onclick="document.getElementById('photo_links').focus()">
+        <strong>📲 Easy Option: WhatsApp Your Photos</strong>
+        After submitting this form, WhatsApp your property photos to <strong>+91 9989224582</strong> with your name. We'll add them to your listing within 24 hours — FREE.
+      </div>
+    </div>
+
+    <!-- Terms + Submit -->
+    <div class="form-card">
+      <div class="terms-box">
+        <input type="checkbox" id="terms" required />
+        <label for="terms" style="font-weight:400;color:var(--muted);cursor:pointer">
+          I confirm this is a genuine property and I am the owner / authorised agent. I agree that buyers will contact me directly on WhatsApp. Nellore Properties may verify and approve listing within 24 hours. This service is <strong>completely free</strong>.
+        </label>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submit-btn">
+        🚀 Submit Property Listing — FREE
+      </button>
+
+      <div class="or-divider">OR submit instantly via WhatsApp</div>
+
+      <button type="button" class="wa-submit" onclick="submitViaWhatsApp()">
+        💬 Submit via WhatsApp (Instant)
+      </button>
+      <p style="text-align:center;font-size:0.78rem;color:var(--muted);margin-top:0.8rem">Your listing will go live within 24 hours after a quick review.</p>
+    </div>
+  </form>
+
+  <!-- Success Screen -->
+  <div class="success-screen" id="success-screen">
+    <div class="icon">🎉</div>
+    <h2>Listing Submitted!</h2>
+    <p>Thank you! Your property has been received. It will be reviewed and published within <strong>24 hours</strong>.<br><br>WhatsApp your property photos to <strong>+91 9989224582</strong> to make your listing stand out!</p>
+    <a href="https://wa.me/919989224582?text=Hi%2C%20I%20just%20submitted%20a%20property%20listing%20on%20Nellore%20Properties.%20Here%20are%20my%20photos." class="success-btn" target="_blank" rel="noopener">📸 Send Photos on WhatsApp</a>
+    <a href="/homes/" class="success-btn outline">← Back to Listings</a>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<div style="background:var(--blue);color:rgba(255,255,255,0.6);text-align:center;padding:1.2rem;font-size:0.82rem;">
+  © 2026 Nellore Properties · A VerifyFirst Initiative · Free for Owners, Agents &amp; Buyers
+</div>
+
+<script>
+  // Apps Script endpoint for form submission
+  const GAS_URL = 'https://script.google.com/macros/s/PLACEHOLDER_GAS_URL/exec';
+
+  function toggleFields() {
+    const type = document.getElementById('prop_type').value;
+    const bhkRow = document.getElementById('bhk-row');
+    bhkRow.style.display = (type === 'Apartment' || type === 'Villa') ? 'grid' : 'none';
+  }
+
+  function getFormData() {
+    const f = document.getElementById('listingForm');
+    return {
+      owner_name: f.owner_name.value.trim(),
+      owner_type: f.owner_type.value,
+      wa_number: f.wa_number.value.trim(),
+      alt_phone: f.alt_phone.value.trim(),
+      prop_type: f.prop_type.value,
+      listing_type: f.listing_type.value,
+      title: f.title.value.trim(),
+      price: f.price.value.trim(),
+      city: f.city.value,
+      area_locality: f.area_locality.value.trim(),
+      size_sqft: f.size_sqft.value,
+      size_ankana: f.size_ankana.value,
+      bhk: f.bhk ? f.bhk.value : '',
+      status: f.status ? f.status.value : '',
+      description: f.description.value.trim(),
+      photo_links: f.photo_links.value.trim(),
+      submitted_at: new Date().toLocaleString('en-IN', {timeZone:'Asia/Kolkata'})
+    };
+  }
+
+  function validateForm() {
+    const required = ['owner_name','owner_type','wa_number','prop_type','listing_type','title','price','city','area_locality','description'];
+    let valid = true;
+    required.forEach(id => {
+      const el = document.getElementById(id);
+      if (!el.value.trim()) { el.classList.add('error'); valid = false; }
+      else { el.classList.remove('error'); }
+    });
+    if (!document.getElementById('terms').checked) {
+      alert('Please agree to the terms before submitting.');
+      valid = false;
+    }
+    return valid;
+  }
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    if (!validateForm()) return;
+
+    const btn = document.getElementById('submit-btn');
+    btn.disabled = true;
+    btn.textContent = '⏳ Submitting...';
+
+    const data = getFormData();
+
+    try {
+      // Try GAS endpoint first
+      if (!GAS_URL.includes('PLACEHOLDER')) {
+        await fetch(GAS_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify(data) });
+      }
+    } catch(err) { /* fallback to WhatsApp */ }
+
+    // Always also send via WhatsApp for reliability
+    const msg = buildWhatsAppMsg(data);
+    setTimeout(() => { window.open('https://wa.me/919989224582?text=' + encodeURIComponent(msg), '_blank'); }, 500);
+
+    // Show success
+    document.getElementById('listingForm').style.display = 'none';
+    document.getElementById('success-screen').style.display = 'block';
+  }
+
+  function buildWhatsAppMsg(d) {
+    return `🏠 NEW PROPERTY LISTING — Nellore Properties
+
+👤 ${d.owner_type}: ${d.owner_name}
+📞 WhatsApp: ${d.wa_number}${d.alt_phone ? ' / ' + d.alt_phone : ''}
+
+🏷 Title: ${d.title}
+📂 Type: ${d.prop_type} — ${d.listing_type}
+💰 Price: ${d.price}
+📍 Location: ${d.area_locality}, ${d.city}
+📐 Size: ${d.size_sqft ? d.size_sqft + ' Sq Ft' : ''}${d.size_ankana ? ' / ' + d.size_ankana + ' Ankanams' : ''}
+${d.bhk ? '🛏 BHK: ' + d.bhk : ''}
+${d.status ? '🏗 Status: ' + d.status : ''}
+
+📝 Description:
+${d.description}
+
+${d.photo_links ? '🔗 Photos: ' + d.photo_links : '📸 Photos: To be sent separately'}
+
+📅 Submitted: ${d.submitted_at}`;
+  }
+
+  function submitViaWhatsApp() {
+    if (!validateForm()) return;
+    const data = getFormData();
+    const msg = buildWhatsAppMsg(data);
+    window.open('https://wa.me/919989224582?text=' + encodeURIComponent(msg), '_blank');
+    document.getElementById('listingForm').style.display = 'none';
+    document.getElementById('success-screen').style.display = 'block';
+  }
+</script>
+</body>
+</html>
