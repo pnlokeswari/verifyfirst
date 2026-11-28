@@ -208,6 +208,10 @@
     .card-type { font-size: 0.75rem; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 0.6rem; }
     .card-wa-btn { display: flex; align-items: center; justify-content: center; gap: 0.4rem; background: #25D366; color: #fff; padding: 0.6rem; border-radius: 6px; font-weight: 700; font-size: 0.85rem; margin-top: 0.8rem; transition: background 0.2s; }
     .card-wa-btn:hover { background: #1aaa52; }
+    .card-cta-row { display: flex; gap: 0.5rem; margin-top: 0.8rem; }
+    .card-cta-row .card-wa-btn { flex: 1; margin-top: 0; }
+    .card-map-btn { display: flex; align-items: center; justify-content: center; gap: 0.3rem; background: var(--blue); color: #fff; padding: 0.6rem 0.9rem; border-radius: 6px; font-weight: 700; font-size: 0.85rem; transition: background 0.2s; white-space: nowrap; }
+    .card-map-btn:hover { background: var(--cyan); }
 
     /* ===== FILTER TABS ===== */
     .filter-tabs { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 2rem; }
@@ -1136,6 +1140,19 @@ Message: ${f.message.value || 'No additional message'}`;
         const imgUrl = firstPhoto ? firstPhoto.trim() : 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&q=80';
         const waMsg = encodeURIComponent(`Hi ${item['Owner Name'] || ''}, I saw your property "${item['Title']}" on Nellore Properties (verifyfirst.co.in/homes). Please share more details.`);
 
+        const rawMap = String(item['Map Link'] || '').trim();
+        let mapUrl = '';
+        let hasExactPin = false;
+        if (rawMap.startsWith('http')) {
+          mapUrl = rawMap;
+          hasExactPin = true;
+        } else if (/^-?\d+(\.\d+)?\s*,\s*-?\d+(\.\d+)?$/.test(rawMap)) {
+          mapUrl = 'https://www.google.com/maps?q=' + encodeURIComponent(rawMap.replace(/\s+/g, ''));
+          hasExactPin = true;
+        } else {
+          mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${item['Area / Locality'] || ''}, ${item['City'] || 'Nellore'}, Andhra Pradesh`);
+        }
+
         return `
           <div class="prop-card" data-type="${typeKey}">
             <div class="card-img">
@@ -1156,9 +1173,14 @@ Message: ${f.message.value || 'No additional message'}`;
                 ${ankana ? `<span class="card-spec">📏 ${ankana} Ankanams</span>` : ''}
               </div>
               <div class="card-type">${propType} · Listed by ${ownerType} (${ownerName})</div>
-              <a href="https://wa.me/91${waNum}?text=${waMsg}" class="card-wa-btn" target="_blank" rel="noopener">
-                💬 WhatsApp ${ownerType} Directly
-              </a>
+              <div class="card-cta-row">
+                <a href="https://wa.me/91${waNum}?text=${waMsg}" class="card-wa-btn" target="_blank" rel="noopener">
+                  💬 WhatsApp ${ownerType}
+                </a>
+                <a href="${escapeHtml(mapUrl)}" class="card-map-btn" target="_blank" rel="noopener" title="${hasExactPin ? 'Open exact geo-tagged pin in Google Maps' : 'Search area on Google Maps'}">
+                  📍 ${hasExactPin ? 'Exact Pin' : 'Map'}
+                </a>
+              </div>
             </div>
           </div>`;
       }).join('');
