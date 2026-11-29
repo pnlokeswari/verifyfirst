@@ -539,7 +539,10 @@
   <div class="locator-box" id="nearby-locator">
     <div class="locator-header">
       <h3>📡 Nearby Property Locator <span style="font-weight:400;font-size:0.82rem;color:var(--text-muted);">(Find properties near any GPS pin or Nellore area)</span></h3>
-      <button type="button" onclick="resetLocator()" style="background:transparent;border:1px solid var(--border);border-radius:6px;padding:0.3rem 0.7rem;font-size:0.78rem;color:var(--text-muted);cursor:pointer;">↺ Show All</button>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <button type="button" onclick="openAlertModal()" style="background:#004274;color:#fff;border:none;border-radius:6px;padding:0.4rem 0.85rem;font-size:0.8rem;font-weight:700;cursor:pointer;">🔔 Create Property Alert</button>
+        <button type="button" onclick="resetLocator()" style="background:transparent;border:1px solid var(--border);border-radius:6px;padding:0.3rem 0.7rem;font-size:0.78rem;color:var(--text-muted);cursor:pointer;">↺ Show All</button>
+      </div>
     </div>
     <div class="locator-controls">
       <button type="button" class="locator-gps-btn" id="viewer-gps-btn" onclick="locateViewerGPS()">📍 Use My GPS</button>
@@ -822,6 +825,48 @@
   </div>
 </div>
 
+<div class="np-modal-backdrop" id="alert-modal" onclick="if(event.target===this) closeAlertModal()">
+  <div class="np-modal">
+    <button type="button" class="np-modal-close" onclick="closeAlertModal()">✕</button>
+    <h3>🔔 Create Property Alert</h3>
+    <p style="font-size:0.83rem;color:var(--text-muted);margin-bottom:0.9rem;">Like BlaBlaCar alerts — enter your target area or GPS pin and we'll notify you when a matching property is listed!</p>
+    <form onsubmit="submitAlert(event)">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;margin-bottom:0.65rem;">
+        <select id="alert-for" style="padding:0.65rem;border:1px solid var(--border);border-radius:8px;font-size:0.85rem;">
+          <option value="Buy">Looking to Buy</option>
+          <option value="Rent">Looking to Rent</option>
+          <option value="Any">Buy or Rent</option>
+        </select>
+        <select id="alert-type" style="padding:0.65rem;border:1px solid var(--border);border-radius:8px;font-size:0.85rem;">
+          <option value="Any">Any Property Type</option>
+          <option value="Plot">Plot / Open Site</option>
+          <option value="Apartment">Apartment / Flat</option>
+          <option value="Villa">House / Villa</option>
+          <option value="Commercial">Commercial</option>
+        </select>
+      </div>
+      <div style="display:flex;gap:0.5rem;margin-bottom:0.65rem;">
+        <input type="text" id="alert-location" required placeholder="Area name or GPS pin (e.g. Magunta Layout)" style="flex:1;padding:0.65rem;border:1px solid var(--border);border-radius:8px;font-size:0.85rem;" />
+        <button type="button" onclick="fillAlertGPS()" style="background:var(--cyan);color:#fff;border:none;border-radius:8px;padding:0 0.8rem;font-size:0.8rem;font-weight:700;cursor:pointer;white-space:nowrap;">📍 GPS</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;margin-bottom:0.65rem;">
+        <select id="alert-radius" style="padding:0.65rem;border:1px solid var(--border);border-radius:8px;font-size:0.85rem;">
+          <option value="2">Within 2 km</option>
+          <option value="5" selected>Within 5 km</option>
+          <option value="10">Within 10 km</option>
+          <option value="25">Within 25 km</option>
+        </select>
+        <input type="text" id="alert-budget" placeholder="Max Budget (optional)" style="padding:0.65rem;border:1px solid var(--border);border-radius:8px;font-size:0.85rem;" />
+      </div>
+      <input type="tel" id="alert-wa" placeholder="Your WhatsApp Number (10 digits)" maxlength="10" style="width:100%;padding:0.65rem;border:1px solid var(--border);border-radius:8px;margin-bottom:0.65rem;font-size:0.85rem;" />
+      <input type="email" id="alert-email" placeholder="Your Email ID (optional if WhatsApp given)" style="width:100%;padding:0.65rem;border:1px solid var(--border);border-radius:8px;margin-bottom:0.85rem;font-size:0.85rem;" />
+      <button type="submit" id="alert-submit-btn" style="width:100%;background:var(--blue);color:#fff;border:none;border-radius:8px;padding:0.85rem;font-weight:700;font-size:0.95rem;cursor:pointer;">
+        🔔 Activate Property Alert
+      </button>
+    </form>
+  </div>
+</div>
+
 <!-- ===== STICKY BUTTONS ===== -->
 <button class="back-to-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
 
@@ -1070,7 +1115,7 @@
       grid.innerHTML = saleItems.length > 0
         ? saleItems.map(renderPropertyCard).join('')
         : `<div style="grid-column:1/-1;text-align:center;padding:2.5rem 1rem;color:var(--text-muted);background:#f9fafb;border-radius:12px;border:1px dashed var(--border);">
-             🏠 ${viewerPoint ? 'No properties found in this radius. Try increasing the distance or clicking "Show All".' : 'No properties listed for sale yet. <a href="/homes/post-property.html" style="color:var(--cyan);font-weight:700;text-decoration:underline;">Post the first property FREE →</a>'}
+             🏠 ${viewerPoint ? 'No properties found in this radius. <button type="button" onclick="openAlertModal()" style="background:var(--blue);color:#fff;border:none;border-radius:6px;padding:0.45rem 0.9rem;font-weight:700;cursor:pointer;margin-left:0.4rem;">🔔 Notify Me When Listed</button>' : 'No properties listed for sale yet. <a href="/homes/post-property.html" style="color:var(--cyan);font-weight:700;text-decoration:underline;">Post the first property FREE →</a>'}
            </div>`;
     }
     if (rentGrid) {
@@ -1260,6 +1305,62 @@
     btn.textContent = 'Submit Report';
     closeReportModal();
     alert('Thank you! Your report has been sent to the admin for immediate review.');
+  }
+
+  function openAlertModal() {
+    const locInput = document.getElementById('alert-location');
+    const pinVal = document.getElementById('locator-pin-input').value.trim();
+    const areaSel = document.getElementById('locator-area');
+    const areaText = areaSel.value ? areaSel.options[areaSel.selectedIndex].text : '';
+    if (pinVal) locInput.value = areaText ? `${areaText} (${pinVal})` : pinVal;
+    else if (viewerPoint) locInput.value = `${viewerPoint.lat.toFixed(5)}, ${viewerPoint.lng.toFixed(5)}`;
+    document.getElementById('alert-radius').value = document.getElementById('locator-radius').value === '9999' ? '10' : document.getElementById('locator-radius').value;
+    document.getElementById('alert-modal').classList.add('open');
+  }
+
+  function closeAlertModal() {
+    document.getElementById('alert-modal').classList.remove('open');
+  }
+
+  function fillAlertGPS() {
+    const locInput = document.getElementById('alert-location');
+    if (!navigator.geolocation) { alert('GPS not supported on this browser.'); return; }
+    locInput.value = 'Getting GPS...';
+    navigator.geolocation.getCurrentPosition(
+      (pos) => { locInput.value = `${pos.coords.latitude.toFixed(5)}, ${pos.coords.longitude.toFixed(5)}`; },
+      () => { locInput.value = ''; alert('Could not get GPS. Please type your Nellore area name.'); },
+      { enableHighAccuracy: true, timeout: 10000 }
+    );
+  }
+
+  async function submitAlert(e) {
+    e.preventDefault();
+    const wa = document.getElementById('alert-wa').value.trim().replace(/\D/g, '');
+    const email = document.getElementById('alert-email').value.trim();
+    if (wa.length < 10 && !email) {
+      alert('Please enter your WhatsApp number or Email ID so we can notify you.');
+      return;
+    }
+    const btn = document.getElementById('alert-submit-btn');
+    btn.disabled = true;
+    btn.textContent = 'Saving Alert...';
+    const payload = {
+      action: 'create_alert',
+      looking_for: document.getElementById('alert-for').value,
+      prop_type: document.getElementById('alert-type').value,
+      area_or_gps: document.getElementById('alert-location').value.trim(),
+      radius_km: document.getElementById('alert-radius').value,
+      budget: document.getElementById('alert-budget').value.trim(),
+      whatsapp: wa,
+      email: email
+    };
+    try {
+      await fetch(GAS_LISTINGS_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify(payload) });
+    } catch (err) {}
+    btn.disabled = false;
+    btn.textContent = '🔔 Activate Property Alert';
+    closeAlertModal();
+    alert('🔔 Alert activated! You will be notified as soon as a matching property is listed.');
   }
 
   async function loadDynamicListings() {
