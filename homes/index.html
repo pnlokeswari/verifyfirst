@@ -1186,6 +1186,15 @@
     return String(str || '').replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
   }
 
+  function formatListingDate(raw) {
+    if (!raw) return '';
+    const d = new Date(raw);
+    if (!isNaN(d.getTime())) {
+      return d.toLocaleDateString('en-GB', { timeZone: 'Asia/Kolkata' });
+    }
+    return String(raw).split(',')[0].trim();
+  }
+
   function renderPropertyCard(item) {
     const typeKey = mapPropType(item['Property Type']);
     const waNum = String(item['WhatsApp Number'] || '').replace(/\D/g, '').slice(-10);
@@ -1201,6 +1210,7 @@
     const bhk = escapeHtml(item['BHK'] || '');
     const sqft = escapeHtml(item['Size Sq Ft'] || '');
     const ankana = escapeHtml(item['Size Ankanams'] || '');
+    const listedDate = formatListingDate(item['Approved At'] || item['Submitted At']);
 
     const firstPhoto = String(item['Photo Links'] || '').split(/\r?\n/).find(u => u.trim().startsWith('http'));
     const imgUrl = firstPhoto ? firstPhoto.trim() : 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&q=80';
@@ -1240,6 +1250,7 @@
             ${ankana ? `<span class="card-spec">📏 ${ankana} Ankanams</span>` : ''}
           </div>
           <div class="card-type">${propType} · Listed by ${ownerType} (${ownerName})</div>
+          ${listedDate ? `<div style="font-size:0.76rem;color:var(--text-muted);margin-top:0.25rem;">📅 Listed: ${escapeHtml(listedDate)}</div>` : ''}
           <div class="card-cta-row">
             ${waNum.length === 10 ? `<button type="button" onclick="openSafetyChat('${escapeHtml(item['ID'] || '')}')" class="card-wa-btn" style="border:none;cursor:pointer;">💬 WhatsApp ${ownerType}</button>` : ''}
             <a href="${escapeHtml(mapUrl)}" class="card-map-btn" target="_blank" rel="noopener" title="${hasExactPin ? 'Open exact geo-tagged pin in Google Maps' : 'Search area on Google Maps'}">
