@@ -295,7 +295,7 @@
       <span class="section-label">📸 Property Photos</span>
 
       <div class="upload-dropzone" onclick="document.getElementById('photo_files').click()">
-        <strong>📤 Tap Here to Upload Property Photos (Up to 5 Photos)</strong>
+        <strong>📤 Tap Here to Upload Property Photos (Up to 6 Photos)</strong>
         <span>Select JPG / PNG / WebP from your phone or computer — auto-optimized for fast upload</span>
         <input type="file" id="photo_files" accept="image/*" multiple style="display:none" onchange="handlePhotoSelect(this.files)" />
       </div>
@@ -395,7 +395,7 @@
     );
   }
 
-  // Client-side photo compression & preview (max 5 photos, 1200px JPEG)
+  // Client-side photo compression & preview (max 6 photos, 1200px JPEG)
   let uploadedPhotos = [];
 
   function compressImage(file) {
@@ -426,8 +426,8 @@
   }
 
   async function handlePhotoSelect(files) {
-    const remaining = 5 - uploadedPhotos.length;
-    if (remaining <= 0) { alert('Maximum 5 photos allowed per listing.'); return; }
+    const remaining = 6 - uploadedPhotos.length;
+    if (remaining <= 0) { alert('Maximum 6 photos allowed per listing.'); return; }
     const selected = Array.from(files).slice(0, remaining);
     for (const file of selected) {
       if (!file.type.startsWith('image/')) continue;
