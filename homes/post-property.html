@@ -325,6 +325,8 @@
         </label>
       </div>
 
+      <div id="form-error-msg" style="display:none;background:#fff5f5;border:1.5px solid #feb2b2;color:#c53030;padding:0.8rem 1rem;border-radius:8px;font-size:0.85rem;font-weight:600;margin-bottom:1rem;"></div>
+
       <button type="submit" class="submit-btn" id="submit-btn">
         🚀 Submit Property Listing — FREE
       </button>
@@ -501,22 +503,55 @@
   }
 
   function validateForm() {
-    const required = ['owner_name','owner_type','wa_number','prop_type','listing_type','title','price','city','area_locality','description'];
-    let valid = true;
-    required.forEach(id => {
-      const el = document.getElementById(id);
-      if (!el.value.trim()) { el.classList.add('error'); valid = false; }
-      else { el.classList.remove('error'); }
+    const fields = [
+      { id: 'owner_name', label: 'Your Name' },
+      { id: 'owner_type', label: 'You Are (Owner/Agent)' },
+      { id: 'wa_number', label: 'WhatsApp Number' },
+      { id: 'prop_type', label: 'Property Type' },
+      { id: 'listing_type', label: 'Listing For (Sale/Rent)' },
+      { id: 'title', label: 'Property Title' },
+      { id: 'price', label: 'Price' },
+      { id: 'city', label: 'City / Town' },
+      { id: 'area_locality', label: 'Locality / Area' },
+      { id: 'description', label: 'Property Description' }
+    ];
+    let firstInvalid = null;
+    const missing = [];
+    fields.forEach(f => {
+      const el = document.getElementById(f.id);
+      if (!el || !el.value.trim()) {
+        if (el) el.classList.add('error');
+        missing.push(f.label);
+        if (!firstInvalid && el) firstInvalid = el;
+      } else {
+        el.classList.remove('error');
+      }
     });
-    if (!document.getElementById('terms').checked) {
-      alert('Please agree to the terms before submitting.');
-      valid = false;
+
+    const errBox = document.getElementById('form-error-msg');
+    if (missing.length > 0) {
+      errBox.textContent = '⚠️ Please fill required field(s): ' + missing.join(', ');
+      errBox.style.display = 'block';
+      if (firstInvalid) {
+        firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => firstInvalid.focus(), 300);
+      }
+      return false;
     }
-    return valid;
+
+    if (!document.getElementById('terms').checked) {
+      errBox.textContent = '⚠️ Please tick the agreement checkbox above before submitting.';
+      errBox.style.display = 'block';
+      document.getElementById('terms').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return false;
+    }
+
+    errBox.style.display = 'none';
+    return true;
   }
 
   async function handleSubmit(e) {
-    e.preventDefault();
+    if (e) e.preventDefault();
     if (!validateForm()) return;
 
     const btn = document.getElementById('submit-btn');
@@ -526,29 +561,37 @@
       ? `⏳ Uploading ${photoCount} photo(s)...`
       : '⏳ Saving listing...';
 
-    const data = getFormData();
+    try {
+      const data = getFormData();
 
-    // Fire upload in background and show response at 1 second max
-    if (!GAS_URL.includes('PLACEHOLDER')) {
-      const uploadPromise = fetch(GAS_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        body: JSON.stringify(data)
-      }).catch(() => {});
-      await Promise.race([uploadPromise, new Promise(r => setTimeout(r, 1000))]);
+      // Fire upload in background and show response at 1 second max
+      if (!GAS_URL.includes('PLACEHOLDER')) {
+        const uploadPromise = fetch(GAS_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: JSON.stringify(data)
+        }).catch(() => {});
+        await Promise.race([uploadPromise, new Promise(r => setTimeout(r, 1000))]);
+      }
+
+      // Update success screen WhatsApp button with full listing summary
+      const msg = buildWhatsAppMsg(data);
+      const waSuccessBtn = document.querySelector('#success-screen .success-btn');
+      if (waSuccessBtn) {
+        waSuccessBtn.href = 'https://wa.me/919989224582?text=' + encodeURIComponent(msg);
+      }
+
+      // Show success at ~1 sec
+      document.getElementById('listingForm').style.display = 'none';
+      document.getElementById('success-screen').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = '🚀 Submit Property Listing — FREE';
+      const errBox = document.getElementById('form-error-msg');
+      errBox.textContent = '⚠️ Something went wrong. Please try again or tap "Submit via WhatsApp" below.';
+      errBox.style.display = 'block';
     }
-
-    // Update success screen WhatsApp button with full listing summary
-    const msg = buildWhatsAppMsg(data);
-    const waSuccessBtn = document.querySelector('#success-screen .success-btn');
-    if (waSuccessBtn) {
-      waSuccessBtn.href = 'https://wa.me/919989224582?text=' + encodeURIComponent(msg);
-    }
-
-    // Show success at ~1 sec
-    document.getElementById('listingForm').style.display = 'none';
-    document.getElementById('success-screen').style.display = 'block';
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function buildWhatsAppMsg(d) {
