@@ -1140,7 +1140,7 @@ Message: ${f.message.value || 'No additional message'}`;
         const imgUrl = firstPhoto ? firstPhoto.trim() : 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&q=80';
         const waMsg = encodeURIComponent(`Hi ${item['Owner Name'] || ''}, I saw your property "${item['Title']}" on Nellore Properties (verifyfirst.co.in/homes). Please share more details.`);
 
-        const rawMap = String(item['Map Link'] || '').trim();
+        const rawMap = String(item['Map Link'] || item['Map link'] || item['map_link'] || item[''] || '').trim();
         let mapUrl = '';
         let hasExactPin = false;
         if (rawMap.startsWith('http')) {
