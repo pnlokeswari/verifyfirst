@@ -231,6 +231,17 @@
     .locator-status { font-size: 0.82rem; color: var(--blue); font-weight: 600; margin-bottom: 0.8rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
     #locator-map { width: 100%; height: 340px; border-radius: 10px; border: 1px solid var(--border); z-index: 1; }
 
+    /* ===== SAFETY & REPORT MODALS ===== */
+    .report-link { display: inline-block; margin-top: 0.55rem; font-size: 0.74rem; color: var(--text-muted); cursor: pointer; background: none; border: none; padding: 0; text-decoration: underline; }
+    .report-link:hover { color: #c53030; }
+    .np-modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,25,50,0.65); z-index: 3000; align-items: center; justify-content: center; padding: 1rem; }
+    .np-modal-backdrop.open { display: flex; }
+    .np-modal { background: #fff; border-radius: 14px; max-width: 440px; width: 100%; padding: 1.5rem; box-shadow: 0 12px 40px rgba(0,0,0,0.25); position: relative; }
+    .np-modal h3 { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--blue); font-size: 1.15rem; margin-bottom: 0.6rem; }
+    .np-modal-close { position: absolute; top: 12px; right: 14px; background: none; border: none; font-size: 1.2rem; color: var(--text-muted); cursor: pointer; }
+    .safety-warn { background: #fffbeb; border: 1px solid #f6e05e; color: #744210; border-radius: 8px; padding: 0.85rem; font-size: 0.83rem; line-height: 1.5; margin: 0.8rem 0 1rem; }
+    .footer-disclaimer { background: #001f38; color: rgba(255,255,255,0.55); font-size: 0.74rem; line-height: 1.5; text-align: center; padding: 0.9rem 5%; border-top: 1px solid rgba(255,255,255,0.08); }
+
     /* ===== FILTER TABS ===== */
     .filter-tabs { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 2rem; }
     .filter-tab { padding: 0.5rem 1.3rem; border-radius: 20px; border: 1.5px solid var(--border); font-size: 0.85rem; font-weight: 600; color: var(--text-muted); cursor: pointer; transition: all 0.2s; background: #fff; }
@@ -770,7 +781,46 @@
       <a href="https://instagram.com" class="footer-social-btn" title="Instagram" target="_blank" rel="noopener">📷</a>
     </div>
   </div>
+  <div class="footer-disclaimer">
+    <strong>Disclaimer:</strong> Nellore Properties (verifyfirst.co.in/homes) is a free information platform connecting property listers and buyers. Listings and contact numbers are user-submitted with consent. Always visit the property in person and verify original title/RERA/NUDA documents before making any payment.
+  </div>
 </footer>
+
+<!-- ===== SAFETY & REPORT MODALS ===== -->
+<div class="np-modal-backdrop" id="safety-modal" onclick="if(event.target===this) closeSafetyModal()">
+  <div class="np-modal">
+    <button type="button" class="np-modal-close" onclick="closeSafetyModal()">✕</button>
+    <h3>💬 Connect with Property Lister</h3>
+    <p id="safety-prop-title" style="font-size:0.88rem;font-weight:700;color:var(--text-dark);"></p>
+    <div class="safety-warn">
+      <strong>⚠️ Buyer Safety Tip:</strong> Never pay any token/advance money online before visiting the site in person and verifying original property documents. Nellore Properties is only a free connector.
+    </div>
+    <button type="button" id="safety-proceed-btn" onclick="proceedToWhatsApp()" style="width:100%;background:#25D366;color:#fff;border:none;border-radius:8px;padding:0.85rem;font-weight:700;font-size:0.95rem;cursor:pointer;">
+      ✅ I Understand — Open WhatsApp Chat
+    </button>
+  </div>
+</div>
+
+<div class="np-modal-backdrop" id="report-modal" onclick="if(event.target===this) closeReportModal()">
+  <div class="np-modal">
+    <button type="button" class="np-modal-close" onclick="closeReportModal()">✕</button>
+    <h3>🚩 Report or Remove Listing</h3>
+    <p id="report-prop-title" style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.8rem;"></p>
+    <form onsubmit="submitReport(event)">
+      <select id="report-reason" required style="width:100%;padding:0.7rem;border:1px solid var(--border);border-radius:8px;margin-bottom:0.7rem;font-size:0.88rem;">
+        <option value="">Select reason...</option>
+        <option value="Sold / No longer available">Property Sold / No longer available</option>
+        <option value="Remove my phone number">Remove my phone number</option>
+        <option value="Wrong / unreachable number">Wrong or unreachable number</option>
+        <option value="Spam / Fake listing">Spam or fake listing</option>
+      </select>
+      <input type="text" id="report-note" placeholder="Optional note..." style="width:100%;padding:0.7rem;border:1px solid var(--border);border-radius:8px;margin-bottom:0.9rem;font-size:0.88rem;" />
+      <button type="submit" id="report-submit-btn" style="width:100%;background:#c53030;color:#fff;border:none;border-radius:8px;padding:0.8rem;font-weight:700;font-size:0.92rem;cursor:pointer;">
+        Submit Report
+      </button>
+    </form>
+  </div>
+</div>
 
 <!-- ===== STICKY BUTTONS ===== -->
 <button class="back-to-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
@@ -1053,14 +1103,14 @@
         const coords = item._coords || getListingCoords(item);
         if (!coords) return;
         const waNum = String(item['WhatsApp Number'] || '').replace(/\D/g, '').slice(-10);
-        const waMsg = encodeURIComponent(`Hi ${item['Owner Name'] || ''}, I saw your property "${item['Title']}" on Nellore Properties.`);
+        const itemId = escapeHtml(item['ID'] || '');
         const distLine = typeof item._distKm === 'number' ? `<br><span style="color:#004274;font-weight:700;">📍 ${item._distKm.toFixed(1)} km away</span>` : '';
         const popupHtml = `
           <div style="min-width:190px;font-family:Roboto,sans-serif;">
             <strong style="color:#004274;">${escapeHtml(item['Title'])}</strong><br>
             <span style="color:#1a7a3e;font-weight:700;">${escapeHtml(item['Price'])}</span> · ${escapeHtml(item['Property Type'])}${distLine}<br>
             <div style="margin-top:6px;display:flex;gap:6px;">
-              ${waNum.length === 10 ? `<a href="https://wa.me/91${waNum}?text=${waMsg}" target="_blank" style="background:#25D366;color:#fff;padding:4px 8px;border-radius:4px;font-size:12px;font-weight:700;text-decoration:none;">💬 WhatsApp</a>` : ''}
+              ${waNum.length === 10 ? `<button type="button" onclick="openSafetyChat('${itemId}')" style="background:#25D366;color:#fff;border:none;padding:4px 8px;border-radius:4px;font-size:12px;font-weight:700;cursor:pointer;">💬 WhatsApp</button>` : ''}
               <a href="https://www.google.com/maps?q=${coords.lat},${coords.lng}" target="_blank" style="background:#004274;color:#fff;padding:4px 8px;border-radius:4px;font-size:12px;font-weight:700;text-decoration:none;">🗺 Directions</a>
             </div>
           </div>`;
@@ -1142,13 +1192,74 @@
           </div>
           <div class="card-type">${propType} · Listed by ${ownerType} (${ownerName})</div>
           <div class="card-cta-row">
-            ${waNum.length === 10 ? `<a href="https://wa.me/91${waNum}?text=${waMsg}" class="card-wa-btn" target="_blank" rel="noopener">💬 WhatsApp ${ownerType}</a>` : ''}
+            ${waNum.length === 10 ? `<button type="button" onclick="openSafetyChat('${escapeHtml(item['ID'] || '')}')" class="card-wa-btn" style="border:none;cursor:pointer;">💬 WhatsApp ${ownerType}</button>` : ''}
             <a href="${escapeHtml(mapUrl)}" class="card-map-btn" target="_blank" rel="noopener" title="${hasExactPin ? 'Open exact geo-tagged pin in Google Maps' : 'Search area on Google Maps'}">
               📍 ${hasExactPin ? 'Exact Pin' : 'Map'}
             </a>
           </div>
+          <button type="button" class="report-link" onclick="openReportModal('${escapeHtml(item['ID'] || '')}')">🚩 Report / Sold / Remove</button>
         </div>
       </div>`;
+  }
+
+  let activeChatItem = null;
+  let activeReportItem = null;
+
+  function openSafetyChat(listingId) {
+    activeChatItem = allLoadedListings.find(i => String(i['ID'] || '') === String(listingId));
+    if (!activeChatItem) return;
+    document.getElementById('safety-prop-title').textContent = `${activeChatItem['Title']} — ${activeChatItem['Owner Type'] || 'Owner'} (${activeChatItem['Owner Name'] || ''})`;
+    document.getElementById('safety-modal').classList.add('open');
+  }
+
+  function closeSafetyModal() {
+    document.getElementById('safety-modal').classList.remove('open');
+    activeChatItem = null;
+  }
+
+  function proceedToWhatsApp() {
+    if (!activeChatItem) return;
+    const waNum = String(activeChatItem['WhatsApp Number'] || '').replace(/\D/g, '').slice(-10);
+    if (waNum.length !== 10) return;
+    const msg = `Hi ${activeChatItem['Owner Name'] || ''}, I saw your property "${activeChatItem['Title']}" on Nellore Properties (verifyfirst.co.in/homes). Please share more details.`;
+    window.open('https://wa.me/91' + waNum + '?text=' + encodeURIComponent(msg), '_blank');
+    closeSafetyModal();
+  }
+
+  function openReportModal(listingId) {
+    activeReportItem = allLoadedListings.find(i => String(i['ID'] || '') === String(listingId));
+    if (!activeReportItem) return;
+    document.getElementById('report-prop-title').textContent = `Listing: ${activeReportItem['Title']} (${listingId})`;
+    document.getElementById('report-reason').value = '';
+    document.getElementById('report-note').value = '';
+    document.getElementById('report-modal').classList.add('open');
+  }
+
+  function closeReportModal() {
+    document.getElementById('report-modal').classList.remove('open');
+    activeReportItem = null;
+  }
+
+  async function submitReport(e) {
+    e.preventDefault();
+    if (!activeReportItem) return;
+    const btn = document.getElementById('report-submit-btn');
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+    const payload = {
+      action: 'report',
+      listing_id: activeReportItem['ID'] || '',
+      title: activeReportItem['Title'] || '',
+      reason: document.getElementById('report-reason').value,
+      note: document.getElementById('report-note').value.trim()
+    };
+    try {
+      await fetch(GAS_LISTINGS_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify(payload) });
+    } catch (err) {}
+    btn.disabled = false;
+    btn.textContent = 'Submit Report';
+    closeReportModal();
+    alert('Thank you! Your report has been sent to the admin for immediate review.');
   }
 
   async function loadDynamicListings() {
