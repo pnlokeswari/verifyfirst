@@ -512,12 +512,6 @@
     </div>
   </div>
 
-  <!-- Dynamic listings from Google Sheet (auto-loads when GAS is connected) -->
-  <div id="dynamic-listings-wrap" style="display:none;">
-    <h3 style="font-size:1rem;font-weight:700;color:var(--blue);margin-bottom:1rem;">📌 Latest Owner / Agent Listings</h3>
-    <div id="dynamic-grid" class="cards-grid"></div>
-  </div>
-
   <!-- Filter Tabs -->
   <div class="filter-tabs" style="margin-top:1.5rem;">
     <button class="filter-tab active" onclick="filterCards('all',this)">All</button>
@@ -527,172 +521,13 @@
     <button class="filter-tab" onclick="filterCards('commercial',this)">Commercial</button>
   </div>
 
-  <div class="cards-grid" id="prop-grid">
-
-    <!-- Card 1 - Plot -->
-    <div class="prop-card" data-type="plot">
-      <div class="card-img">
-        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600&q=80" alt="RERA Approved Plot in Nellore" loading="lazy" />
-        <div class="card-badges">
-          <span class="badge badge-green">FEATURED</span>
-          <span class="badge badge-dark">BUY</span>
-          <span class="badge badge-dark">RERA APPROVED</span>
-        </div>
-        <div class="card-price">Starts ₹22,50,000</div>
-        <div class="card-actions">
-          <button class="card-action-btn" title="WhatsApp Enquiry" onclick="waEnquiry('RERA Approved Plot - Kanuparthipadu')">💬</button>
-        </div>
-      </div>
-      <div class="card-body">
-        <div class="card-title">RERA &amp; NUDA Approved Residential Plots — Kanuparthipadu</div>
-        <div class="card-loc">📍 Kanuparthipadu, Nellore</div>
-        <div class="card-specs">
-          <span class="card-spec">📐 25 Ankanams</span>
-          <span class="card-spec">📏 1800 Sq Ft</span>
-        </div>
-        <div class="card-type">Plot / Open Site</div>
-        <a href="https://wa.me/919989224582?text=Hi%2C%20I%20am%20interested%20in%20RERA%20Approved%20Plot%20in%20Kanuparthipadu%2C%20Nellore.%20Please%20share%20details." class="card-wa-btn" target="_blank" rel="noopener">
-          💬 Enquire on WhatsApp
-        </a>
+  <!-- Live listings from Google Sheet -->
+  <div id="dynamic-listings-wrap">
+    <div id="dynamic-grid" class="cards-grid">
+      <div style="grid-column:1/-1;text-align:center;padding:2.5rem 1rem;color:var(--text-muted);">
+        ⏳ Loading verified Nellore properties...
       </div>
     </div>
-
-    <!-- Card 2 - Villa -->
-    <div class="prop-card" data-type="villa">
-      <div class="card-img">
-        <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=600&q=80" alt="Luxury 4BHK Villa Nellore" loading="lazy" />
-        <div class="card-badges">
-          <span class="badge badge-green">FEATURED</span>
-          <span class="badge badge-dark">BUY</span>
-          <span class="badge badge-dark">READY TO MOVE</span>
-        </div>
-        <div class="card-price">₹1,75,00,000</div>
-        <div class="card-actions">
-          <button class="card-action-btn" title="WhatsApp Enquiry" onclick="waEnquiry('Luxury 4BHK Villa - Nellore')">💬</button>
-        </div>
-      </div>
-      <div class="card-body">
-        <div class="card-title">Luxury 4 BHK Independent Villa — Ready to Move In</div>
-        <div class="card-loc">📍 Magunta Layout, Nellore</div>
-        <div class="card-specs">
-          <span class="card-spec">🛏 4 Beds</span>
-          <span class="card-spec">📐 3400 Sq Ft</span>
-        </div>
-        <div class="card-type">Independent House / Villa · Ready to Move</div>
-        <a href="https://wa.me/919989224582?text=Hi%2C%20I%20am%20interested%20in%20the%204BHK%20Villa%20in%20Magunta%20Layout%2C%20Nellore.%20Please%20share%20details." class="card-wa-btn" target="_blank" rel="noopener">
-          💬 Enquire on WhatsApp
-        </a>
-      </div>
-    </div>
-
-    <!-- Card 3 - Flat -->
-    <div class="prop-card" data-type="flat">
-      <div class="card-img">
-        <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&q=80" alt="2BHK Apartment Nellore" loading="lazy" />
-        <div class="card-badges">
-          <span class="badge badge-dark">BUY</span>
-          <span class="badge badge-dark">UNDER CONSTRUCTION</span>
-        </div>
-        <div class="card-price">₹35,00,000</div>
-        <div class="card-actions">
-          <button class="card-action-btn" title="WhatsApp Enquiry" onclick="waEnquiry('2BHK Apartment - Ashok Nagar')">💬</button>
-        </div>
-      </div>
-      <div class="card-body">
-        <div class="card-title">2 BHK Modern Apartment — Ashok Nagar, Nellore</div>
-        <div class="card-loc">📍 Ashok Nagar, Nellore</div>
-        <div class="card-specs">
-          <span class="card-spec">🛏 2 Beds</span>
-          <span class="card-spec">📐 1050 Sq Ft</span>
-        </div>
-        <div class="card-type">Apartment · Under Construction</div>
-        <a href="https://wa.me/919989224582?text=Hi%2C%20I%20am%20interested%20in%20the%202BHK%20Apartment%20in%20Ashok%20Nagar%2C%20Nellore.%20Please%20share%20details." class="card-wa-btn" target="_blank" rel="noopener">
-          💬 Enquire on WhatsApp
-        </a>
-      </div>
-    </div>
-
-    <!-- Card 4 - Plot -->
-    <div class="prop-card" data-type="plot">
-      <div class="card-img">
-        <img src="https://images.unsplash.com/photo-1628624747186-a941c476b7ef?w=600&q=80" alt="Villa Plots Gudur Highway" loading="lazy" />
-        <div class="card-badges">
-          <span class="badge badge-green">FEATURED</span>
-          <span class="badge badge-dark">BUY</span>
-        </div>
-        <div class="card-price">₹18,00,000</div>
-        <div class="card-actions">
-          <button class="card-action-btn" title="WhatsApp Enquiry" onclick="waEnquiry('Villa Plots - Gudur Highway')">💬</button>
-        </div>
-      </div>
-      <div class="card-body">
-        <div class="card-title">Premium Villa Plots — Gudur Highway, Nellore District</div>
-        <div class="card-loc">📍 Near Gudur Highway, Nellore</div>
-        <div class="card-specs">
-          <span class="card-spec">📐 25 Ankanams</span>
-          <span class="card-spec">🛤 Highway Facing</span>
-        </div>
-        <div class="card-type">Plot / Open Site</div>
-        <a href="https://wa.me/919989224582?text=Hi%2C%20I%20am%20interested%20in%20Villa%20Plots%20on%20Gudur%20Highway.%20Please%20share%20details." class="card-wa-btn" target="_blank" rel="noopener">
-          💬 Enquire on WhatsApp
-        </a>
-      </div>
-    </div>
-
-    <!-- Card 5 - Commercial -->
-    <div class="prop-card" data-type="commercial">
-      <div class="card-img">
-        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80" alt="Commercial Shop Nellore" loading="lazy" />
-        <div class="card-badges">
-          <span class="badge badge-dark">BUY</span>
-          <span class="badge badge-dark">COMMERCIAL</span>
-        </div>
-        <div class="card-price">₹45,00,000</div>
-        <div class="card-actions">
-          <button class="card-action-btn" title="WhatsApp Enquiry" onclick="waEnquiry('Commercial Shop - Chinna Bazaar')">💬</button>
-        </div>
-      </div>
-      <div class="card-body">
-        <div class="card-title">Commercial Shop / Showroom — Chinna Bazaar, Nellore</div>
-        <div class="card-loc">📍 Chinna Bazaar, Nellore</div>
-        <div class="card-specs">
-          <span class="card-spec">📐 800 Sq Ft</span>
-          <span class="card-spec">🏬 Ground Floor</span>
-        </div>
-        <div class="card-type">Shop / Retail · Commercial</div>
-        <a href="https://wa.me/919989224582?text=Hi%2C%20I%20am%20interested%20in%20the%20Commercial%20Shop%20in%20Chinna%20Bazaar%2C%20Nellore.%20Please%20share%20details." class="card-wa-btn" target="_blank" rel="noopener">
-          💬 Enquire on WhatsApp
-        </a>
-      </div>
-    </div>
-
-    <!-- Card 6 - Flat (Rent) -->
-    <div class="prop-card" data-type="flat">
-      <div class="card-img">
-        <img src="https://images.unsplash.com/photo-1560184897-ae75f418493e?w=600&q=80" alt="3BHK Flat Nellore" loading="lazy" />
-        <div class="card-badges">
-          <span class="badge badge-dark">BUY</span>
-          <span class="badge badge-dark">READY TO MOVE</span>
-        </div>
-        <div class="card-price">₹55,00,000</div>
-        <div class="card-actions">
-          <button class="card-action-btn" title="WhatsApp Enquiry" onclick="waEnquiry('3BHK Flat - MS Nagar')">💬</button>
-        </div>
-      </div>
-      <div class="card-body">
-        <div class="card-title">3 BHK Luxury Flat — MS Nagar, Nellore</div>
-        <div class="card-loc">📍 MS Nagar, Nellore</div>
-        <div class="card-specs">
-          <span class="card-spec">🛏 3 Beds</span>
-          <span class="card-spec">📐 1800 Sq Ft</span>
-        </div>
-        <div class="card-type">Apartment · Ready to Move</div>
-        <a href="https://wa.me/919989224582?text=Hi%2C%20I%20am%20interested%20in%20the%203BHK%20Flat%20in%20MS%20Nagar%2C%20Nellore.%20Please%20share%20details." class="card-wa-btn" target="_blank" rel="noopener">
-          💬 Enquire on WhatsApp
-        </a>
-      </div>
-    </div>
-
   </div>
 </section>
 
@@ -824,48 +659,9 @@
     </div>
     <a href="https://wa.me/919989224582?text=Hi%2C%20I%20am%20looking%20for%20a%20property%20for%20rent%20in%20Nellore.%20Please%20help." class="view-all" target="_blank" rel="noopener">Ask on WhatsApp →</a>
   </div>
-  <div class="cards-grid">
-    <div class="prop-card">
-      <div class="card-img">
-        <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&q=80" alt="2BHK Flat for Rent Nellore" loading="lazy" />
-        <div class="card-badges"><span class="badge badge-dark">RENT</span></div>
-        <div class="card-price">₹8,000/mo</div>
-      </div>
-      <div class="card-body">
-        <div class="card-title">2 BHK Flat — Brahmadevam, Nellore</div>
-        <div class="card-loc">📍 Brahmadevam, Nellore</div>
-        <div class="card-specs"><span class="card-spec">🛏 2 Beds</span><span class="card-spec">📐 850 Sq Ft</span></div>
-        <div class="card-type">Apartment · For Rent</div>
-        <a href="https://wa.me/919989224582?text=Hi%2C%20I%20need%20a%202BHK%20flat%20for%20rent%20in%20Brahmadevam%2C%20Nellore." class="card-wa-btn" target="_blank" rel="noopener">💬 Enquire on WhatsApp</a>
-      </div>
-    </div>
-    <div class="prop-card">
-      <div class="card-img">
-        <img src="https://images.unsplash.com/photo-1536376072261-38c75010e6c9?w=600&q=80" alt="3BHK House for Rent" loading="lazy" />
-        <div class="card-badges"><span class="badge badge-dark">RENT</span></div>
-        <div class="card-price">₹14,000/mo</div>
-      </div>
-      <div class="card-body">
-        <div class="card-title">3 BHK Independent House — Allipuram</div>
-        <div class="card-loc">📍 Allipuram, Nellore</div>
-        <div class="card-specs"><span class="card-spec">🛏 3 Beds</span><span class="card-spec">📐 1400 Sq Ft</span></div>
-        <div class="card-type">Independent House · For Rent</div>
-        <a href="https://wa.me/919989224582?text=Hi%2C%20I%20need%20a%203BHK%20house%20for%20rent%20in%20Allipuram%2C%20Nellore." class="card-wa-btn" target="_blank" rel="noopener">💬 Enquire on WhatsApp</a>
-      </div>
-    </div>
-    <div class="prop-card">
-      <div class="card-img">
-        <img src="https://images.unsplash.com/photo-1565182999561-18d7dc61c393?w=600&q=80" alt="Commercial Space for Rent" loading="lazy" />
-        <div class="card-badges"><span class="badge badge-dark">RENT</span><span class="badge badge-dark">COMMERCIAL</span></div>
-        <div class="card-price">₹25,000/mo</div>
-      </div>
-      <div class="card-body">
-        <div class="card-title">Commercial Office Space — MS Nagar, Nellore</div>
-        <div class="card-loc">📍 MS Nagar, Nellore</div>
-        <div class="card-specs"><span class="card-spec">📐 1200 Sq Ft</span><span class="card-spec">🏢 2nd Floor</span></div>
-        <div class="card-type">Office / Commercial · For Rent</div>
-        <a href="https://wa.me/919989224582?text=Hi%2C%20I%20need%20commercial%20space%20for%20rent%20in%20MS%20Nagar%2C%20Nellore." class="card-wa-btn" target="_blank" rel="noopener">💬 Enquire on WhatsApp</a>
-      </div>
+  <div class="cards-grid" id="rent-grid">
+    <div style="grid-column:1/-1;text-align:center;padding:2rem 1rem;color:var(--text-muted);background:#fff;border-radius:12px;border:1px dashed var(--border);">
+      🔑 No rental listings posted yet. Own a house or flat for rent? <a href="/homes/post-property.html" style="color:var(--cyan);font-weight:700;text-decoration:underline;">List it FREE →</a>
     </div>
   </div>
 </section>
@@ -1109,85 +905,98 @@ Message: ${f.message.value || 'No additional message'}`;
     return String(str || '').replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
   }
 
+  function renderPropertyCard(item) {
+    const typeKey = mapPropType(item['Property Type']);
+    const waNum = String(item['WhatsApp Number'] || '9989224582').replace(/\D/g, '').slice(-10);
+    const title = escapeHtml(item['Title']);
+    const ownerName = escapeHtml(item['Owner Name'] || 'Owner');
+    const ownerType = escapeHtml(item['Owner Type'] || 'Owner');
+    const price = escapeHtml(item['Price'] || 'Price on Request');
+    const area = escapeHtml(item['Area / Locality'] || '');
+    const city = escapeHtml(item['City'] || 'Nellore');
+    const listingFor = escapeHtml(item['Listing For'] || 'Sale').toUpperCase();
+    const propType = escapeHtml(item['Property Type'] || 'Property');
+    const status = escapeHtml(item['Status'] || '');
+    const bhk = escapeHtml(item['BHK'] || '');
+    const sqft = escapeHtml(item['Size Sq Ft'] || '');
+    const ankana = escapeHtml(item['Size Ankanams'] || '');
+
+    const firstPhoto = String(item['Photo Links'] || '').split(/\r?\n/).find(u => u.trim().startsWith('http'));
+    const imgUrl = firstPhoto ? firstPhoto.trim() : 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&q=80';
+    const waMsg = encodeURIComponent(`Hi ${item['Owner Name'] || ''}, I saw your property "${item['Title']}" on Nellore Properties (verifyfirst.co.in/homes). Please share more details.`);
+
+    const rawMap = String(item['Map Link'] || item['Map link'] || item['map_link'] || item[''] || '').trim();
+    let mapUrl = '';
+    let hasExactPin = false;
+    if (rawMap.startsWith('http')) {
+      mapUrl = rawMap;
+      hasExactPin = true;
+    } else if (/^-?\d+(\.\d+)?\s*,\s*-?\d+(\.\d+)?$/.test(rawMap)) {
+      mapUrl = 'https://www.google.com/maps?q=' + encodeURIComponent(rawMap.replace(/\s+/g, ''));
+      hasExactPin = true;
+    } else {
+      mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${item['Area / Locality'] || ''}, ${item['City'] || 'Nellore'}, Andhra Pradesh`);
+    }
+
+    return `
+      <div class="prop-card" data-type="${typeKey}">
+        <div class="card-img">
+          <img src="${escapeHtml(imgUrl)}" alt="${title}" loading="lazy" />
+          <div class="card-badges">
+            <span class="badge badge-green">VERIFIED</span>
+            <span class="badge badge-dark">${listingFor}</span>
+            ${status ? `<span class="badge badge-dark">${status.toUpperCase()}</span>` : ''}
+          </div>
+          <div class="card-price">${price}</div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">${title}</div>
+          <div class="card-loc">📍 ${area ? area + ', ' : ''}${city}</div>
+          <div class="card-specs">
+            ${bhk ? `<span class="card-spec">🛏 ${bhk}</span>` : ''}
+            ${sqft ? `<span class="card-spec">📐 ${sqft} Sq Ft</span>` : ''}
+            ${ankana ? `<span class="card-spec">📏 ${ankana} Ankanams</span>` : ''}
+          </div>
+          <div class="card-type">${propType} · Listed by ${ownerType} (${ownerName})</div>
+          <div class="card-cta-row">
+            <a href="https://wa.me/91${waNum}?text=${waMsg}" class="card-wa-btn" target="_blank" rel="noopener">
+              💬 WhatsApp ${ownerType}
+            </a>
+            <a href="${escapeHtml(mapUrl)}" class="card-map-btn" target="_blank" rel="noopener" title="${hasExactPin ? 'Open exact geo-tagged pin in Google Maps' : 'Search area on Google Maps'}">
+              📍 ${hasExactPin ? 'Exact Pin' : 'Map'}
+            </a>
+          </div>
+        </div>
+      </div>`;
+  }
+
   async function loadDynamicListings() {
+    const grid = document.getElementById('dynamic-grid');
+    const rentGrid = document.getElementById('rent-grid');
     if (GAS_LISTINGS_URL.includes('PLACEHOLDER')) return;
     try {
       const res = await fetch(GAS_LISTINGS_URL);
       const data = await res.json();
-      if (!data.success || !Array.isArray(data.listings) || data.listings.length === 0) return;
+      const all = (data.success && Array.isArray(data.listings)) ? data.listings : [];
+      const saleItems = all.filter(i => String(i['Listing For'] || '').toLowerCase() !== 'rent');
+      const rentItems = all.filter(i => String(i['Listing For'] || '').toLowerCase() === 'rent');
 
-      const wrap = document.getElementById('dynamic-listings-wrap');
-      const grid = document.getElementById('dynamic-grid');
-      if (!wrap || !grid) return;
+      if (grid) {
+        grid.innerHTML = saleItems.length > 0
+          ? saleItems.map(renderPropertyCard).join('')
+          : `<div style="grid-column:1/-1;text-align:center;padding:2.5rem 1rem;color:var(--text-muted);background:#f9fafb;border-radius:12px;border:1px dashed var(--border);">
+               🏠 No properties listed for sale yet. <a href="/homes/post-property.html" style="color:var(--cyan);font-weight:700;text-decoration:underline;">Post the first property FREE →</a>
+             </div>`;
+      }
 
-      grid.innerHTML = data.listings.map(item => {
-        const typeKey = mapPropType(item['Property Type']);
-        const waNum = String(item['WhatsApp Number'] || '9989224582').replace(/\D/g, '').slice(-10);
-        const title = escapeHtml(item['Title']);
-        const ownerName = escapeHtml(item['Owner Name'] || 'Owner');
-        const ownerType = escapeHtml(item['Owner Type'] || 'Owner');
-        const price = escapeHtml(item['Price'] || 'Price on Request');
-        const area = escapeHtml(item['Area / Locality'] || '');
-        const city = escapeHtml(item['City'] || 'Nellore');
-        const listingFor = escapeHtml(item['Listing For'] || 'Sale').toUpperCase();
-        const propType = escapeHtml(item['Property Type'] || 'Property');
-        const status = escapeHtml(item['Status'] || '');
-        const bhk = escapeHtml(item['BHK'] || '');
-        const sqft = escapeHtml(item['Size Sq Ft'] || '');
-        const ankana = escapeHtml(item['Size Ankanams'] || '');
-
-        const firstPhoto = String(item['Photo Links'] || '').split(/\r?\n/).find(u => u.trim().startsWith('http'));
-        const imgUrl = firstPhoto ? firstPhoto.trim() : 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&q=80';
-        const waMsg = encodeURIComponent(`Hi ${item['Owner Name'] || ''}, I saw your property "${item['Title']}" on Nellore Properties (verifyfirst.co.in/homes). Please share more details.`);
-
-        const rawMap = String(item['Map Link'] || item['Map link'] || item['map_link'] || item[''] || '').trim();
-        let mapUrl = '';
-        let hasExactPin = false;
-        if (rawMap.startsWith('http')) {
-          mapUrl = rawMap;
-          hasExactPin = true;
-        } else if (/^-?\d+(\.\d+)?\s*,\s*-?\d+(\.\d+)?$/.test(rawMap)) {
-          mapUrl = 'https://www.google.com/maps?q=' + encodeURIComponent(rawMap.replace(/\s+/g, ''));
-          hasExactPin = true;
-        } else {
-          mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${item['Area / Locality'] || ''}, ${item['City'] || 'Nellore'}, Andhra Pradesh`);
-        }
-
-        return `
-          <div class="prop-card" data-type="${typeKey}">
-            <div class="card-img">
-              <img src="${escapeHtml(imgUrl)}" alt="${title}" loading="lazy" />
-              <div class="card-badges">
-                <span class="badge badge-green">VERIFIED</span>
-                <span class="badge badge-dark">${listingFor}</span>
-                ${status ? `<span class="badge badge-dark">${status.toUpperCase()}</span>` : ''}
-              </div>
-              <div class="card-price">${price}</div>
-            </div>
-            <div class="card-body">
-              <div class="card-title">${title}</div>
-              <div class="card-loc">📍 ${area ? area + ', ' : ''}${city}</div>
-              <div class="card-specs">
-                ${bhk ? `<span class="card-spec">🛏 ${bhk}</span>` : ''}
-                ${sqft ? `<span class="card-spec">📐 ${sqft} Sq Ft</span>` : ''}
-                ${ankana ? `<span class="card-spec">📏 ${ankana} Ankanams</span>` : ''}
-              </div>
-              <div class="card-type">${propType} · Listed by ${ownerType} (${ownerName})</div>
-              <div class="card-cta-row">
-                <a href="https://wa.me/91${waNum}?text=${waMsg}" class="card-wa-btn" target="_blank" rel="noopener">
-                  💬 WhatsApp ${ownerType}
-                </a>
-                <a href="${escapeHtml(mapUrl)}" class="card-map-btn" target="_blank" rel="noopener" title="${hasExactPin ? 'Open exact geo-tagged pin in Google Maps' : 'Search area on Google Maps'}">
-                  📍 ${hasExactPin ? 'Exact Pin' : 'Map'}
-                </a>
-              </div>
-            </div>
-          </div>`;
-      }).join('');
-
-      wrap.style.display = 'block';
+      if (rentGrid && rentItems.length > 0) {
+        rentGrid.innerHTML = rentItems.map(renderPropertyCard).join('');
+      }
     } catch (err) {
       console.warn('Could not load dynamic listings:', err);
+      if (grid) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:2rem 1rem;color:var(--text-muted);">Could not load listings right now. Please refresh the page.</div>`;
+      }
     }
   }
 
