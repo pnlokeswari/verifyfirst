@@ -156,7 +156,7 @@
       <div class="form-grid">
         <div class="field">
           <label for="wa_number">WhatsApp Number <span class="req">*</span></label>
-          <input type="tel" id="wa_number" name="wa_number" placeholder="e.g. 9989224582" required maxlength="10" pattern="[6-9][0-9]{9}" />
+          <input type="tel" id="wa_number" name="wa_number" placeholder="e.g. 9876543210" required maxlength="10" pattern="[6-9][0-9]{9}" />
           <span class="hint">10-digit Indian mobile number. Buyers will WhatsApp this number directly.</span>
         </div>
         <div class="field">
@@ -309,11 +309,6 @@
           <span class="hint">💡 Listings with photos get 5× more enquiries.</span>
         </div>
       </div>
-
-      <div class="photo-hint" onclick="window.open('https://wa.me/919989224582?text=' + encodeURIComponent('Hi, I am sending my property photos for Nellore Properties.'), '_blank')">
-        <strong>📲 Or Send Photos via WhatsApp (+91 9989224582)</strong>
-        Prefer WhatsApp? Tap here or message your photos to <strong>+91 9989224582</strong> with your name — we'll attach them FREE.
-      </div>
     </div>
 
     <!-- Terms + Submit -->
@@ -330,13 +325,7 @@
       <button type="submit" class="submit-btn" id="submit-btn">
         🚀 Submit Property Listing — FREE
       </button>
-
-      <div class="or-divider">OR submit instantly via WhatsApp</div>
-
-      <button type="button" class="wa-submit" onclick="submitViaWhatsApp()">
-        💬 Submit via WhatsApp (Instant)
-      </button>
-      <p style="text-align:center;font-size:0.78rem;color:var(--muted);margin-top:0.8rem">Your listing will go live within 24 hours after a quick review.</p>
+      <p style="text-align:center;font-size:0.78rem;color:var(--muted);margin-top:0.8rem">Your listing &amp; photos are saved directly and published automatically.</p>
     </div>
   </form>
 
@@ -344,10 +333,9 @@
   <div class="success-screen" id="success-screen">
     <div class="icon">🎉</div>
     <h2>Listing Submitted!</h2>
-    <p>Thank you! Your property has been received. It will be reviewed and published within <strong>24 hours</strong>.<br><br>WhatsApp your property photos to <strong>+91 9989224582</strong> to make your listing stand out!</p>
-    <a href="https://wa.me/919989224582?text=Hi%2C%20I%20just%20submitted%20a%20property%20listing%20on%20Nellore%20Properties.%20Here%20are%20my%20photos." class="success-btn" target="_blank" rel="noopener">📸 Send Photos on WhatsApp</a>
+    <p>Thank you! Your property and photos have been saved. Buyers can now connect with you directly on your WhatsApp number.</p>
     <a href="https://whatsapp.com/channel/0029VbDBFhjGufIq946ASi35" class="success-btn" style="background:#25D366;" target="_blank" rel="noopener">📢 Follow WhatsApp Channel</a>
-    <a href="/homes/" class="success-btn outline">← Back to Listings</a>
+    <a href="/homes/" class="success-btn outline">← View Live Listings</a>
   </div>
 
 </div>
@@ -574,13 +562,6 @@
         await Promise.race([uploadPromise, new Promise(r => setTimeout(r, 1000))]);
       }
 
-      // Update success screen WhatsApp button with full listing summary
-      const msg = buildWhatsAppMsg(data);
-      const waSuccessBtn = document.querySelector('#success-screen .success-btn');
-      if (waSuccessBtn) {
-        waSuccessBtn.href = 'https://wa.me/919989224582?text=' + encodeURIComponent(msg);
-      }
-
       // Show success at ~1 sec
       document.getElementById('listingForm').style.display = 'none';
       document.getElementById('success-screen').style.display = 'block';
@@ -589,41 +570,9 @@
       btn.disabled = false;
       btn.textContent = '🚀 Submit Property Listing — FREE';
       const errBox = document.getElementById('form-error-msg');
-      errBox.textContent = '⚠️ Something went wrong. Please try again or tap "Submit via WhatsApp" below.';
+      errBox.textContent = '⚠️ Something went wrong. Please check your connection and try again.';
       errBox.style.display = 'block';
     }
-  }
-
-  function buildWhatsAppMsg(d) {
-    return `🏠 NEW PROPERTY LISTING — Nellore Properties
-
-👤 ${d.owner_type}: ${d.owner_name}
-📞 WhatsApp: ${d.wa_number}${d.alt_phone ? ' / ' + d.alt_phone : ''}
-
-🏷 Title: ${d.title}
-📂 Type: ${d.prop_type} — ${d.listing_type}
-💰 Price: ${d.price}
-📍 Location: ${d.area_locality}, ${d.city}
-${d.map_link ? '🗺 Map Pin: ' + d.map_link : ''}
-📐 Size: ${d.size_sqft ? d.size_sqft + ' Sq Ft' : ''}${d.size_ankana ? ' / ' + d.size_ankana + ' Ankanams' : ''}
-${d.bhk ? '🛏 BHK: ' + d.bhk : ''}
-${d.status ? '🏗 Status: ' + d.status : ''}
-
-📝 Description:
-${d.description}
-
-${d.photo_links ? '🔗 Photos: ' + d.photo_links : (d.photos_base64 && d.photos_base64.length ? '📸 Photos: ' + d.photos_base64.length + ' photo(s) uploaded on website' : '📸 Photos: To be sent via WhatsApp')}
-
-📅 Submitted: ${d.submitted_at}`;
-  }
-
-  function submitViaWhatsApp() {
-    if (!validateForm()) return;
-    const data = getFormData();
-    const msg = buildWhatsAppMsg(data);
-    window.open('https://wa.me/919989224582?text=' + encodeURIComponent(msg), '_blank');
-    document.getElementById('listingForm').style.display = 'none';
-    document.getElementById('success-screen').style.display = 'block';
   }
 </script>
 </body>
