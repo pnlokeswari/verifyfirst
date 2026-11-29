@@ -829,7 +829,7 @@
   <div class="np-modal">
     <button type="button" class="np-modal-close" onclick="closeAlertModal()">✕</button>
     <h3>🔔 Create Property Alert</h3>
-    <p style="font-size:0.83rem;color:var(--text-muted);margin-bottom:0.9rem;">Like BlaBlaCar alerts — enter your target area or GPS pin and we'll notify you when a matching property is listed!</p>
+    <p style="font-size:0.83rem;color:var(--text-muted);margin-bottom:0.9rem;">Enter your target area or GPS pin and validity date — we'll notify you when a matching property is listed.</p>
     <form onsubmit="submitAlert(event)">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;margin-bottom:0.65rem;">
         <select id="alert-for" style="padding:0.65rem;border:1px solid var(--border);border-radius:8px;font-size:0.85rem;">
@@ -857,6 +857,10 @@
           <option value="25">Within 25 km</option>
         </select>
         <input type="text" id="alert-budget" placeholder="Max Budget (optional)" style="padding:0.65rem;border:1px solid var(--border);border-radius:8px;font-size:0.85rem;" />
+      </div>
+      <div style="margin-bottom:0.65rem;">
+        <label for="alert-valid-until" style="display:block;font-size:0.78rem;font-weight:600;color:var(--blue);margin-bottom:0.25rem;">📅 Alert Valid Until (Stop alerts after this date)</label>
+        <input type="date" id="alert-valid-until" required style="width:100%;padding:0.65rem;border:1px solid var(--border);border-radius:8px;font-size:0.85rem;" />
       </div>
       <input type="tel" id="alert-wa" placeholder="Your WhatsApp Number (10 digits)" maxlength="10" style="width:100%;padding:0.65rem;border:1px solid var(--border);border-radius:8px;margin-bottom:0.65rem;font-size:0.85rem;" />
       <input type="email" id="alert-email" placeholder="Your Email ID (optional if WhatsApp given)" style="width:100%;padding:0.65rem;border:1px solid var(--border);border-radius:8px;margin-bottom:0.85rem;font-size:0.85rem;" />
@@ -1315,6 +1319,11 @@
     if (pinVal) locInput.value = areaText ? `${areaText} (${pinVal})` : pinVal;
     else if (viewerPoint) locInput.value = `${viewerPoint.lat.toFixed(5)}, ${viewerPoint.lng.toFixed(5)}`;
     document.getElementById('alert-radius').value = document.getElementById('locator-radius').value === '9999' ? '10' : document.getElementById('locator-radius').value;
+    const validInput = document.getElementById('alert-valid-until');
+    const today = new Date();
+    const defDate = new Date(today.getTime() + 30 * 86400000);
+    validInput.min = today.toISOString().split('T')[0];
+    if (!validInput.value) validInput.value = defDate.toISOString().split('T')[0];
     document.getElementById('alert-modal').classList.add('open');
   }
 
@@ -1351,6 +1360,7 @@
       area_or_gps: document.getElementById('alert-location').value.trim(),
       radius_km: document.getElementById('alert-radius').value,
       budget: document.getElementById('alert-budget').value.trim(),
+      valid_until: document.getElementById('alert-valid-until').value,
       whatsapp: wa,
       email: email
     };
