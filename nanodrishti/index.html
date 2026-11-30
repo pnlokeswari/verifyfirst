@@ -548,7 +548,25 @@
     }
 
     .service-icon {
-      font-size: 1.35rem;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .service-icon svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .service-card h3 {
@@ -1214,97 +1232,145 @@
 
     <div class="cards-grid" id="servicesGrid">
       <article class="service-card" data-cat="microscopy">
-        <div class="service-top"><span class="service-badge">SEM-EDS</span><span class="service-icon">🔬</span></div>
+        <div class="service-top">
+          <span class="service-badge">SEM-EDS</span>
+          <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6l-1 6h-4L9 3z"/><path d="M12 9v5"/><path d="M12 14l-5 5"/><path d="M12 14l5 5"/><path d="M4 20h16"/></svg></span>
+        </div>
         <h3>Scanning Electron Microscopy &amp; EDS</h3>
         <p>High-resolution surface imaging paired with elemental mapping for coatings, defects, and failure analysis.</p>
       </article>
 
       <article class="service-card" data-cat="microscopy">
-        <div class="service-top"><span class="service-badge">FIB-SEM</span><span class="service-icon">⚡</span></div>
+        <div class="service-top">
+          <span class="service-badge">FIB-SEM</span>
+          <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3l6 10L18 3"/><path d="M3 16h5v4h8v-4h5"/><path d="M12 13v5"/></svg></span>
+        </div>
         <h3>Focused Ion Beam – SEM</h3>
         <p>Nanoscale cross-sectioning, site-specific lamella prep, and 3D tomography for semiconductors and alloys.</p>
       </article>
 
       <article class="service-card" data-cat="microscopy">
-        <div class="service-top"><span class="service-badge">TEM</span><span class="service-icon">🔭</span></div>
+        <div class="service-top">
+          <span class="service-badge">TEM</span>
+          <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="9" cy="10" r="1.2"/><circle cx="15" cy="10" r="1.2"/><circle cx="12" cy="14.5" r="1.2"/><path d="M12 2v2M12 20v2"/></svg></span>
+        </div>
         <h3>Transmission Electron Microscopy</h3>
         <p>Atomic-scale imaging, electron diffraction, and nanoscale composition for nanoparticles and thin films.</p>
       </article>
 
       <article class="service-card" data-cat="microscopy">
-        <div class="service-top"><span class="service-badge">AFM</span><span class="service-icon">📐</span></div>
+        <div class="service-top">
+          <span class="service-badge">AFM</span>
+          <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h10l2 6"/><path d="M16 12l1.5 3.5"/><path d="M3 19c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg></span>
+        </div>
         <h3>Atomic Force Microscopy</h3>
         <p>3D nanoscale surface topography, roughness, adhesion, and mechanical property mapping.</p>
       </article>
 
       <article class="service-card" data-cat="microscopy">
-        <div class="service-top"><span class="service-badge">Profilometry</span><span class="service-icon">📏</span></div>
+        <div class="service-top">
+          <span class="service-badge">Profilometry</span>
+          <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v7"/><path d="M10 9l2 2 2-2"/><path d="M3 18h5v-4h6v4h7"/></svg></span>
+        </div>
         <h3>Surface Profilometry</h3>
         <p>Step height, film thickness, and roughness (Ra, Rz) measurements for coatings and MEMS devices.</p>
       </article>
 
       <article class="service-card" data-cat="spectroscopy">
-        <div class="service-top"><span class="service-badge">XRD</span><span class="service-icon">🌊</span></div>
+        <div class="service-top">
+          <span class="service-badge">XRD</span>
+          <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7l8 8 8-8"/><path d="M5 17h14"/><path d="M7 20h10"/><path d="M12 4v4"/></svg></span>
+        </div>
         <h3>X-Ray Diffraction</h3>
         <p>Crystal phase identification, crystallinity, lattice parameters, and thin-film structural analysis.</p>
       </article>
 
       <article class="service-card" data-cat="spectroscopy">
-        <div class="service-top"><span class="service-badge">FTIR</span><span class="service-icon">📊</span></div>
+        <div class="service-top">
+          <span class="service-badge">FTIR</span>
+          <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M3 6c3 0 3 11 5 11s2-9 4-9 2 12 4 12 2-14 5-14"/><path d="M3 20h18"/></svg></span>
+        </div>
         <h3>FTIR Spectroscopy</h3>
         <p>Rapid polymer identification, functional group verification, and foreign contamination screening.</p>
       </article>
 
       <article class="service-card" data-cat="spectroscopy">
-        <div class="service-top"><span class="service-badge">Raman</span><span class="service-icon">💡</span></div>
+        <div class="service-top">
+          <span class="service-badge">Raman</span>
+          <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 18h3l2-11 3 11 2-6 2 6h6"/><circle cx="19" cy="6" r="2"/></svg></span>
+        </div>
         <h3>Raman Spectroscopy</h3>
         <p>Non-destructive molecular fingerprinting, carbon/graphene defect analysis, and polymorph checks.</p>
       </article>
 
       <article class="service-card" data-cat="spectroscopy">
-        <div class="service-top"><span class="service-badge">UV-Vis</span><span class="service-icon">🌈</span></div>
+        <div class="service-top">
+          <span class="service-badge">UV-Vis</span>
+          <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 19c4 0 5-13 9-13s5 13 9 13"/><path d="M3 19h18"/></svg></span>
+        </div>
         <h3>UV-Vis Spectroscopy</h3>
         <p>Optical absorbance, bandgap estimation, concentration assays, and pigment/dye characterization.</p>
       </article>
 
       <article class="service-card" data-cat="spectroscopy">
-        <div class="service-top"><span class="service-badge">NMR</span><span class="service-icon">🧲</span></div>
+        <div class="service-top">
+          <span class="service-badge">NMR</span>
+          <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><path d="M9 12h6"/></svg></span>
+        </div>
         <h3>Nuclear Magnetic Resonance</h3>
         <p>Molecular structure elucidation, purity assessment, and chemical confirmation for organics and pharma.</p>
       </article>
 
       <article class="service-card" data-cat="chromatography">
-        <div class="service-top"><span class="service-badge">HPLC</span><span class="service-icon">🧪</span></div>
+        <div class="service-top">
+          <span class="service-badge">HPLC</span>
+          <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 19h18"/><path d="M5 19c1.5 0 2-12 3.5-12s2 12 3.5 12"/><path d="M13 19c1.5 0 2-8 3.5-8s2 8 3.5 8"/></svg></span>
+        </div>
         <h3>High-Performance Liquid Chromatography</h3>
         <p>Accurate separation and quantification for pharmaceuticals, food ingredients, and specialty chemicals.</p>
       </article>
 
       <article class="service-card" data-cat="chromatography">
-        <div class="service-top"><span class="service-badge">GC-MS</span><span class="service-icon">🔥</span></div>
+        <div class="service-top">
+          <span class="service-badge">GC-MS</span>
+          <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="12" r="5"/><circle cx="9" cy="12" r="2"/><path d="M14 12h7"/><path d="M18 8v8M21 10v4"/></svg></span>
+        </div>
         <h3>Gas Chromatography – Mass Spec</h3>
         <p>Volatile organic compounds (VOCs), residual solvents, aroma profiling, and trace impurity detection.</p>
       </article>
 
       <article class="service-card" data-cat="chromatography">
-        <div class="service-top"><span class="service-badge">LC-MS/MS</span><span class="service-icon">⚗️</span></div>
+        <div class="service-top">
+          <span class="service-badge">LC-MS/MS</span>
+          <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="6" height="10" rx="1.5"/><path d="M9 12h4"/><path d="M11 10l2 2-2 2"/><rect x="15" y="7" width="6" height="10" rx="1.5"/></svg></span>
+        </div>
         <h3>Liquid Chromatography Tandem MS</h3>
         <p>Ultra-sensitive trace quantification, metabolite profiling, and complex residue screening.</p>
       </article>
 
       <article class="service-card" data-cat="chromatography">
-        <div class="service-top"><span class="service-badge">MALDI-TOF</span><span class="service-icon">🧬</span></div>
+        <div class="service-top">
+          <span class="service-badge">MALDI-TOF</span>
+          <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5l4 4"/><path d="M4 17h16"/><path d="M8 17V9M12 17V6M16 17v-5M19 17v-8"/></svg></span>
+        </div>
         <h3>MALDI-TOF Mass Spectrometry</h3>
         <p>High-throughput molecular weight profiling for polymers, peptides, proteins, and biomolecules.</p>
       </article>
 
       <article class="service-card" data-cat="chromatography">
-        <div class="service-top"><span class="service-badge">ICP-MS</span><span class="service-icon">🌍</span></div>
+        <div class="service-top">
+          <span class="service-badge">ICP-MS</span>
+          <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3c2.5 3 4 5.5 4 8a4 4 0 1 1-8 0c0-2.5 1.5-5 4-8z"/><path d="M6 19h12"/><path d="M9 19v2M15 19v2"/></svg></span>
+        </div>
         <h3>Inductively Coupled Plasma MS</h3>
         <p>Ultra-trace elemental and heavy metal quantification (ppb–ppt) across industrial and environmental matrices.</p>
       </article>
 
       <article class="service-card service-card-custom" data-cat="all">
-        <div class="service-top"><span class="service-badge">Custom</span><span class="service-icon">➕</span></div>
+        <div class="service-top">
+          <span class="service-badge">Custom</span>
+          <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span>
+        </div>
         <h3>Specialized &amp; Multi-Technique Studies</h3>
         <p>Not sure which test fits? Share your objective and our scientists will design a tailored analytical workflow.</p>
       </article>
