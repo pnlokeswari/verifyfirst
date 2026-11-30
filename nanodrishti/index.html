@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <title>Nano Drishti Analytical Services | Advanced Material Characterization & Testing</title>
+  <meta name="description" content="Nano Drishti Analytical Services — India's trusted partner for SEM-EDS, TEM, AFM, XRD, FTIR, Raman, HPLC, GC-MS, ICP-MS, NMR and advanced analytical testing solutions for industry and research." />
+  <link rel="canonical" href="https://verifyfirst.co.in/nanodrishti/" />
+  <meta property="og:title" content="Nano Drishti Analytical Services" />
+  <meta property="og:description" content="Advanced material characterization, microscopy, spectroscopy and analytical testing solutions across India." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://verifyfirst.co.in/nanodrishti/" />
+  <meta property="og:image" content="https://verifyfirst.co.in/nanodrishti/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Nano Drishti Analytical Services" />
+  <meta name="twitter:description" content="Advanced material characterization, spectroscopy, and analytical testing solutions." />
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "Nano Drishti Analytical Services",
+        "url": "https://verifyfirst.co.in/nanodrishti/",
+        "description": "Scientific and analytical service provider specializing in advanced material characterization, microscopy, spectroscopy, and analytical testing solutions.",
+        "areaServed": "India",
+        "serviceType": ["Material Characterization", "Microscopy", "Spectroscopy", "Analytical Testing", "Failure Analysis", "Quality Control"],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "availableLanguage": ["English", "Telugu", "Hindi"]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What analytical techniques does Nano Drishti offer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nano Drishti offers SEM-EDS, FIB-SEM, TEM, AFM, XRD, FTIR, Raman Spectroscopy, UV-Vis Spectroscopy, Profilometry, HPLC, GC-MS, LC-MS/MS, MALDI-TOF, ICP-MS, and NMR among other specialized techniques."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which industries does Nano Drishti serve?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We serve automotive, aerospace, electronics, metals & metallurgy, chemicals, pharmaceuticals, biotechnology, healthcare, polymers, energy & batteries, food & agriculture, academic institutions, research laboratories, and government organizations."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I request an analytical test?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Submit your enquiry via our Contact & Quote Request form with details about your sample, required technique, and application. Our team will respond within 24–48 hours."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Nano Drishti provide customized analytical reports?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every project receives a detailed, customized analytical report with interpretation and technical consultation tailored to your specific application and industry needs."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --navy: #0a1628;
+      --navy2: #0d1f3c;
+      --blue: #1a3a6b;
+      --accent: #0077cc;
+      --accent2: #00b4d8;
+      --gold: #f0a500;
+      --light: #f4f7fb;
+      --white: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --card-bg: #ffffff;
+      --success: #0ea472;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    /* ===== READING PROGRESS BAR ===== */
+    #progress-bar {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      z-index: 9999; transition: width 0.1s linear;
+    }
+
+    /* ===== NAV ===== */
+    nav {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(10,22,40,0.97);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 24px; height: 64px;
+    }
+
+    .nav-logo {
+      display: flex; align-items: center; gap: 12px; text-decoration: none;
+    }
+
+    .nav-logo-icon {
+      width: 40px; height: 40px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; font-weight: 900; color: #fff;
+      letter-spacing: -1px;
+    }
+
+    .nav-logo-text { color: #fff; }
+    .nav-logo-text .brand { font-size: 1rem; font-weight: 700; display: block; }
+    .nav-logo-text .sub { font-size: 0.65rem; color: var(--accent2); letter-spacing: 1px; text-transform: uppercase; }
+
+    .nav-links {
+      display: flex; gap: 4px; list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.8); text-decoration: none;
+      padding: 8px 14px; border-radius: 6px;
+      font-size: 0.875rem; font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .nav-links a:hover { color: #fff; background: rgba(255,255,255,0.1); }
+
+    .nav-cta {
+      background: var(--accent) !important; color: #fff !important;
+      border-radius: 20px !important; padding: 8px 20px !important;
+    }
+    .nav-cta:hover { background: #0066bb !important; }
+
+    .hamburger {
+      display: none; background: none; border: none;
+      color: #fff; font-size: 1.5rem; cursor: pointer;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 50%, #0d2b4e 100%);
+      position: relative; overflow: hidden;
+      padding: 100px 24px 80px;
+      text-align: center;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(0,119,204,0.15) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(0,180,216,0.12) 0%, transparent 50%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.025'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(0,180,216,0.15); border: 1px solid rgba(0,180,216,0.3);
+      color: var(--accent2); padding: 6px 16px; border-radius: 20px;
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 800; color: #fff;
+      max-width: 760px; margin: 0 auto 16px;
+      line-height: 1.25;
+    }
+
+    .hero h1 span { color: var(--accent2); }
+
+    .hero-tagline {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: rgba(255,255,255,0.75);
+      max-width: 620px; margin: 0 auto 36px;
+    }
+
+    .hero-btns {
+      display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #005fa3);
+      color: #fff; padding: 14px 32px; border-radius: 8px;
+      font-weight: 700; font-size: 1rem; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(0,119,204,0.4);
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,119,204,0.5); }
+
+    .btn-outline {
+      background: transparent;
+      color: #fff; padding: 14px 32px; border-radius: 8px;
+      font-weight: 600; font-size: 1rem; text-decoration: none;
+      border: 2px solid rgba(255,255,255,0.4);
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.1); }
+
+    .hero-stats {
+      display: flex; gap: 32px; justify-content: center; flex-wrap: wrap;
+      margin-top: 56px; position: relative;
+    }
+
+    .hero-stat {
+      text-align: center;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px; padding: 20px 28px;
+    }
+
+    .hero-stat .num { font-size: 2rem; font-weight: 800; color: var(--accent2); display: block; }
+    .hero-stat .lbl { font-size: 0.8rem; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 1px; }
+
+    /* ===== SECTION COMMON ===== */
+    section { padding: 80px 24px; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+
+    .section-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--accent); font-size: 0.8rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px;
+    }
+
+    .section-label::before {
+      content: ''; display: block; width: 24px; height: 2px;
+      background: var(--accent);
+    }
+
+    h2.section-title {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 800; color: var(--navy); margin-bottom: 12px;
+    }
+
+    .section-desc {
+      color: var(--muted); font-size: 1rem;
+      max-width: 600px; margin-bottom: 48px;
+    }
+
+    /* ===== SERVICES ===== */
+    #services { background: var(--light); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .service-card {
+      background: var(--white); border-radius: 14px;
+      border: 1px solid var(--border);
+      padding: 24px; position: relative; overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .service-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.1); }
+
+    .service-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+
+    .service-icon {
+      width: 48px; height: 48px;
+      background: linear-gradient(135deg, rgba(0,119,204,0.1), rgba(0,180,216,0.1));
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 16px;
+    }
+
+    .service-name {
+      font-size: 0.95rem; font-weight: 700; color: var(--navy); margin-bottom: 6px;
+    }
+
+    .service-abbr {
+      display: inline-block; font-size: 0.75rem; font-weight: 700;
+      color: var(--accent); background: rgba(0,119,204,0.08);
+      border-radius: 4px; padding: 2px 8px; margin-bottom: 8px;
+    }
+
+    .service-desc {
+      font-size: 0.82rem; color: var(--muted); line-height: 1.5;
+    }
+
+    /* ===== INDUSTRIES ===== */
+    #industries { background: var(--white); }
+
+    .industries-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 16px;
+    }
+
+    .industry-card {
+      background: var(--light); border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: 20px 16px; text-align: center;
+      transition: all 0.25s; cursor: default;
+    }
+
+    .industry-card:hover {
+      background: linear-gradient(135deg, var(--accent), #005fa3);
+      border-color: transparent; transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0,119,204,0.25);
+    }
+
+    .industry-card:hover .industry-name { color: #fff; }
+    .industry-card:hover .industry-icon { background: rgba(255,255,255,0.15); }
+
+    .industry-icon {
+      font-size: 2rem; margin-bottom: 10px;
+      display: flex; justify-content: center;
+      width: 56px; height: 56px; align-items: center;
+      background: rgba(0,119,204,0.1); border-radius: 12px;
+      margin: 0 auto 12px;
+    }
+
+    .industry-name {
+      font-size: 0.82rem; font-weight: 700; color: var(--navy);
+      transition: color 0.25s;
+    }
+
+    /* ===== WHY US ===== */
+    #why { background: var(--navy); }
+
+    #why h2.section-title { color: #fff; }
+    #why .section-label { color: var(--accent2); }
+    #why .section-label::before { background: var(--accent2); }
+    #why .section-desc { color: rgba(255,255,255,0.65); }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .why-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px; padding: 28px;
+      transition: background 0.25s;
+    }
+
+    .why-card:hover { background: rgba(255,255,255,0.09); }
+
+    .why-num {
+      font-size: 2.5rem; font-weight: 900;
+      color: rgba(0,180,216,0.3); line-height: 1; margin-bottom: 12px;
+    }
+
+    .why-title { font-size: 1rem; font-weight: 700; color: #fff; margin-bottom: 8px; }
+    .why-desc { font-size: 0.85rem; color: rgba(255,255,255,0.6); line-height: 1.6; }
+
+    /* ===== HOW WE WORK ===== */
+    #process { background: var(--light); }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0; position: relative;
+    }
+
+    .process-step {
+      text-align: center; padding: 32px 20px; position: relative;
+    }
+
+    .process-step:not(:last-child)::after {
+      content: '→';
+      position: absolute; right: -10px; top: 50%; transform: translateY(-50%);
+      font-size: 1.5rem; color: var(--accent); z-index: 1;
+    }
+
+    .step-num {
+      width: 56px; height: 56px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 50%; margin: 0 auto 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.1rem; color: #fff;
+      box-shadow: 0 4px 16px rgba(0,119,204,0.4);
+    }
+
+    .step-title { font-size: 0.95rem; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .step-desc { font-size: 0.8rem; color: var(--muted); }
+
+    /* ===== FAQ ===== */
+    #faq { background: var(--white); }
+
+    .faq-list { max-width: 760px; }
+
+    .faq-item {
+      border: 1px solid var(--border); border-radius: 10px;
+      margin-bottom: 12px; overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%; background: none; border: none;
+      padding: 18px 20px; text-align: left;
+      font-size: 0.95rem; font-weight: 600; color: var(--navy);
+      cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+      gap: 12px; transition: background 0.2s;
+    }
+
+    .faq-q:hover { background: var(--light); }
+    .faq-q .arrow { transition: transform 0.25s; font-size: 1.1rem; color: var(--accent); flex-shrink: 0; }
+    .faq-item.open .faq-q .arrow { transform: rotate(180deg); }
+
+    .faq-a {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.25s;
+      background: var(--light);
+    }
+
+    .faq-item.open .faq-a { max-height: 300px; }
+    .faq-a p { padding: 16px 20px; font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+
+    /* ===== CONTACT ===== */
+    #contact { background: var(--light); }
+
+    .contact-wrap {
+      display: grid; grid-template-columns: 1fr 1.6fr; gap: 48px;
+      align-items: start;
+    }
+
+    .contact-info h3 { font-size: 1.3rem; font-weight: 700; color: var(--navy); margin-bottom: 16px; }
+    .contact-info p { font-size: 0.9rem; color: var(--muted); margin-bottom: 24px; line-height: 1.6; }
+
+    .contact-badges { display: flex; flex-direction: column; gap: 12px; }
+
+    .contact-badge {
+      display: flex; align-items: flex-start; gap: 12px;
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px 16px;
+    }
+
+    .contact-badge .badge-icon {
+      font-size: 1.3rem; flex-shrink: 0; margin-top: 2px;
+    }
+
+    .contact-badge .badge-label {
+      font-size: 0.75rem; color: var(--muted); text-transform: uppercase;
+      letter-spacing: 1px; margin-bottom: 2px;
+    }
+
+    .contact-badge .badge-val {
+      font-size: 0.9rem; font-weight: 600; color: var(--navy);
+    }
+
+    .quote-form {
+      background: var(--white); border-radius: 16px;
+      border: 1px solid var(--border);
+      padding: 36px; box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+    }
+
+    .quote-form h3 { font-size: 1.1rem; font-weight: 700; color: var(--navy); margin-bottom: 24px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .form-group { margin-bottom: 16px; }
+
+    .form-group label {
+      display: block; font-size: 0.8rem; font-weight: 600;
+      color: var(--muted); text-transform: uppercase;
+      letter-spacing: 0.5px; margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 8px; padding: 10px 14px;
+      font-size: 0.9rem; color: var(--text);
+      background: var(--light);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0,119,204,0.1);
+      background: #fff;
+    }
+
+    .form-group textarea { resize: vertical; min-height: 90px; }
+
+    #form-success, #form-error {
+      display: none; padding: 12px 16px; border-radius: 8px;
+      font-size: 0.88rem; font-weight: 600; margin-bottom: 16px;
+    }
+
+    #form-success { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+    #form-error { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+    .btn-submit {
+      width: 100%; background: linear-gradient(135deg, var(--accent), #005fa3);
+      color: #fff; border: none; border-radius: 8px;
+      padding: 14px 24px; font-size: 1rem; font-weight: 700;
+      cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+      font-family: inherit;
+    }
+
+    .btn-submit:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0,119,204,0.4); }
+    .btn-submit:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--navy); color: rgba(255,255,255,0.65);
+      padding: 48px 24px 24px;
+    }
+
+    .footer-inner { max-width: 1200px; margin: 0 auto; }
+
+    .footer-top {
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand .brand-name {
+      font-size: 1.1rem; font-weight: 800; color: #fff; margin-bottom: 10px;
+    }
+
+    .footer-brand p { font-size: 0.82rem; line-height: 1.6; }
+
+    .footer-col h4 {
+      font-size: 0.8rem; font-weight: 700; color: #fff;
+      text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px;
+    }
+
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 8px; }
+    .footer-col ul li a {
+      color: rgba(255,255,255,0.6); text-decoration: none;
+      font-size: 0.82rem; transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--accent2); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px;
+      font-size: 0.78rem;
+    }
+
+    .footer-bottom a { color: var(--accent2); text-decoration: none; }
+
+    /* ===== STICKY BOTTOM CTA ===== */
+    .sticky-cta {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: var(--navy);
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding: 10px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      z-index: 999; transform: translateY(100%);
+      transition: transform 0.3s ease;
+    }
+
+    .sticky-cta.visible { transform: translateY(0); }
+    .sticky-cta p { color: rgba(255,255,255,0.8); font-size: 0.85rem; }
+    .sticky-cta a {
+      background: var(--accent); color: #fff;
+      padding: 10px 20px; border-radius: 6px;
+      text-decoration: none; font-weight: 700; font-size: 0.85rem;
+      white-space: nowrap; flex-shrink: 0;
+    }
+
+    /* ===== MOBILE NAV ===== */
+    @media (max-width: 768px) {
+      .hamburger { display: block; }
+      .nav-links {
+        display: none; flex-direction: column;
+        position: absolute; top: 64px; left: 0; right: 0;
+        background: var(--navy); padding: 16px;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+      }
+      .nav-links.open { display: flex; }
+      nav { position: relative; }
+
+      .contact-wrap { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .process-step::after { display: none; }
+      .hero-stats { gap: 16px; }
+      .hero-stat { padding: 14px 20px; }
+    }
+
+    @media (max-width: 480px) {
+      .footer-top { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+
+<body>
+
+<div id="progress-bar"></div>
+
+<!-- ===== STICKY BOTTOM CTA ===== -->
+<div class="sticky-cta" id="stickyCta">
+  <p>🔬 Need analytical testing? Let's talk.</p>
+  <a href="#contact">Request a Quote</a>
+</div>
+
+<!-- ===== NAV ===== -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-icon">ND</div>
+      <div class="nav-logo-text">
+        <span class="brand">Nano Drishti</span>
+        <span class="sub">Analytical Services</span>
+      </div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#industries">Industries</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#process">How It Works</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+  <div style="position:relative;z-index:1;">
+    <div class="hero-badge">🔬 Scientific Analytical Services · India</div>
+
+    <h1>Advanced <span>Material Characterization</span> &amp; Analytical Testing Solutions</h1>
+
+    <p class="hero-tagline">
+      Nano Drishti Analytical Services — Your trusted partner for SEM-EDS, TEM, AFM, XRD, FTIR, Raman, HPLC, GC-MS, ICP-MS, NMR and 15+ specialized analytical techniques.
+    </p>
+
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">📋 Request a Quote</a>
+      <a href="#services" class="btn-outline">🔭 Explore Services</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="num">15+</span>
+        <span class="lbl">Analytical Techniques</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num">12+</span>
+        <span class="lbl">Industries Served</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num">100%</span>
+        <span class="lbl">Customized Reports</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num">24–48h</span>
+        <span class="lbl">Response Time</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section id="services">
+  <div class="section-inner">
+    <div class="section-label">Our Capabilities</div>
+    <h2 class="section-title">Analytical Techniques &amp; Services</h2>
+    <p class="section-desc">World-class analytical techniques delivered with customized reports and technical consultation for every project.</p>
+
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="service-icon">🔬</div>
+        <div class="service-abbr">SEM-EDS</div>
+        <div class="service-name">Scanning Electron Microscopy with EDS</div>
+        <div class="service-desc">High-resolution surface imaging combined with elemental composition analysis for materials, coatings, and failure studies.</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">⚡</div>
+        <div class="service-abbr">FIB-SEM</div>
+        <div class="service-name">Focused Ion Beam – SEM</div>
+        <div class="service-desc">Nanoscale cross-sectioning, site-specific sample preparation, and 3D tomography for semiconductor and advanced materials.</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🔭</div>
+        <div class="service-abbr">TEM</div>
+        <div class="service-name">Transmission Electron Microscopy</div>
+        <div class="service-desc">Atomic-resolution imaging, diffraction, and elemental mapping to reveal internal microstructure of nanomaterials.</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">📐</div>
+        <div class="service-abbr">AFM</div>
+        <div class="service-name">Atomic Force Microscopy</div>
+        <div class="service-desc">Surface topography, roughness, mechanical properties (hardness, adhesion) and electrical characterization at nanoscale.</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🌊</div>
+        <div class="service-abbr">XRD</div>
+        <div class="service-name">X-Ray Diffraction</div>
+        <div class="service-desc">Phase identification, crystal structure determination, and quantitative analysis of crystalline materials and thin films.</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">📊</div>
+        <div class="service-abbr">FTIR</div>
+        <div class="service-name">Fourier Transform Infrared Spectroscopy</div>
+        <div class="service-desc">Chemical fingerprinting, polymer identification, contamination analysis, and functional group characterization.</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">💡</div>
+        <div class="service-abbr">Raman</div>
+        <div class="service-name">Raman Spectroscopy</div>
+        <div class="service-desc">Non-destructive molecular characterization, defect analysis in graphene/carbon materials, and pharmaceutical identification.</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🌈</div>
+        <div class="service-abbr">UV-Vis</div>
+        <div class="service-name">UV-Vis Spectroscopy</div>
+        <div class="service-desc">Optical properties, bandgap determination, concentration measurements, and dye/pigment analysis.</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">📏</div>
+        <div class="service-abbr">Profilometry</div>
+        <div class="service-name">Surface Profilometry</div>
+        <div class="service-desc">Thin film thickness, step height, surface roughness (Ra, Rz) and topography measurements for coatings and MEMS.</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🧪</div>
+        <div class="service-abbr">HPLC</div>
+        <div class="service-name">High-Performance Liquid Chromatography</div>
+        <div class="service-desc">Separation, identification, and quantification of chemical compounds in pharmaceuticals, food, and environmental samples.</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🔥</div>
+        <div class="service-abbr">GC-MS</div>
+        <div class="service-name">Gas Chromatography – Mass Spectrometry</div>
+        <div class="service-desc">Volatile organic compounds detection, residual solvents, flavor profiling, and environmental contaminant analysis.</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">⚗️</div>
+        <div class="service-abbr">LC-MS/MS</div>
+        <div class="service-name">Liquid Chromatography Tandem MS</div>
+        <div class="service-desc">Ultra-sensitive trace analysis, drug metabolite identification, pesticide residues, and complex mixture characterization.</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🧬</div>
+        <div class="service-abbr">MALDI-TOF</div>
+        <div class="service-name">MALDI-TOF Mass Spectrometry</div>
+        <div class="service-desc">Protein/polymer mass profiling, microbial identification, and high-throughput biomolecule characterization.</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🌍</div>
+        <div class="service-abbr">ICP-MS</div>
+        <div class="service-name">Inductively Coupled Plasma MS</div>
+        <div class="service-desc">Ultra-trace elemental analysis (ppb–ppt), heavy metals, isotope ratios in environmental, geological, and industrial samples.</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🧲</div>
+        <div class="service-abbr">NMR</div>
+        <div class="service-name">Nuclear Magnetic Resonance Spectroscopy</div>
+        <div class="service-desc">Structural elucidation, compound identification, purity analysis, and dynamic studies of organic and pharmaceutical molecules.</div>
+      </div>
+
+      <div class="service-card" style="border: 2px dashed var(--accent); background: rgba(0,119,204,0.03);">
+        <div class="service-icon">➕</div>
+        <div class="service-abbr">Custom</div>
+        <div class="service-name">Other Specialized Techniques</div>
+        <div class="service-desc">Don't see your requirement? Contact us — we offer additional specialized analytical solutions tailored to your specific needs.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== INDUSTRIES ===== -->
+<section id="industries">
+  <div class="section-inner">
+    <div class="section-label">Markets We Serve</div>
+    <h2 class="section-title">Industries &amp; Sectors</h2>
+    <p class="section-desc">Supporting manufacturers, R&amp;D centers, startups, universities, and government organizations across India.</p>
+
+    <div class="industries-grid">
+      <div class="industry-card">
+        <div class="industry-icon">🚗</div>
+        <div class="industry-name">Automotive</div>
+      </div>
+      <div class="industry-card">
+        <div class="industry-icon">✈️</div>
+        <div class="industry-name">Aerospace &amp; Defence</div>
+      </div>
+      <div class="industry-card">
+        <div class="industry-icon">💻</div>
+        <div class="industry-name">Electronics &amp; Semiconductors</div>
+      </div>
+      <div class="industry-card">
+        <div class="industry-icon">⚙️</div>
+        <div class="industry-name">Metals &amp; Metallurgy</div>
+      </div>
+      <div class="industry-card">
+        <div class="industry-icon">🧫</div>
+        <div class="industry-name">Chemicals &amp; Petrochemicals</div>
+      </div>
+      <div class="industry-card">
+        <div class="industry-icon">💊</div>
+        <div class="industry-name">Pharmaceuticals</div>
+      </div>
+      <div class="industry-card">
+        <div class="industry-icon">🧬</div>
+        <div class="industry-name">Biotechnology &amp; Healthcare</div>
+      </div>
+      <div class="industry-card">
+        <div class="industry-icon">🧴</div>
+        <div class="industry-name">Polymers, Plastics &amp; Coatings</div>
+      </div>
+      <div class="industry-card">
+        <div class="industry-icon">🔋</div>
+        <div class="industry-name">Energy, Batteries &amp; Solar</div>
+      </div>
+      <div class="industry-card">
+        <div class="industry-icon">🌾</div>
+        <div class="industry-name">Food &amp; Agriculture</div>
+      </div>
+      <div class="industry-card">
+        <div class="industry-icon">🏛️</div>
+        <div class="industry-name">Academic Institutions</div>
+      </div>
+      <div class="industry-card">
+        <div class="industry-icon">🏛️</div>
+        <div class="industry-name">Research Labs &amp; Govt. Orgs</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY US ===== -->
+<section id="why">
+  <div class="section-inner">
+    <div class="section-label">Our Advantage</div>
+    <h2 class="section-title">Why Choose Nano Drishti?</h2>
+    <p class="section-desc">We combine analytical depth, technical expertise, and responsive service to deliver value at every step.</p>
+
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-num">01</div>
+        <div class="why-title">Outsourced Lab — Zero Capital Investment</div>
+        <div class="why-desc">Access world-class analytical infrastructure without the burden of equipment purchase, maintenance, or dedicated lab staff.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">02</div>
+        <div class="why-title">Customized Analytical Reports</div>
+        <div class="why-desc">Every project is delivered with a detailed, interpretation-driven report tailored to your specific application, industry, and audience.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">03</div>
+        <div class="why-title">Expert Technical Consultation</div>
+        <div class="why-desc">Our specialists help you select the right technique, design experiments, and interpret results — not just run tests.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">04</div>
+        <div class="why-title">Multi-Technique Approach</div>
+        <div class="why-desc">With 15+ techniques under one roof, we can design comprehensive characterization workflows to answer complex materials questions.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">05</div>
+        <div class="why-title">Fast Turnaround &amp; Communication</div>
+        <div class="why-desc">We respond to enquiries within 24–48 hours and provide project timelines upfront with regular status updates.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">06</div>
+        <div class="why-title">Confidential &amp; Reliable</div>
+        <div class="why-desc">We treat your samples, data, and intellectual property with the highest standards of confidentiality and professional integrity.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section id="process">
+  <div class="section-inner">
+    <div class="section-label">Our Process</div>
+    <h2 class="section-title">How It Works</h2>
+    <p class="section-desc">A streamlined, transparent process from your first enquiry to final report delivery.</p>
+
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-num">1</div>
+        <div class="step-title">Submit Enquiry</div>
+        <div class="step-desc">Share your sample details, required technique, and application via the form below.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">2</div>
+        <div class="step-title">Feasibility Review</div>
+        <div class="step-desc">Our experts assess your requirements and suggest the optimal analytical approach.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">3</div>
+        <div class="step-title">Sample Submission</div>
+        <div class="step-desc">Ship or hand-deliver your sample. We guide you on preparation and packaging requirements.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">4</div>
+        <div class="step-title">Analysis &amp; Testing</div>
+        <div class="step-desc">We execute the agreed analytical plan with precision and quality controls.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">5</div>
+        <div class="step-title">Report Delivery</div>
+        <div class="step-desc">Receive a comprehensive, customized report with data, interpretation, and expert commentary.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section id="faq">
+  <div class="section-inner">
+    <div class="section-label">Common Questions</div>
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <p class="section-desc">Quick answers to help you get started.</p>
+
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <button class="faq-q">What analytical techniques do you offer? <span class="arrow">▾</span></button>
+        <div class="faq-a"><p>We offer SEM-EDS, FIB-SEM, TEM, AFM, XRD, FTIR, Raman, UV-Vis, Profilometry, HPLC, GC-MS, LC-MS/MS, MALDI-TOF, ICP-MS, NMR, and additional specialized techniques. If your requirement isn't listed, contact us — we can often accommodate custom needs.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">How do I send a sample for analysis? <span class="arrow">▾</span></button>
+        <div class="faq-a"><p>Once you submit your enquiry and we confirm feasibility and pricing, we'll provide detailed sample preparation guidelines and a shipping address. For some techniques, hand-delivery is preferred for fragile or sensitive samples.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">How long does analysis take? <span class="arrow">▾</span></button>
+        <div class="faq-a"><p>Turnaround time depends on the technique and complexity. Typical analysis ranges from 2–10 working days. Rush services are available for time-critical projects — mention this in your enquiry.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">Do you provide reports with interpretation? <span class="arrow">▾</span></button>
+        <div class="faq-a"><p>Yes. Every report is customized with raw data, processed results, interpretation in the context of your application, and actionable insights. We don't just hand over spectra — we help you understand what it means.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">Is my data and IP kept confidential? <span class="arrow">▾</span></button>
+        <div class="faq-a"><p>Absolutely. We treat all sample data, experimental details, and results as strictly confidential. NDAs are available on request for sensitive industrial or pharmaceutical projects.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">What are your charges? <span class="arrow">▾</span></button>
+        <div class="faq-a"><p>Pricing varies by technique, number of samples, and complexity. Submit your requirements via the quote form and we'll provide a detailed, transparent cost estimate within 24–48 hours.</p></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-label">Get In Touch</div>
+    <h2 class="section-title">Request a Quote</h2>
+
+    <div class="contact-wrap">
+      <div class="contact-info">
+        <h3>Let's Solve Your Analytical Challenge</h3>
+        <p>Share your requirements and we'll recommend the right technique, timeline, and cost. No commitment required for the initial discussion.</p>
+
+        <div class="contact-badges">
+          <div class="contact-badge">
+            <div class="badge-icon">📧</div>
+            <div>
+              <div class="badge-label">Email</div>
+              <div class="badge-val">info@nanodrishti.com <em style="font-size:0.75rem;color:var(--muted);">(Update before launch)</em></div>
+            </div>
+          </div>
+          <div class="contact-badge">
+            <div class="badge-icon">📞</div>
+            <div>
+              <div class="badge-label">Phone / WhatsApp</div>
+              <div class="badge-val">+91 XXXXX XXXXX <em style="font-size:0.75rem;color:var(--muted);">(Update before launch)</em></div>
+            </div>
+          </div>
+          <div class="contact-badge">
+            <div class="badge-icon">🕐</div>
+            <div>
+              <div class="badge-label">Response Time</div>
+              <div class="badge-val">Within 24–48 Business Hours</div>
+            </div>
+          </div>
+          <div class="contact-badge">
+            <div class="badge-icon">📍</div>
+            <div>
+              <div class="badge-label">Location</div>
+              <div class="badge-val">India <em style="font-size:0.75rem;color:var(--muted);">(City TBD)</em></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quote-form">
+        <h3>📋 Submit Your Enquiry</h3>
+
+        <div id="form-success">✅ Thank you! We'll get back to you within 24–48 hours.</div>
+        <div id="form-error">⚠️ Please fill in all required fields before submitting.</div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name *</label>
+            <input type="text" id="f-name" placeholder="Dr. / Mr. / Ms. ..." />
+          </div>
+          <div class="form-group">
+            <label>Organization *</label>
+            <input type="text" id="f-org" placeholder="Company / University / Lab" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email Address *</label>
+            <input type="email" id="f-email" placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <label>Phone / WhatsApp</label>
+            <input type="tel" id="f-phone" placeholder="+91 XXXXX XXXXX" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Technique / Service Required *</label>
+          <select id="f-service">
+            <option value="">— Select a technique —</option>
+            <option>SEM-EDS (Scanning Electron Microscopy with EDS)</option>
+            <option>FIB-SEM (Focused Ion Beam – SEM)</option>
+            <option>TEM (Transmission Electron Microscopy)</option>
+            <option>AFM (Atomic Force Microscopy)</option>
+            <option>XRD (X-Ray Diffraction)</option>
+            <option>FTIR (Fourier Transform Infrared Spectroscopy)</option>
+            <option>Raman Spectroscopy</option>
+            <option>UV-Vis Spectroscopy</option>
+            <option>Profilometry</option>
+            <option>HPLC (High-Performance Liquid Chromatography)</option>
+            <option>GC-MS (Gas Chromatography – Mass Spectrometry)</option>
+            <option>LC-MS/MS (Liquid Chromatography Tandem MS)</option>
+            <option>MALDI-TOF</option>
+            <option>ICP-MS (Inductively Coupled Plasma MS)</option>
+            <option>NMR (Nuclear Magnetic Resonance)</option>
+            <option>Multiple Techniques / Custom Package</option>
+            <option>Not sure — Need consultation</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Application / Industry *</label>
+          <select id="f-industry">
+            <option value="">— Select your industry —</option>
+            <option>Automotive</option>
+            <option>Aerospace &amp; Defence</option>
+            <option>Electronics &amp; Semiconductors</option>
+            <option>Metals &amp; Metallurgy</option>
+            <option>Chemicals &amp; Petrochemicals</option>
+            <option>Pharmaceuticals</option>
+            <option>Biotechnology &amp; Healthcare</option>
+            <option>Polymers, Plastics &amp; Coatings</option>
+            <option>Energy, Batteries &amp; Solar</option>
+            <option>Food &amp; Agriculture</option>
+            <option>Academic / Research</option>
+            <option>Government Organisation</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Sample Description &amp; Requirements *</label>
+          <textarea id="f-desc" placeholder="Briefly describe your sample type, what you need to know, and any specific requirements (number of samples, urgency, etc.)…"></textarea>
+        </div>
+
+        <button class="btn-submit" id="submitBtn" onclick="submitForm()">🚀 Submit Enquiry</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="brand-name">🔬 Nano Drishti Analytical Services</div>
+        <p>Advanced material characterization, microscopy, spectroscopy, and analytical testing solutions for industry and research across India.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Techniques</h4>
+        <ul>
+          <li><a href="#services">SEM-EDS / FIB-SEM</a></li>
+          <li><a href="#services">TEM / AFM</a></li>
+          <li><a href="#services">XRD / FTIR / Raman</a></li>
+          <li><a href="#services">HPLC / GC-MS</a></li>
+          <li><a href="#services">ICP-MS / NMR</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Industries</h4>
+        <ul>
+          <li><a href="#industries">Automotive / Aerospace</a></li>
+          <li><a href="#industries">Electronics / Semiconductors</a></li>
+          <li><a href="#industries">Pharma / Biotech</a></li>
+          <li><a href="#industries">Energy / Batteries</a></li>
+          <li><a href="#industries">Academic / Research</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#why">Why Choose Us</a></li>
+          <li><a href="#process">How It Works</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Get a Quote</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Nano Drishti Analytical Services. All Rights Reserved.</span>
+      <span>Scientific analytical testing solutions across India.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Progress bar
+  window.addEventListener('scroll', () => {
+    const el = document.documentElement;
+    const progress = (el.scrollTop / (el.scrollHeight - el.clientHeight)) * 100;
+    document.getElementById('progress-bar').style.width = progress + '%';
+    document.getElementById('stickyCta').classList.toggle('visible', el.scrollTop > 400);
+  });
+
+  // Hamburger
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+
+  // Close nav on link click (mobile)
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  // Form submission
+  function submitForm() {
+    const name = document.getElementById('f-name').value.trim();
+    const org = document.getElementById('f-org').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    const service = document.getElementById('f-service').value;
+    const industry = document.getElementById('f-industry').value;
+    const desc = document.getElementById('f-desc').value.trim();
+
+    const errEl = document.getElementById('form-error');
+    const sucEl = document.getElementById('form-success');
+    errEl.style.display = 'none';
+    sucEl.style.display = 'none';
+
+    if (!name || !org || !email || !service || !industry || !desc) {
+      errEl.style.display = 'block';
+      errEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRe.test(email)) {
+      errEl.textContent = '⚠️ Please enter a valid email address.';
+      errEl.style.display = 'block';
+      return;
+    }
+
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.textContent = '⏳ Sending…';
+
+    // Compose mailto link as fallback (can be replaced with backend later)
+    const subject = encodeURIComponent(`Analytical Enquiry: ${service} — ${org}`);
+    const body = encodeURIComponent(
+      `Name: ${name}\nOrganization: ${org}\nEmail: ${email}\nService: ${service}\nIndustry: ${industry}\n\nSample Description:\n${desc}`
+    );
+    window.location.href = `mailto:info@nanodrishti.com?subject=${subject}&body=${body}`;
+
+    setTimeout(() => {
+      sucEl.style.display = 'block';
+      sucEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      btn.disabled = false;
+      btn.textContent = '🚀 Submit Enquiry';
+      document.querySelectorAll('#f-name,#f-org,#f-email,#f-phone,#f-desc').forEach(el => el.value = '');
+      document.getElementById('f-service').value = '';
+      document.getElementById('f-industry').value = '';
+    }, 1500);
+  }
+</script>
+
+</body>
+</html>
