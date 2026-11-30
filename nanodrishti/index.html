@@ -1224,11 +1224,12 @@
     });
   });
 
-  // Form submission
-  function submitForm() {
+  // Form submission with automatic email trigger via FormSubmit AJAX
+  async function submitForm() {
     const name = document.getElementById('f-name').value.trim();
     const org = document.getElementById('f-org').value.trim();
     const email = document.getElementById('f-email').value.trim();
+    const phone = document.getElementById('f-phone').value.trim();
     const service = document.getElementById('f-service').value;
     const industry = document.getElementById('f-industry').value;
     const desc = document.getElementById('f-desc').value.trim();
@@ -1239,6 +1240,7 @@
     sucEl.style.display = 'none';
 
     if (!name || !org || !email || !service || !industry || !desc) {
+      errEl.textContent = '⚠️ Please fill in all required fields before submitting.';
       errEl.style.display = 'block';
       errEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
@@ -1248,29 +1250,59 @@
     if (!emailRe.test(email)) {
       errEl.textContent = '⚠️ Please enter a valid email address.';
       errEl.style.display = 'block';
+      errEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
     }
 
     const btn = document.getElementById('submitBtn');
     btn.disabled = true;
-    btn.textContent = '⏳ Sending…';
+    btn.textContent = '⏳ Sending Enquiry…';
 
-    // Compose mailto link as fallback (can be replaced with backend later)
-    const subject = encodeURIComponent(`Analytical Enquiry: ${service} — ${org}`);
-    const body = encodeURIComponent(
-      `Name: ${name}\nOrganization: ${org}\nEmail: ${email}\nService: ${service}\nIndustry: ${industry}\n\nSample Description:\n${desc}`
-    );
-    window.location.href = `mailto:nanodrishti@gmail.com?subject=${subject}&body=${body}`;
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/nanodrishti@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          _subject: `New Analytical Enquiry: ${service} — ${org}`,
+          _replyto: email,
+          _template: 'table',
+          _captcha: 'false',
+          Name: name,
+          Organization: org,
+          Email: email,
+          Phone_WhatsApp: phone || 'Not provided',
+          Technique_Requested: service,
+          Industry: industry,
+          Sample_Description: desc
+        })
+      });
 
-    setTimeout(() => {
+      const data = await response.json();
+      if (!response.ok || (data.success !== 'true' && data.success !== true)) {
+        throw new Error(data.message || 'Submission failed');
+      }
+
+      sucEl.textContent = '✅ Enquiry sent to Nano Drishti! Our team will respond within 24–48 business hours.';
       sucEl.style.display = 'block';
       sucEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      btn.disabled = false;
-      btn.textContent = '🚀 Submit Enquiry';
       document.querySelectorAll('#f-name,#f-org,#f-email,#f-phone,#f-desc').forEach(el => el.value = '');
       document.getElementById('f-service').value = '';
       document.getElementById('f-industry').value = '';
-    }, 1500);
+    } catch (err) {
+      const subject = encodeURIComponent(`Analytical Enquiry: ${service} — ${org}`);
+      const body = encodeURIComponent(
+        `Name: ${name}\nOrganization: ${org}\nEmail: ${email}\nPhone: ${phone || 'N/A'}\nService: ${service}\nIndustry: ${industry}\n\nSample Description:\n${desc}`
+      );
+      errEl.innerHTML = `⚠️ Could not send automatically right now. Please <a href="mailto:nanodrishti@gmail.com?subject=${subject}&body=${body}" style="color:#991b1b;text-decoration:underline;font-weight:700;">click here to send via your email app</a> or WhatsApp +91 89517 64325.`;
+      errEl.style.display = 'block';
+      errEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '🚀 Submit Enquiry';
+    }
   }
 </script>
 
