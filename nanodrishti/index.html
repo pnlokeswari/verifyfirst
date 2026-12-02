@@ -2116,6 +2116,12 @@
 
       const data = await response.json();
       if (!response.ok || (data.success !== 'true' && data.success !== true)) {
+        if (data.message && data.message.toLowerCase().includes('activation')) {
+          sucEl.textContent = 'Enquiry received! A one-time activation link has been sent to nanodrishti@gmail.com — please click "Activate Form" in that email to complete setup.';
+          sucEl.style.display = 'block';
+          sucEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
         throw new Error(data.message || 'Submission failed');
       }
 
