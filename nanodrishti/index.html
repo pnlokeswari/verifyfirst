@@ -2095,17 +2095,12 @@
     btn.textContent = 'Sending Enquiry…';
 
     try {
-      const response = await fetch('https://formsubmit.co/ajax/nanodrishti@gmail.com', {
+      const response = await fetch('https://script.google.com/macros/s/AKfycbyaCQFRhiVSbs6BuVOhSHoJkhhdrcheePXj7KZSXYTInhbnJTKzrYWMV0YXjndimI1Yjw/exec', {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
+          'Content-Type': 'text/plain;charset=utf-8'
         },
         body: JSON.stringify({
-          _subject: `New Analytical Enquiry: ${service} — ${org}`,
-          _replyto: email,
-          _template: 'table',
-          _captcha: 'false',
           Name: name,
           Organization: org,
           Email: email,
@@ -2117,13 +2112,7 @@
       });
 
       const data = await response.json();
-      if (!response.ok || (data.success !== 'true' && data.success !== true)) {
-        if (data.message && data.message.toLowerCase().includes('activation')) {
-          sucEl.textContent = 'Enquiry received! A one-time activation link has been sent to nanodrishti@gmail.com — please click "Activate Form" in that email to complete setup.';
-          sucEl.style.display = 'block';
-          sucEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          return;
-        }
+      if (!response.ok || (data.success !== true && data.success !== 'true')) {
         throw new Error(data.message || 'Submission failed');
       }
 
