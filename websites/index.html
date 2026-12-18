@@ -592,6 +592,17 @@
           </div>
         </div>
 
+        <!-- Honeypot field for bots -->
+        <div style="position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden;" aria-hidden="true">
+          <label for="b-hp-website">Leave this field blank</label>
+          <input type="text" id="b-hp-website" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="form-group" style="margin-top:14px;">
+          <label for="b-spam-ans" id="b-spam-label">Quick Anti-Spam Check *</label>
+          <input type="number" id="b-spam-ans" inputmode="numeric" placeholder="Enter the sum" required />
+        </div>
+
         <div class="submit-row">
           <button type="button" class="btn btn-primary" id="submitBtn" onclick="submitIntake('email')">Request Free Preview →</button>
           <button type="button" class="btn btn-whatsapp" onclick="submitIntake('whatsapp')">Send via WhatsApp</button>
@@ -612,6 +623,17 @@
   const INTAKE_GAS_URL = '';
   const ADMIN_EMAIL = 'pnlokeswari@gmail.com';
   const ADMIN_WHATSAPP = '919989224582';
+  const PAGE_LOADED_AT = Date.now();
+  const COOLDOWN_MS = 120000;
+
+  let spamA = 0, spamB = 0;
+  function refreshSpamCheck() {
+    spamA = Math.floor(Math.random() * 8) + 2;
+    spamB = Math.floor(Math.random() * 8) + 1;
+    document.getElementById('b-spam-label').textContent = `Quick Anti-Spam Check: What is ${spamA} + ${spamB}? *`;
+    document.getElementById('b-spam-ans').value = '';
+  }
+  refreshSpamCheck();
 
   const hamburger = document.getElementById('hamburger');
   const navMenu = document.getElementById('navMenu');
@@ -667,12 +689,53 @@
     errEl.style.display = 'none';
     sucEl.style.display = 'none';
 
-    if (!business || !owner || !phone || !email || !industry || !desc) {
-      errEl.textContent = 'Please fill in all required fields marked with *.';
+    const showErr = (msg) => {
+      errEl.textContent = msg;
       errEl.style.display = 'block';
       errEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      return;
+    };
+
+    // 1. Honeypot & fast-bot check
+    if (document.getElementById('b-hp-website').value.trim() !== '') return;
+    if (Date.now() - PAGE_LOADED_AT < 4000) {
+      return showErr('Please take a moment to review your details before submitting.');
     }
+
+    // 2. Cooldown rate limit (2 minutes)
+    try {
+      const lastTs = Number(localStorage.getItem('vf_last_intake_ts') || 0);
+      if (lastTs && Date.now() - lastTs < COOLDOWN_MS) {
+        return showErr('You recently submitted a request. Please wait 2 minutes before sending another.');
+      }
+    } catch (_) {}
+
+    if (!business || !owner || !phone || !email || !industry || !desc) {
+      return showErr('Please fill in all required fields marked with *.');
+    }
+
+    // 3. Phone, email & content spam checks
+    if (phone.replace(/\D/g, '').length < 10) {
+      return showErr('Please enter a valid 10-digit WhatsApp / Mobile number.');
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return showErr('Please enter a valid email address.');
+    }
+    if (desc.length < 15) {
+      return showErr('Please write a brief description of your business and services (at least 15 characters).');
+    }
+    const urlCount = (desc.match(/https?:\/\//gi) || []).length;
+    if (urlCount > 2 || /\b(casino|crypto|forex|viagra|backlinks|porn)\b/i.test(desc)) {
+      return showErr('Your description appears to contain spam links or blocked keywords.');
+    }
+
+    // 4. Math verification
+    const ans = Number(document.getElementById('b-spam-ans').value.trim());
+    if (ans !== spamA + spamB) {
+      refreshSpamCheck();
+      return showErr('Incorrect anti-spam sum. Please try the new check above.');
+    }
+
+    try { localStorage.setItem('vf_last_intake_ts', String(Date.now())); } catch (_) {}
 
     const summary =
       `New VerifyFirst Website Preview Request\n` +
