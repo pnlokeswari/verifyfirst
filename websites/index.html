@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <title>VerifyFirst Websites | Send Your Visiting Card, Preview Your Live Website First</title>
+  <meta name="description" content="Upload your business card and description to get a live, mobile-first website preview on verifyfirst.co.in before you pay. Full domain, SSL, and enquiry email launch." />
+  <link rel="canonical" href="https://verifyfirst.co.in/websites/" />
+  <meta property="og:title" content="VerifyFirst Websites — Preview Your Website Before You Pay" />
+  <meta property="og:description" content="Share your visiting card and business details. We build a live website preview on verifyfirst.co.in first—launch on your own domain only when you love it." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://verifyfirst.co.in/websites/" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --text: #0F172A;
+      --muted: #475569;
+      --subtle: #64748B;
+      --border: #E2E8F0;
+      --primary: #2563EB;
+      --primary-hover: #1D4ED8;
+      --primary-soft: #EFF6FF;
+      --teal: #0D9488;
+      --teal-soft: #F0FDFA;
+      --radius: 14px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 12px 28px -6px rgba(15, 23, 42, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, .brand-title {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+    .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Navbar */
+    .navbar {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      min-height: 64px; gap: 12px;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; min-height: 44px;
+    }
+    .logo-mark {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--teal));
+      color: #FFFFFF; font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800; font-size: 0.95rem;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-title { display: block; font-size: 1rem; font-weight: 800; line-height: 1.15; }
+    .brand-sub { display: block; font-size: 0.7rem; font-weight: 600; color: var(--primary); text-transform: uppercase; letter-spacing: 0.06em; }
+
+    .hamburger {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 44px; min-height: 44px;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 10px; color: var(--text); font-size: 1.2rem; cursor: pointer;
+    }
+    .nav-menu {
+      display: none; position: absolute; top: 100%; left: 0; right: 0;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 12px 20px 20px; box-shadow: var(--shadow-md);
+      flex-direction: column; gap: 6px;
+    }
+    .nav-menu.open { display: flex; }
+    .nav-menu a {
+      display: flex; align-items: center; min-height: 44px; padding: 10px 14px;
+      border-radius: 10px; text-decoration: none; font-weight: 500;
+      font-size: 0.95rem; color: var(--muted);
+    }
+    .nav-menu a:hover { background: var(--bg); color: var(--text); }
+    .nav-menu a.nav-cta {
+      background: var(--primary); color: #FFFFFF; font-weight: 600;
+      justify-content: center; margin-top: 6px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 48px; padding: 12px 24px; border-radius: 10px;
+      font-family: inherit; font-weight: 600; font-size: 0.96rem;
+      text-decoration: none; cursor: pointer; border: 1.5px solid transparent;
+      transition: all 0.2s ease; width: 100%;
+    }
+    .btn-primary {
+      background: var(--primary); color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);
+    }
+    .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
+    .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-whatsapp { background: #16A34A; color: #FFFFFF; }
+    .btn-whatsapp:hover { background: #15803D; }
+
+    /* Hero */
+    .hero {
+      background:
+        radial-gradient(circle at 90% 10%, rgba(37, 99, 235, 0.08), transparent 45%),
+        radial-gradient(circle at 10% 85%, rgba(13, 148, 136, 0.07), transparent 45%),
+        var(--surface);
+      padding: 48px 0 56px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: var(--teal-soft); color: var(--teal);
+      font-size: 0.8rem; font-weight: 700; margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(1.9rem, 5.5vw, 3.1rem);
+      font-weight: 800; line-height: 1.15; margin-bottom: 16px;
+    }
+    .hero h1 .accent { color: var(--primary); }
+    .hero-sub { font-size: 1.04rem; color: var(--muted); margin-bottom: 22px; max-width: 56ch; }
+    .hero-bullets { list-style: none; display: grid; gap: 10px; margin-bottom: 26px; }
+    .hero-bullets li { display: flex; align-items: flex-start; gap: 10px; font-weight: 500; font-size: 0.95rem; }
+    .hero-bullets .chk { color: var(--teal); font-weight: 800; flex-shrink: 0; }
+    .hero-actions { display: flex; flex-direction: column; gap: 12px; }
+
+    .preview-card {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 16px; padding: 22px; box-shadow: var(--shadow-md);
+    }
+    .preview-bar {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 12px; margin-bottom: 16px;
+      font-size: 0.82rem; color: var(--muted); font-weight: 600;
+    }
+    .preview-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); flex-shrink: 0; }
+    .preview-card h3 { font-size: 1.08rem; margin-bottom: 6px; }
+    .preview-card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 14px; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .tag {
+      font-size: 0.78rem; font-weight: 600; padding: 4px 10px;
+      border-radius: 6px; background: var(--primary-soft); color: var(--primary);
+    }
+
+    /* Sections */
+    section.band { padding: 56px 0; }
+    section.band-white {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .section-header { max-width: 640px; margin-bottom: 32px; }
+    .section-tag {
+      display: inline-block; font-size: 0.78rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--teal); margin-bottom: 8px;
+    }
+    .section-title { font-size: clamp(1.5rem, 4vw, 2.15rem); font-weight: 800; line-height: 1.2; margin-bottom: 10px; }
+    .section-lead { font-size: 1rem; color: var(--muted); }
+
+    .steps-grid, .features-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow-sm);
+    }
+    .step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--primary); color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; margin-bottom: 12px;
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 6px; }
+    .card p { font-size: 0.92rem; color: var(--muted); }
+
+    /* Intake Form */
+    .intake-wrap { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: start; }
+    .form-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px 20px; box-shadow: var(--shadow-md);
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .form-group label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 6px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; min-height: 46px; padding: 10px 14px;
+      border: 1.5px solid var(--border); border-radius: 10px;
+      background: var(--bg); color: var(--text);
+      font-family: inherit; font-size: 0.95rem; outline: none;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      background: var(--surface); border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .form-group textarea { min-height: 110px; resize: vertical; }
+
+    .upload-box {
+      border: 1.5px dashed #93C5FD; background: var(--primary-soft);
+      border-radius: 12px; padding: 16px; text-align: center; cursor: pointer;
+    }
+    .upload-box input[type="file"] { display: none; }
+    .upload-label { font-size: 0.9rem; font-weight: 600; color: var(--primary); cursor: pointer; display: block; }
+    .upload-hint { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+    #cardPreviewWrap { display: none; margin-top: 12px; }
+    #cardPreviewImg { max-width: 100%; max-height: 180px; border-radius: 8px; border: 1px solid var(--border); }
+    #fileNameNote { font-size: 0.84rem; color: var(--teal); font-weight: 600; margin-top: 6px; }
+
+    #form-success, #form-error {
+      display: none; padding: 14px 16px; border-radius: 10px;
+      font-size: 0.9rem; font-weight: 600; margin-bottom: 16px; line-height: 1.5;
+    }
+    #form-success { background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; }
+    #form-error { background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; }
+
+    .submit-row { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 18px; }
+
+    footer {
+      background: #0F172A; color: #94A3B8; padding: 36px 0;
+      font-size: 0.86rem; text-align: center;
+    }
+    footer a { color: #93C5FD; text-decoration: none; }
+
+    @media (min-width: 640px) {
+      .hero-actions { flex-direction: row; flex-wrap: wrap; }
+      .btn { width: auto; }
+      .form-grid.two-col { grid-template-columns: repeat(2, 1fr); }
+      .submit-row { grid-template-columns: repeat(2, 1fr); }
+      .form-card { padding: 32px; }
+    }
+    @media (min-width: 768px) {
+      .hamburger { display: none; }
+      .nav-menu {
+        display: flex; position: static; flex-direction: row; align-items: center;
+        background: transparent; border: none; box-shadow: none; padding: 0; gap: 4px;
+      }
+      .nav-menu a { padding: 8px 14px; font-size: 0.9rem; }
+      .nav-menu a.nav-cta { margin-top: 0; margin-left: 8px; padding: 10px 18px; }
+      .steps-grid { grid-template-columns: repeat(3, 1fr); }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1024px) {
+      section.band { padding: 80px 0; }
+      .hero { padding: 72px 0 80px; }
+      .hero-grid { grid-template-columns: 1.2fr 0.9fr; gap: 44px; }
+      .features-grid { grid-template-columns: repeat(3, 1fr); }
+      .intake-wrap { grid-template-columns: 0.85fr 1.25fr; gap: 40px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container nav-inner">
+    <a href="#top" class="nav-logo">
+      <div class="logo-mark">VF</div>
+      <div>
+        <span class="brand-title">VerifyFirst</span>
+        <span class="brand-sub">Website Studio</span>
+      </div>
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="nav-menu" id="navMenu">
+      <a href="#how">How It Works</a>
+      <a href="#example">Live Example</a>
+      <a href="#included">What's Included</a>
+      <a href="#request" class="nav-cta">Get Free Preview</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow">✨ Verify First, Pay Later</div>
+      <h1>Send Your Visiting Card. <span class="accent">See Your Live Website First.</span></h1>
+      <p class="hero-sub">
+        Share your business card, brochure, or a short description. We build a live, mobile-first preview on <strong>verifyfirst.co.in</strong> so you can test it before spending a rupee.
+      </p>
+      <ul class="hero-bullets">
+        <li><span class="chk">✓</span><span>Live preview link on <code>verifyfirst.co.in/your-business</code> to share with your team</span></li>
+        <li><span class="chk">✓</span><span>Custom mobile-first design with your logo, services &amp; enquiry form</span></li>
+        <li><span class="chk">✓</span><span>Pay only when you're ready to publish on your own <code>.com</code> / <code>.in</code> domain</span></li>
+      </ul>
+      <div class="hero-actions">
+        <a href="#request" class="btn btn-primary">Request My Free Preview →</a>
+        <a href="#example" class="btn btn-secondary">See Live Client Example</a>
+      </div>
+    </div>
+
+    <div class="preview-card" id="example">
+      <div class="preview-bar">
+        <span class="preview-dot"></span>
+        <span>https://verifyfirst.co.in/nanodrishti/</span>
+      </div>
+      <h3>Recent Build: Nano Drishti Analytical Services</h3>
+      <p>Built from a visiting card and one brochure photo—reviewed on VerifyFirst, then launched live on <strong>www.nanodrishti.com</strong> with SSL &amp; Google Workspace email.</p>
+      <div class="tag-row">
+        <span class="tag">Mobile-First UI</span>
+        <span class="tag">16 Custom SVG Visuals</span>
+        <span class="tag">Enquiry Form</span>
+        <span class="tag">Custom Domain + SSL</span>
+      </div>
+      <a href="https://verifyfirst.co.in/nanodrishti/" target="_blank" rel="noopener" class="btn btn-secondary">Open Live Preview ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">3-Step Process</span>
+      <h2 class="section-title">From Visiting Card to Live Website</h2>
+      <p class="section-lead">No complicated website builders, no upfront risk, and no technical jargon.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="card">
+        <div class="step-num">1</div>
+        <h3>Share Card &amp; Description</h3>
+        <p>Upload your visiting card or brochure and tell us about your business, services, and target customers.</p>
+      </div>
+      <div class="card">
+        <div class="step-num">2</div>
+        <h3>Verify Your Live Preview</h3>
+        <p>We publish a working preview on <strong>verifyfirst.co.in</strong>. Check it on your phone, test the form, and request edits.</p>
+      </div>
+      <div class="card">
+        <div class="step-num">3</div>
+        <h3>Launch on Your Domain</h3>
+        <p>Love the preview? Confirm and we publish it to your own domain with HTTPS, favicon, SEO, and enquiry alerts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-white" id="included">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">What You Get</span>
+      <h2 class="section-title">Built for Speed, Trust &amp; Enquiries</h2>
+    </div>
+    <div class="features-grid">
+      <div class="card">
+        <h3>📱 Mobile-First &amp; Fast</h3>
+        <p>Clean typography, 44px+ tap targets, and instant loading on mobile networks across India.</p>
+      </div>
+      <div class="card">
+        <h3>📩 Automated Enquiry Alerts</h3>
+        <p>Customer enquiries go straight to your email inbox and Google Sheet—never lose a lead.</p>
+      </div>
+      <div class="card">
+        <h3>🔒 Free SSL &amp; ₹0/mo Hosting</h3>
+        <p>Hosted on reliable static infrastructure with HTTPS enabled and zero recurring server bloat.</p>
+      </div>
+      <div class="card">
+        <h3>🔍 Google SEO &amp; Schema</h3>
+        <p>Structured JSON-LD business schema, sitemap.xml, and meta tags ready for Google Search.</p>
+      </div>
+      <div class="card">
+        <h3>🎨 Custom Graphics &amp; Logo</h3>
+        <p>We extract your logo from your card and craft crisp diagrams/visuals for your services.</p>
+      </div>
+      <div class="card">
+        <h3>🤝 Full Ownership Handover</h3>
+        <p>You always own your domain, website code ZIP, and enquiry data with zero lock-in.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="request">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Start Free Preview</span>
+      <h2 class="section-title">Submit Your Business Details</h2>
+      <p class="section-lead">Fill out the details below and attach your visiting card. We will share your preview link on <strong>verifyfirst.co.in</strong>.</p>
+    </div>
+
+    <div class="intake-wrap">
+      <div class="card">
+        <h3>What Helps Us Build Faster</h3>
+        <p style="margin-top:8px;">Include as much detail as you have—even a rough photo of your visiting card is enough to get started:</p>
+        <ul class="hero-bullets" style="margin-top:16px; margin-bottom:0;">
+          <li><span class="chk">✓</span><span>Visiting card photo or company brochure</span></li>
+          <li><span class="chk">✓</span><span>List of key products or services</span></li>
+          <li><span class="chk">✓</span><span>Target customers / cities served</span></li>
+          <li><span class="chk">✓</span><span>Preferred contact phone &amp; email</span></li>
+        </ul>
+      </div>
+
+      <div class="form-card">
+        <div id="form-success"></div>
+        <div id="form-error"></div>
+
+        <div class="form-grid two-col">
+          <div class="form-group">
+            <label for="b-name">Business / Brand Name *</label>
+            <input type="text" id="b-name" placeholder="e.g., Sri Sai Diagnostics" required />
+          </div>
+          <div class="form-group">
+            <label for="b-owner">Your Name *</label>
+            <input type="text" id="b-owner" placeholder="Full Name" required />
+          </div>
+        </div>
+
+        <div class="form-grid two-col" style="margin-top:14px;">
+          <div class="form-group">
+            <label for="b-phone">WhatsApp / Mobile Number *</label>
+            <input type="tel" id="b-phone" placeholder="+91 XXXXX XXXXX" required />
+          </div>
+          <div class="form-group">
+            <label for="b-email">Email Address *</label>
+            <input type="email" id="b-email" placeholder="you@business.com" required />
+          </div>
+        </div>
+
+        <div class="form-grid two-col" style="margin-top:14px;">
+          <div class="form-group">
+            <label for="b-industry">Business Category *</label>
+            <select id="b-industry" required>
+              <option value="">Select category</option>
+              <option>Laboratory / Scientific Services</option>
+              <option>Healthcare / Clinic / Diagnostics</option>
+              <option>Manufacturing / Industrial</option>
+              <option>Real Estate / Construction</option>
+              <option>Consulting / Professional Services</option>
+              <option>Retail / Local Business</option>
+              <option>Education / Training</option>
+              <option>Startup / Tech</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="b-slug">Preferred Preview Name</label>
+            <input type="text" id="b-slug" placeholder="verifyfirst.co.in/your-name" />
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top:14px;">
+          <label for="b-desc">Business Description &amp; Services *</label>
+          <textarea id="b-desc" placeholder="Describe what your business does, your main services/products, target customers, and office address..." required></textarea>
+        </div>
+
+        <div class="form-group" style="margin-top:14px;">
+          <label>Visiting Card / Brochure (Optional)</label>
+          <label class="upload-box" for="b-file">
+            <input type="file" id="b-file" accept="image/*,.pdf" />
+            <span class="upload-label">📎 Tap to Attach Visiting Card Photo or Brochure PDF</span>
+            <span class="upload-hint">Supports JPG, PNG, WebP, or PDF</span>
+          </label>
+          <div id="cardPreviewWrap">
+            <img id="cardPreviewImg" alt="Visiting card preview" />
+            <div id="fileNameNote"></div>
+          </div>
+        </div>
+
+        <div class="submit-row">
+          <button type="button" class="btn btn-primary" id="submitBtn" onclick="submitIntake('email')">Request Free Preview →</button>
+          <button type="button" class="btn btn-whatsapp" onclick="submitIntake('whatsapp')">Send via WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© 2026 <a href="https://verifyfirst.co.in/">VerifyFirst.co.in</a> · Website Preview Studio</p>
+  </div>
+</footer>
+
+<script>
+  // Optional Google Apps Script Web App URL for storing leads + card image in Google Sheet/Drive
+  const INTAKE_GAS_URL = '';
+  const ADMIN_EMAIL = 'pnlokeswari@gmail.com';
+  const ADMIN_WHATSAPP = '919989224582';
+
+  const hamburger = document.getElementById('hamburger');
+  const navMenu = document.getElementById('navMenu');
+  hamburger.addEventListener('click', () => {
+    const open = navMenu.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', String(open));
+    hamburger.textContent = open ? '✕' : '☰';
+  });
+  document.querySelectorAll('.nav-menu a').forEach(a => {
+    a.addEventListener('click', () => {
+      navMenu.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      hamburger.textContent = '☰';
+    });
+  });
+
+  let cardBase64 = '';
+  let cardFileName = '';
+  document.getElementById('b-file').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    const wrap = document.getElementById('cardPreviewWrap');
+    const img = document.getElementById('cardPreviewImg');
+    const note = document.getElementById('fileNameNote');
+    if (!file) { wrap.style.display = 'none'; cardBase64 = ''; cardFileName = ''; return; }
+    cardFileName = file.name;
+    wrap.style.display = 'block';
+    note.textContent = `Selected: ${file.name} (${Math.round(file.size / 1024)} KB)`;
+    if (file.type.startsWith('image/')) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        img.src = reader.result;
+        img.style.display = 'inline-block';
+        cardBase64 = reader.result;
+      };
+      reader.readAsDataURL(file);
+    } else {
+      img.style.display = 'none';
+      cardBase64 = '';
+    }
+  });
+
+  async function submitIntake(mode) {
+    const business = document.getElementById('b-name').value.trim();
+    const owner = document.getElementById('b-owner').value.trim();
+    const phone = document.getElementById('b-phone').value.trim();
+    const email = document.getElementById('b-email').value.trim();
+    const industry = document.getElementById('b-industry').value;
+    const slug = document.getElementById('b-slug').value.trim() || business.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const desc = document.getElementById('b-desc').value.trim();
+
+    const errEl = document.getElementById('form-error');
+    const sucEl = document.getElementById('form-success');
+    errEl.style.display = 'none';
+    sucEl.style.display = 'none';
+
+    if (!business || !owner || !phone || !email || !industry || !desc) {
+      errEl.textContent = 'Please fill in all required fields marked with *.';
+      errEl.style.display = 'block';
+      errEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    const summary =
+      `New VerifyFirst Website Preview Request\n` +
+      `Business: ${business}\n` +
+      `Contact: ${owner}\n` +
+      `WhatsApp/Phone: ${phone}\n` +
+      `Email: ${email}\n` +
+      `Category: ${industry}\n` +
+      `Suggested Preview: verifyfirst.co.in/${slug}\n` +
+      `Attachment: ${cardFileName || 'None (attach in chat/email)'}\n\n` +
+      `Description:\n${desc}`;
+
+    if (mode === 'whatsapp') {
+      const waUrl = `https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent(summary)}`;
+      window.open(waUrl, '_blank', 'noopener');
+      sucEl.textContent = 'Opening WhatsApp! Please also attach your visiting card photo/brochure in the chat if selected.';
+      sucEl.style.display = 'block';
+      return;
+    }
+
+    if (INTAKE_GAS_URL) {
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Submitting…';
+      try {
+        const res = await fetch(INTAKE_GAS_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ business, owner, phone, email, industry, slug, desc, cardFileName, cardBase64 })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) throw new Error('Failed');
+        sucEl.textContent = `Request received for ${business}! We will share your live preview link on verifyfirst.co.in/${slug} soon.`;
+        sucEl.style.display = 'block';
+      } catch (e) {
+        window.location.href = `mailto:${ADMIN_EMAIL}?subject=${encodeURIComponent('Website Preview Request: ' + business)}&body=${encodeURIComponent(summary)}`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Request Free Preview →';
+      }
+      return;
+    }
+
+    window.location.href = `mailto:${ADMIN_EMAIL}?subject=${encodeURIComponent('Website Preview Request: ' + business)}&body=${encodeURIComponent(summary)}`;
+    sucEl.textContent = `Opening your email app to send details for ${business} (attach your visiting card photo if needed), or click "Send via WhatsApp" above!`;
+    sucEl.style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
