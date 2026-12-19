@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Arogya Care Dental &amp; Diagnostics | VerifyFirst Clinic Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#F0FDFA; --surface:#FFF; --text:#0F172A; --muted:#475569; --border:#CCFBF1; --primary:#0D9488; --primary-dark:#0F766E; --accent:#0284C7; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; overflow-x:hidden; }
+    body { font-family:'Inter',sans-serif; background:#F8FAFC; color:var(--text); line-height:1.6; overflow-x:hidden; }
+    h1,h2,h3 { font-family:'Plus Jakarta Sans',sans-serif; letter-spacing:-0.02em; }
+    .container { max-width:1120px; margin:0 auto; padding:0 20px; }
+
+    /* VerifyFirst Demo Banner */
+    .vf-demo-bar {
+      background:#0A1426; color:#E2E8F0; padding:9px 16px;
+      display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px 18px;
+      font-size:0.82rem; font-weight:600; text-align:center;
+    }
+    .vf-demo-bar a {
+      background:#2563EB; color:#FFF; padding:5px 12px; border-radius:999px;
+      text-decoration:none; font-weight:700; font-size:0.78rem; white-space:nowrap;
+    }
+
+    header.nav { background:var(--surface); border-bottom:1px solid #E2E8F0; position:sticky; top:0; z-index:50; }
+    .nav-in { display:flex; align-items:center; justify-content:space-between; min-height:64px; gap:12px; }
+    .brand { font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:1.1rem; color:var(--primary-dark); text-decoration:none; }
+    .nav-links { display:none; gap:22px; }
+    .nav-links a { text-decoration:none; color:var(--muted); font-weight:600; font-size:0.9rem; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:11px 22px; border-radius:10px; font-weight:700; font-size:0.94rem; text-decoration:none; cursor:pointer; border:none; transition:0.2s; }
+    .btn-primary { background:var(--primary); color:#FFF; }
+    .btn-primary:hover { background:var(--primary-dark); }
+    .btn-outline { background:#FFF; color:var(--primary-dark); border:1.5px solid var(--primary); }
+
+    .hero { background:linear-gradient(135deg, #F0FDFA 0%, #E0F2FE 100%); padding:52px 0; border-bottom:1px solid #CBD5E1; }
+    .hero-grid { display:grid; grid-template-columns:1fr; gap:28px; align-items:center; }
+    .pill { display:inline-block; background:#CCFBF1; color:#0F766E; padding:5px 12px; border-radius:999px; font-size:0.78rem; font-weight:700; margin-bottom:14px; }
+    .hero h1 { font-size:clamp(1.9rem,4.5vw,2.9rem); line-height:1.15; margin-bottom:14px; }
+    .hero p { color:var(--muted); font-size:1.02rem; margin-bottom:24px; max-width:54ch; }
+    .hero-btns { display:flex; flex-wrap:wrap; gap:12px; }
+    .info-card { background:#FFF; border:1px solid #E2E8F0; border-radius:16px; padding:24px; box-shadow:0 12px 28px rgba(15,23,42,0.06); }
+    .info-row { display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid #F1F5F9; font-size:0.9rem; }
+    .info-row:last-child { border-bottom:none; }
+
+    section.sec { padding:56px 0; }
+    section.sec-w { background:#FFF; border-top:1px solid #E2E8F0; border-bottom:1px solid #E2E8F0; }
+    .sec-h { margin-bottom:28px; }
+    .sec-h span { color:var(--primary); font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; }
+    .sec-h h2 { font-size:clamp(1.45rem,3.5vw,2rem); margin-top:4px; }
+
+    .grid-3 { display:grid; grid-template-columns:1fr; gap:16px; }
+    .card { background:#FFF; border:1px solid #E2E8F0; border-radius:14px; padding:22px; }
+    .card h3 { font-size:1.05rem; margin-bottom:6px; }
+    .card p { font-size:0.9rem; color:var(--muted); }
+    .fee-tag { display:inline-block; margin-top:10px; font-size:0.8rem; font-weight:700; color:var(--primary-dark); background:#CCFBF1; padding:4px 10px; border-radius:6px; }
+
+    .form-box { background:#FFF; border:1px solid #E2E8F0; border-radius:16px; padding:26px; max-width:680px; }
+    .form-grid { display:grid; grid-template-columns:1fr; gap:14px; }
+    .fg label { display:block; font-size:0.82rem; font-weight:600; margin-bottom:5px; }
+    .fg input, .fg select, .fg textarea { width:100%; min-height:44px; padding:10px 12px; border:1.5px solid #CBD5E1; border-radius:9px; font-family:inherit; }
+    .msg-ok { display:none; margin-top:12px; padding:12px; background:#ECFDF5; color:#065F46; border-radius:9px; font-weight:600; font-size:0.9rem; }
+
+    footer { background:#0F172A; color:#94A3B8; padding:32px 0; text-align:center; font-size:0.86rem; }
+    @media(min-width:768px){
+      .nav-links{display:flex;}
+      .hero-grid{grid-template-columns:1.2fr 0.8fr;}
+      .grid-3{grid-template-columns:repeat(3,1fr);}
+      .form-grid.two{grid-template-columns:repeat(2,1fr);}
+    }
+  </style>
+</head>
+<body>
+  <div class="vf-demo-bar">
+    <span>Industry Demo (Medical / Dental Clinic) · Built by VerifyFirst Website Studio</span>
+    <a href="https://verifyfirst.co.in/#request">Customize This With Your Card in 24h →</a>
+  </div>
+
+  <header class="nav">
+    <div class="container nav-in">
+      <a href="#" class="brand">🩺 Arogya Care Clinic</a>
+      <nav class="nav-links">
+        <a href="#treatments">Treatments</a>
+        <a href="#doctors">Doctors</a>
+        <a href="#book">Book Visit</a>
+      </nav>
+      <a href="#book" class="btn btn-primary" style="min-height:40px;padding:8px 16px;font-size:0.86rem;">Book Appointment</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="pill">Indiranagar, Bengaluru · Open Mon–Sat</span>
+        <h1>Gentle Dental &amp; Family Healthcare You Can Trust</h1>
+        <p>Same-day consultations, painless root canals, digital X-rays, and preventive family health checkups under one roof.</p>
+        <div class="hero-btns">
+          <a href="#book" class="btn btn-primary">Book Slot (₹500 Consultation) →</a>
+          <a href="#treatments" class="btn btn-outline">View Treatments</a>
+        </div>
+      </div>
+      <div class="info-card">
+        <h3 style="margin-bottom:12px;">Clinic Timings &amp; Info</h3>
+        <div class="info-row"><span>Morning OPD</span><strong>9:30 AM – 1:30 PM</strong></div>
+        <div class="info-row"><span>Evening OPD</span><strong>4:30 PM – 8:30 PM</strong></div>
+        <div class="info-row"><span>Consultation Fee</span><strong>₹500 (UPI / Razorpay)</strong></div>
+        <div class="info-row"><span>Emergency Line</span><strong>+91 98XXX XXXXX</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="treatments">
+    <div class="container">
+      <div class="sec-h"><span>Treatments</span><h2>Specialized Care &amp; Transparent Fees</h2></div>
+      <div class="grid-3">
+        <div class="card"><h3>Painless Root Canal &amp; Crowns</h3><p>Single-sitting rotary endodontics with digital RVG X-rays and ceramic zirconia crowns.</p><span class="fee-tag">Consult: ₹500</span></div>
+        <div class="card"><h3>Dental Implants &amp; Aligners</h3><p>3D-guided implants and clear orthodontic aligners tailored to your smile.</p><span class="fee-tag">Free Scan Eval</span></div>
+        <div class="card"><h3>Family Health &amp; Diagnostics</h3><p>BP, diabetes screening, ECG, and blood sample collection with same-day WhatsApp reports.</p><span class="fee-tag">Packages from ₹999</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-w" id="doctors">
+    <div class="container">
+      <div class="sec-h"><span>Our Specialists</span><h2>Experienced Doctors</h2></div>
+      <div class="grid-3">
+        <div class="card"><h3>Dr. Ananya Rao (MDS)</h3><p>12+ years experience in Endodontics &amp; Cosmetic Dentistry. Former Senior Resident, Bengaluru.</p></div>
+        <div class="card"><h3>Dr. Karthik Menon (MBBS, MD)</h3><p>General Physician specializing in diabetes, hypertension, and preventive family care.</p></div>
+        <div class="card"><h3>In-House Digital Lab</h3><p>Sterilized Class-B autoclave protocol and rapid digital diagnostics on site.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="book">
+    <div class="container">
+      <div class="sec-h"><span>Appointments</span><h2>Request a Slot or Pay Consultation Online</h2></div>
+      <div class="form-box">
+        <div class="form-grid two">
+          <div class="fg"><label>Patient Name *</label><input type="text" id="pName" placeholder="Full Name" /></div>
+          <div class="fg"><label>WhatsApp Number *</label><input type="tel" id="pPhone" placeholder="+91 XXXXX XXXXX" /></div>
+          <div class="fg"><label>Department</label><select id="pDept"><option>Dental Consultation</option><option>General Physician</option><option>Diagnostic Package</option></select></div>
+          <div class="fg"><label>Preferred Date</label><input type="date" id="pDate" /></div>
+        </div>
+        <div class="fg" style="margin-top:14px;"><label>Symptoms / Notes</label><textarea id="pNotes" placeholder="Briefly share your concern or preferred time slot..."></textarea></div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
+          <button type="button" class="btn btn-primary" onclick="demoBook()">Confirm Appointment Request →</button>
+          <a href="#book" class="btn btn-outline" onclick="demoPay(event)">Pay ₹500 via Razorpay / UPI (Demo)</a>
+        </div>
+        <div class="msg-ok" id="clinicMsg"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer><div class="container">© 2026 Arogya Care Clinic (Demo Template) · Powered by <a href="https://verifyfirst.co.in/" style="color:#5EEAD4;">VerifyFirst Website Studio</a></div></footer>
+  <script>
+    function demoBook(){
+      const n=document.getElementById('pName').value.trim();
+      const box=document.getElementById('clinicMsg');
+      box.style.display='block';
+      box.textContent = n ? `Demo preview: Appointment request for ${n} would be sent straight to the clinic's WhatsApp & Google Sheet!` : 'Please enter a patient name to test the demo form.';
+    }
+    function demoPay(e){
+      e.preventDefault();
+      const box=document.getElementById('clinicMsg');
+      box.style.display='block';
+      box.textContent = 'Demo preview: On your live site, this button opens your clinic\'s Razorpay / Cashfree UPI checkout link.';
+    }
+  </script>
+</body>
+</html>
