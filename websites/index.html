@@ -7,10 +7,67 @@
   <title>VerifyFirst Websites | Human-Verified Live Website Preview in 1 Day</title>
   <meta name="description" content="Send your visiting card and business description. Get a human-verified, mobile-first live website preview on verifyfirst.co.in within 1 day—pay only when you launch on your own domain." />
   <link rel="canonical" href="https://verifyfirst.co.in/websites/" />
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="apple-touch-icon" href="./favicon.png" />
   <meta property="og:title" content="VerifyFirst Websites — Human-Verified Preview in 1 Day" />
   <meta property="og:description" content="Share your visiting card and business details. Preview your live website on verifyfirst.co.in in 24 hours with 100% transparent steps." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://verifyfirst.co.in/websites/" />
+  <meta property="og:image" content="https://verifyfirst.co.in/websites/og-image.png" />
+  <meta property="og:site_name" content="VerifyFirst Website Studio" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="VerifyFirst Websites — Human-Verified Preview in 1 Day" />
+  <meta name="twitter:description" content="Send your visiting card and see your live, mobile-first website preview on verifyfirst.co.in within 24 hours." />
+  <meta name="twitter:image" content="https://verifyfirst.co.in/websites/og-image.png" />
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "VerifyFirst Website Studio",
+        "url": "https://verifyfirst.co.in/websites/",
+        "logo": "https://verifyfirst.co.in/websites/favicon.png",
+        "email": "pnlokeswari@gmail.com"
+      },
+      {
+        "@type": "Service",
+        "name": "Human-in-the-Loop Website Preview & Launch",
+        "provider": { "@type": "Organization", "name": "VerifyFirst Website Studio" },
+        "areaServed": "IN",
+        "serviceType": "Web Design & Launch",
+        "description": "Send your visiting card and business description to receive a human-verified, mobile-first website preview on verifyfirst.co.in within 1 day, with optional full custom domain launch and ₹0/month static hosting."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How fast will I see my preview website?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Within 1 day (24 hours) of submitting your visiting card and business description, we share a live preview link on verifyfirst.co.in/your-business." }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does Human-in-the-Loop matter?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Pure AI tools often invent wrong technical claims, crop logos poorly, and break mobile spacing. A real specialist reviews your logo, wording, diagrams, and links before you see the preview." }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I have to pay a monthly subscription for hosting?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Once launched on static hosting (GitHub Pages or Cloudflare Pages), hosting and SSL is ₹0/month. You only pay your yearly domain renewal to your registrar." }
+          },
+          {
+            "@type": "Question",
+            "name": "What if I want changes after seeing the preview?",
+            "acceptedAnswer": { "@type": "Answer", "text": "We send you an editable Word copy of the site text (with images) so you can mark exact corrections before we launch on your domain." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -129,10 +186,11 @@
     }
     .hero-grid { display: grid; grid-template-columns: 1fr; gap: 36px; align-items: center; }
     .eyebrow {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 14px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 12px; border-radius: 999px;
       background: var(--primary-soft); border: 1px solid #BFDBFE;
-      color: var(--primary); font-size: 0.8rem; font-weight: 700; margin-bottom: 18px;
+      color: var(--primary); font-size: 0.75rem; font-weight: 700; margin-bottom: 18px;
+      white-space: nowrap;
     }
     .eyebrow-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); }
     .hero h1 { font-size: clamp(2rem, 5.5vw, 3.25rem); font-weight: 800; line-height: 1.12; margin-bottom: 18px; }
@@ -199,10 +257,10 @@
     .mockup-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
     .metric-box {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 10px; padding: 10px; text-align: center;
+      border-radius: 10px; padding: 9px 4px; text-align: center;
     }
-    .metric-box strong { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.05rem; color: var(--primary); }
-    .metric-box span { font-size: 0.72rem; color: var(--subtle); font-weight: 600; }
+    .metric-box strong { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1rem; color: var(--primary); }
+    .metric-box span { font-size: 0.67rem; color: var(--subtle); font-weight: 600; white-space: nowrap; }
 
     /* Sections */
     section.band { padding: 60px 0; }
@@ -256,17 +314,60 @@
     .price-list li { font-size: 0.9rem; color: var(--text); display: flex; gap: 8px; align-items: flex-start; }
     .price-list li::before { content: '✓'; color: var(--teal); font-weight: 800; }
 
-    /* Comparison Table */
+    /* Comparison Table — stacked cards on mobile, table on desktop */
     .compare-wrap {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 16px; box-shadow: var(--shadow-md); overflow-x: auto;
+      border-radius: 16px; box-shadow: var(--shadow-md); overflow: hidden;
     }
-    .compare-table { width: 100%; min-width: 640px; border-collapse: collapse; text-align: left; font-size: 0.92rem; }
-    .compare-table th, .compare-table td { padding: 15px 18px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.5; }
-    .compare-table th { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.95rem; font-weight: 800; background: var(--bg); }
-    .compare-table th.vf-col { background: linear-gradient(135deg, var(--primary), var(--indigo)); color: #FFFFFF; }
-    .compare-table td.vf-col { background: #F8FAFF; font-weight: 500; }
-    .compare-table tr:last-child td { border-bottom: none; }
+    .compare-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.92rem; }
+    .compare-table thead { display: none; }
+    .compare-table tbody { display: grid; }
+    .compare-table tr {
+      display: grid; gap: 8px; padding: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .compare-table tr:last-child { border-bottom: none; }
+    .compare-table td { display: block; padding: 0; border: none; line-height: 1.45; }
+    .compare-table td:first-child {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.98rem; font-weight: 800; color: var(--text);
+      margin-bottom: 2px;
+    }
+    .compare-table td:nth-child(2)::before {
+      content: attr(data-label);
+      display: block; font-size: 0.72rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--subtle); margin-bottom: 2px;
+    }
+    .compare-table td.vf-col {
+      background: var(--primary-soft); border: 1px solid #BFDBFE;
+      border-radius: 10px; padding: 10px 12px; font-weight: 500;
+    }
+    .compare-table td.vf-col::before {
+      content: attr(data-label);
+      display: block; font-size: 0.72rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--primary); margin-bottom: 2px;
+    }
+
+    /* Sticky Mobile CTA */
+    .sticky-mobile-cta {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 950;
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.08);
+      transform: translateY(100%); transition: transform 0.25s ease;
+    }
+    .sticky-mobile-cta.visible { transform: translateY(0); }
+    .sticky-mobile-cta span { font-size: 0.84rem; font-weight: 700; color: var(--text); }
+    .sticky-mobile-cta a {
+      min-height: 44px; padding: 10px 16px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--indigo));
+      color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 0.86rem;
+      display: inline-flex; align-items: center; white-space: nowrap; flex-shrink: 0;
+    }
     .compare-note {
       margin-top: 18px; padding: 16px 20px; border-radius: 12px;
       background: var(--primary-soft); border-left: 4px solid var(--primary);
@@ -327,7 +428,7 @@
     #form-error { background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; }
     .submit-row { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 18px; }
 
-    footer { background: #0F172A; color: #94A3B8; padding: 40px 0; font-size: 0.88rem; text-align: center; }
+    footer { background: #0F172A; color: #94A3B8; padding: 40px 0 88px; font-size: 0.88rem; text-align: center; }
     footer a { color: #93C5FD; text-decoration: none; }
 
     @media (min-width: 640px) {
@@ -347,6 +448,19 @@
       .nav-menu a.nav-cta { margin-top: 0; margin-left: 8px; padding: 10px 18px; }
       .steps-grid, .pricing-grid { grid-template-columns: repeat(3, 1fr); }
       .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .compare-wrap { overflow-x: auto; }
+      .compare-table thead { display: table-header-group; }
+      .compare-table tbody { display: table-row-group; }
+      .compare-table tr { display: table-row; padding: 0; border-bottom: none; }
+      .compare-table th, .compare-table td { display: table-cell; padding: 15px 18px; border-bottom: 1px solid var(--border); vertical-align: top; }
+      .compare-table th { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.95rem; font-weight: 800; background: var(--bg); }
+      .compare-table th.vf-col { background: linear-gradient(135deg, var(--primary), var(--indigo)); color: #FFFFFF; }
+      .compare-table td:first-child { font-family: inherit; font-size: 0.92rem; margin-bottom: 0; }
+      .compare-table td:nth-child(2)::before, .compare-table td.vf-col::before { display: none; }
+      .compare-table td.vf-col { background: #F8FAFF; border: none; border-bottom: 1px solid var(--border); border-radius: 0; padding: 15px 18px; }
+      .compare-table tr:last-child td { border-bottom: none; }
+      .sticky-mobile-cta { display: none; }
+      footer { padding-bottom: 40px; }
     }
     @media (min-width: 1024px) {
       section.band { padding: 84px 0; }
@@ -382,7 +496,7 @@
 <section class="hero" id="top">
   <div class="container hero-grid">
     <div>
-      <div class="eyebrow"><span class="eyebrow-dot"></span> Human-in-the-Loop · 1-Day (24h) Preview TAT</div>
+      <div class="eyebrow"><span class="eyebrow-dot"></span> Human-in-the-Loop · 1-Day Preview</div>
       <h1>Send Your Visiting Card. <span class="grad">See Your Live Website in 1 Day.</span></h1>
       <p class="hero-sub">
         Share your business card or brochure. A real specialist reviews every detail and publishes your live preview on <strong>verifyfirst.co.in</strong> within <strong>24 hours</strong>—100% transparent, before you spend a rupee.
@@ -526,33 +640,33 @@
         <tbody>
           <tr>
             <td><strong>Starting Point</strong></td>
-            <td>Sign up, write prompts, pick themes, and edit blocks yourself</td>
-            <td class="vf-col">Send a <strong>visiting card photo + short description</strong> — zero DIY</td>
+            <td data-label="AI Website Builders">Sign up, write prompts, pick themes, and edit blocks yourself</td>
+            <td class="vf-col" data-label="VerifyFirst Studio">Send a <strong>visiting card photo + short description</strong> — zero DIY</td>
           </tr>
           <tr>
             <td><strong>Quality &amp; Accuracy</strong></td>
-            <td>Purely automated AI tokens; you catch and fix mistakes yourself</td>
-            <td class="vf-col"><strong>Human-in-the-loop review:</strong> specialist checks logo, copy &amp; mobile UX</td>
+            <td data-label="AI Website Builders">Purely automated AI tokens; you catch and fix mistakes yourself</td>
+            <td class="vf-col" data-label="VerifyFirst Studio"><strong>Human-in-the-loop review:</strong> specialist checks logo, copy &amp; mobile UX</td>
           </tr>
           <tr>
             <td><strong>Turnaround &amp; Transparency</strong></td>
-            <td>DIY trial; unclear domain &amp; email setup steps</td>
-            <td class="vf-col"><strong>1-Day (24h) Preview TAT</strong> with 100% transparent step-by-step handover</td>
+            <td data-label="AI Website Builders">DIY trial; unclear domain &amp; email setup steps</td>
+            <td class="vf-col" data-label="VerifyFirst Studio"><strong>1-Day (24h) Preview TAT</strong> with 100% transparent step-by-step handover</td>
           </tr>
           <tr>
             <td><strong>Custom Domain Cost</strong></td>
-            <td>\$8–\$98/month per website forever</td>
-            <td class="vf-col"><strong>₹0/month hosting</strong> (pay only yearly domain renewal)</td>
+            <td data-label="AI Website Builders">$8–$98/month per website forever</td>
+            <td class="vf-col" data-label="VerifyFirst Studio"><strong>₹0/month hosting</strong> (pay only yearly domain renewal)</td>
           </tr>
           <tr>
             <td><strong>DNS, SSL &amp; Business Email</strong></td>
-            <td>You're left alone to debug GoDaddy/Squarespace DNS &amp; MX errors</td>
-            <td class="vf-col"><strong>Full launch handled:</strong> DNS, SSL, enquiry alerts &amp; business email</td>
+            <td data-label="AI Website Builders">You're left alone to debug GoDaddy/Squarespace DNS &amp; MX errors</td>
+            <td class="vf-col" data-label="VerifyFirst Studio"><strong>Full launch handled:</strong> DNS, SSL, enquiry alerts &amp; business email</td>
           </tr>
           <tr>
             <td><strong>Ownership</strong></td>
-            <td>Locked inside a proprietary builder</td>
-            <td class="vf-col"><strong>100% yours:</strong> portable code ZIP + your own repo/host</td>
+            <td data-label="AI Website Builders">Locked inside a proprietary builder</td>
+            <td class="vf-col" data-label="VerifyFirst Studio"><strong>100% yours:</strong> portable code ZIP + your own repo/host</td>
           </tr>
         </tbody>
       </table>
@@ -696,6 +810,11 @@
   </div>
 </section>
 
+<div class="sticky-mobile-cta" id="stickyCta">
+  <span>1-Day Live Preview</span>
+  <a href="#request">Get Started →</a>
+</div>
+
 <footer>
   <div class="container">
     <p>© 2026 <a href="https://verifyfirst.co.in/">VerifyFirst.co.in</a> · Human-in-the-Loop Website Preview Studio (1-Day TAT)</p>
@@ -720,6 +839,10 @@
 
   const hamburger = document.getElementById('hamburger');
   const navMenu = document.getElementById('navMenu');
+  window.addEventListener('scroll', () => {
+    const cta = document.getElementById('stickyCta');
+    if (cta) cta.classList.toggle('visible', window.scrollY > 360);
+  });
   hamburger.addEventListener('click', () => {
     const open = navMenu.classList.toggle('open');
     hamburger.setAttribute('aria-expanded', String(open));
