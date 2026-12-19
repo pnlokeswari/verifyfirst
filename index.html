@@ -1908,15 +1908,52 @@
     /* ===========================
        14. Responsive Breakpoints
        =========================== */
+    /* Demos Showcase Grid */
+    .demos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .demo-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s var(--ease);
+    }
+    .demo-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: #BFDBFE;
+    }
+    .demo-type {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .demo-type.live { background: var(--emerald-50); color: var(--emerald-600); }
+    .demo-type.tpl { background: rgba(37, 99, 235, 0.09); color: var(--blue-600); }
+    .demo-card h3 { font-size: 1.08rem; }
+    .demo-card p { font-size: 0.9rem; color: var(--slate-600); flex: 1; }
+
     @media (max-width: 1024px) {
+      .demos-grid { grid-template-columns: repeat(2, 1fr); }
       .hero-grid,
       .request-grid {
         grid-template-columns: 1fr;
         gap: 36px;
       }
 
-      .pricing-grid,
-      .steps-grid {
+      .steps-grid, .pricing-grid, .demos-grid {
         grid-template-columns: 1fr;
         max-width: 580px;
         margin: 0 auto;
@@ -2064,9 +2101,9 @@
       <nav aria-label="Primary Navigation">
         <ul class="nav-links">
           <li><a href="#how">Process</a></li>
+          <li><a href="#demos">Templates</a></li>
           <li><a href="#pricing">Pricing</a></li>
           <li><a href="#compare">Why Us</a></li>
-          <li><a href="https://verifyfirst.co.in/nanodrishti/" target="_blank" rel="noopener">Live Example</a></li>
           <li><a href="#faq">FAQ</a></li>
         </ul>
       </nav>
@@ -2086,9 +2123,9 @@
 
     <div class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
       <a href="#how">Process</a>
+      <a href="#demos">Templates</a>
       <a href="#pricing">Pricing</a>
       <a href="#compare">Why Us</a>
-      <a href="https://verifyfirst.co.in/nanodrishti/" target="_blank" rel="noopener">Live Example ↗</a>
       <a href="#faq">FAQ</a>
       <a href="#request" class="btn btn-primary">Get Free 24h Preview →</a>
     </div>
@@ -2262,6 +2299,61 @@
             <span class="step-meta">Pay only if you approve</span>
             <h3>Launch on Your Domain</h3>
             <p>Review on your phone and mark any tweaks in an editable Word copy. Once approved, we set up your domain, HTTPS lock, enquiry alerts, and hand over all files.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Builds & Industry Demos -->
+    <section class="section section-soft" id="demos" style="border-bottom: none; padding-bottom: 12px;">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Industry Demos &amp; Live Builds</span>
+          <h2>See Your Industry Style Before You Start</h2>
+          <p class="section-intro">Inspect real live client sites alongside our customizable industry templates—every demo adapts to your visiting card, logo, and colors in 24 hours.</p>
+        </div>
+
+        <div class="demos-grid">
+          <article class="demo-card reveal">
+            <span class="demo-type live">● Live Client Build</span>
+            <h3>Analytical Lab &amp; Scientific Services</h3>
+            <p><strong>Nano Drishti</strong> — 16 custom scientific plots, logo extracted from visiting card, launched at <code>www.nanodrishti.com</code>.</p>
+            <a href="https://www.nanodrishti.com/" target="_blank" rel="noopener" class="btn btn-outline btn-sm btn-block">View Live Site ↗</a>
+          </article>
+
+          <article class="demo-card reveal">
+            <span class="demo-type live">● Live Portal</span>
+            <h3>Real Estate &amp; Property Listings</h3>
+            <p><strong>Nellore Properties</strong> — Mobile-first property directory with WhatsApp owner contact, map pins &amp; Google Sheet backend.</p>
+            <a href="https://verifyfirst.co.in/homes/" target="_blank" rel="noopener" class="btn btn-outline btn-sm btn-block">View Live Site ↗</a>
+          </article>
+
+          <article class="demo-card reveal">
+            <span class="demo-type tpl">Industry Demo</span>
+            <h3>Dental &amp; Medical Clinic</h3>
+            <p>Treatments, doctor profiles, OPD timings, Razorpay/UPI consultation fee button, and appointment request form.</p>
+            <a href="https://verifyfirst.co.in/demos/clinic/" target="_blank" rel="noopener" class="btn btn-outline btn-sm btn-block">Preview Clinic Demo ↗</a>
+          </article>
+
+          <article class="demo-card reveal">
+            <span class="demo-type tpl">Industry Demo</span>
+            <h3>CA, Tax &amp; Legal Consultancy</h3>
+            <p>Practice areas (ITR, GST, ROC), fixed-fee retainer cards, ICAI credentials, and callback request form.</p>
+            <a href="https://verifyfirst.co.in/demos/ca-firm/" target="_blank" rel="noopener" class="btn btn-outline btn-sm btn-block">Preview CA Demo ↗</a>
+          </article>
+
+          <article class="demo-card reveal">
+            <span class="demo-type tpl">Industry Demo</span>
+            <h3>Manufacturing &amp; Industrial B2B</h3>
+            <p>Machining capabilities, ISO &amp; tolerance specifications table, and bulk OEM Request-For-Quotation (RFQ) form.</p>
+            <a href="https://verifyfirst.co.in/demos/manufacturing/" target="_blank" rel="noopener" class="btn btn-outline btn-sm btn-block">Preview Factory Demo ↗</a>
+          </article>
+
+          <article class="demo-card reveal">
+            <span class="demo-type tpl">Industry Demo</span>
+            <h3>Architect &amp; Interior Designer</h3>
+            <p>Turnkey 2BHK/3BHK/Villa packages, completed spaces showcase, and free floor-plan site-visit booking.</p>
+            <a href="https://verifyfirst.co.in/demos/interiors/" target="_blank" rel="noopener" class="btn btn-outline btn-sm btn-block">Preview Interiors Demo ↗</a>
           </article>
         </div>
       </div>
