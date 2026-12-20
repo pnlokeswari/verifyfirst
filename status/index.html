@@ -5,49 +5,52 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#0A1426" />
-  <title>Track Your Website Build — VerifyFirst Website Studio</title>
+  <title>Interactive Build Flowchart &amp; Tracker — VerifyFirst Website Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --navy: #0A1426;
+      --navy-deep: #060D1B;
       --blue: #2563EB;
-      --emerald: #059669;
-      --emerald-soft: #ECFDF5;
-      --amber: #D97706;
-      --amber-soft: #FFFBEB;
-      --purple: #7C3AED;
-      --purple-soft: #F5F3FF;
-      --bg: #F1F5F9;
+      --sky: #38BDF8;
+      --emerald: #10B981;
+      --emerald-dark: #059669;
+      --amber: #F59E0B;
+      --violet: #8B5CF6;
+      --rose: #F43F5E;
+      --bg: #EEF2F7;
       --surface: #FFFFFF;
       --ink: #0F172A;
       --muted: #475569;
-      --border: #E2E8F0;
+      --border: #DCE3EE;
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { overflow-x: hidden; -webkit-text-size-adjust: 100%; }
     body {
       font-family: 'Inter', system-ui, sans-serif;
-      background:
-        radial-gradient(ellipse 70% 45% at 50% 0%, rgba(37, 99, 235, 0.12), transparent 60%),
-        var(--bg);
+      background: var(--bg);
       color: var(--ink);
       line-height: 1.6;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
-    h1, h2, h3 { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -0.02em; }
+    h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -0.02em; }
 
+    /* Header */
     header {
       background: var(--navy);
       color: #FFF;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
     }
     .head-in {
-      max-width: 780px;
+      max-width: 1120px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -69,124 +72,287 @@
     main {
       flex: 1;
       width: 100%;
-      max-width: 720px;
-      margin: 26px auto 40px;
+      max-width: 1120px;
+      margin: 24px auto 44px;
       padding: 0 16px;
     }
 
-    .card {
+    /* Lookup Card */
+    .lookup-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 26px 20px;
-      box-shadow: 0 18px 40px rgba(10, 20, 38, 0.08);
-      margin-bottom: 20px;
+      border-radius: 20px;
+      padding: 22px 20px;
+      box-shadow: 0 12px 30px rgba(10, 20, 38, 0.06);
+      margin-bottom: 22px;
+    }
+    .lookup-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
     }
     .pill {
       display: inline-block;
       background: #EFF6FF; color: var(--blue);
-      font-size: 0.75rem; font-weight: 700; padding: 4px 12px; border-radius: 999px;
-      margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.04em;
+      font-size: 0.72rem; font-weight: 700; padding: 4px 11px; border-radius: 999px;
+      text-transform: uppercase; letter-spacing: 0.05em;
     }
-    h1 { font-size: clamp(1.5rem, 4.5vw, 2rem); margin-bottom: 8px; }
-    .sub { color: var(--muted); font-size: 0.94rem; margin-bottom: 20px; }
-
-    .form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
-    .fg label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 5px; }
+    .lookup-top h1 { font-size: clamp(1.35rem, 3.8vw, 1.85rem); margin-top: 6px; }
+    .lookup-form {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      align-items: end;
+    }
+    .fg label { display: block; font-size: 0.78rem; font-weight: 700; margin-bottom: 4px; color: var(--muted); }
     .fg input {
-      width: 100%; min-height: 46px; padding: 10px 14px;
-      border: 1.5px solid #CBD5E1; border-radius: 11px;
+      width: 100%; min-height: 44px; padding: 9px 13px;
+      border: 1.5px solid #CBD5E1; border-radius: 10px;
       background: #F8FAFC; color: var(--ink); font-family: inherit; font-size: 16px;
     }
     .fg input:focus { outline: none; border-color: var(--blue); background: #FFF; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      min-height: 48px; padding: 12px 18px; border-radius: 12px;
-      font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 0.92rem;
+      min-height: 44px; padding: 10px 18px; border-radius: 10px;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 0.88rem;
       text-decoration: none; cursor: pointer; border: none; transition: 0.18s ease;
-      text-align: center;
     }
-    .btn-primary { background: var(--blue); color: #FFF; width: 100%; margin-top: 14px; }
+    .btn-primary { background: var(--blue); color: #FFF; }
     .btn-primary:hover { background: #1D4ED8; }
-    .btn-emerald { background: var(--emerald); color: #FFF; }
+    .btn-emerald { background: var(--emerald-dark); color: #FFF; }
     .btn-emerald:hover { background: #047857; }
     .btn-outline { background: #FFF; color: var(--ink); border: 1.5px solid var(--border); }
     .btn-outline:hover { border-color: var(--blue); color: var(--blue); }
-
-    .demo-hint {
-      margin-top: 12px; font-size: 0.8rem; color: var(--muted); text-align: center;
-    }
-    .demo-hint button {
-      background: none; border: none; color: var(--blue); font-weight: 700;
-      cursor: pointer; text-decoration: underline; font-size: 0.8rem;
-    }
+    .btn-ghost { background: rgba(255,255,255,0.08); color: #E2E8F0; border: 1px solid rgba(255,255,255,0.16); }
+    .btn-ghost:hover { background: rgba(255,255,255,0.14); }
 
     .err-box {
-      display: none; margin-top: 14px; padding: 12px 14px;
+      display: none; margin-top: 12px; padding: 11px 14px;
       background: #FEF2F2; border: 1px solid #FECACA; color: #B91C1C;
-      border-radius: 11px; font-size: 0.88rem; font-weight: 600;
+      border-radius: 10px; font-size: 0.86rem; font-weight: 600;
     }
 
-    /* Result Tracker */
-    .result-card { display: none; }
-    .result-card.show { display: block; }
-    .res-head {
-      display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px;
-      padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 18px;
-    }
-    .res-head h2 { font-size: 1.32rem; }
-    .res-id { font-size: 0.82rem; color: var(--muted); font-weight: 600; margin-top: 2px; }
-    .badge-status {
-      font-size: 0.76rem; font-weight: 700; padding: 5px 12px; border-radius: 999px;
-      background: var(--emerald-soft); color: var(--emerald); white-space: nowrap;
+    /* Interactive Visual Flowchart Art Board */
+    .flow-board {
+      background:
+        radial-gradient(ellipse 60% 45% at 85% 15%, rgba(37, 99, 235, 0.22), transparent 60%),
+        radial-gradient(ellipse 50% 40% at 15% 85%, rgba(139, 92, 246, 0.16), transparent 60%),
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px),
+        var(--navy-deep);
+      background-size: 100% 100%, 100% 100%, 34px 34px, 34px 34px, 100% 100%;
+      border-radius: 24px;
+      padding: 24px 18px;
+      color: #F8FAFC;
+      box-shadow: 0 24px 56px rgba(6, 13, 27, 0.26);
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .steps { list-style: none; display: grid; gap: 12px; margin-bottom: 22px; }
-    .step {
-      display: flex; align-items: flex-start; gap: 13px;
-      padding: 14px; border-radius: 14px; border: 1px solid var(--border);
-      background: #F8FAFC;
+    .board-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 20px;
     }
-    .step.done { background: #F0FDF4; border-color: #BBF7D0; }
-    .step.active { background: #EFF6FF; border-color: #93C5FD; box-shadow: 0 6px 18px rgba(37, 99, 235, 0.1); }
-    .step-dot {
-      width: 30px; height: 30px; border-radius: 50%;
+    .board-head h2 { color: #FFF; font-size: 1.28rem; }
+    .board-sub { font-size: 0.82rem; color: #94A3B8; margin-top: 2px; }
+    .status-chip {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: #6EE7B7;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 999px;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      margin-bottom: 20px;
+      font-size: 0.74rem;
+      color: #CBD5E1;
+    }
+    .leg-item { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+    .leg-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+    .board-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    /* Flowchart Nodes */
+    .flow-track {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    .node-wrap {
+      width: 100%;
+      position: relative;
+    }
+
+    .flow-node {
+      width: 100%;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 14px 16px;
+      color: #F8FAFC;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      position: relative;
+    }
+    .flow-node:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Owner Accents */
+    .own-client { border-left: 4px solid var(--sky); }
+    .own-spec { border-left: 4px solid var(--amber); }
+    .own-sys { border-left: 4px solid var(--emerald); }
+    .own-tech { border-left: 4px solid var(--violet); }
+
+    /* States */
+    .flow-node.is-done {
+      background: rgba(16, 185, 129, 0.11);
+      border-color: rgba(52, 211, 153, 0.35);
+    }
+    .flow-node.is-active {
+      background: rgba(37, 99, 235, 0.22);
+      border-color: #60A5FA;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.24), 0 12px 28px rgba(37, 99, 235, 0.25);
+    }
+    .flow-node.is-selected {
+      outline: 2px solid #F8FAFC;
+      outline-offset: 2px;
+    }
+
+    .node-num {
+      width: 34px; height: 34px; border-radius: 10px;
       display: grid; place-items: center; flex-shrink: 0;
-      font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 0.82rem;
-      background: #E2E8F0; color: var(--muted); margin-top: 2px;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 0.88rem;
+      background: rgba(255, 255, 255, 0.1); color: #E2E8F0;
     }
-    .step.done .step-dot { background: var(--emerald); color: #FFF; }
-    .step.active .step-dot { background: var(--blue); color: #FFF; }
-    .step-body { flex: 1; min-width: 0; }
-    .step-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 3px; }
-    .step-body h3 { font-size: 0.96rem; }
-    .owner-tag {
-      font-size: 0.68rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
-      text-transform: uppercase; letter-spacing: 0.04em;
-    }
-    .own-client { background: #DBEAFE; color: #1D4ED8; }
-    .own-spec { background: #FEF3C7; color: #B45309; }
-    .own-sys { background: #DCFCE7; color: #15803D; }
-    .own-tech { background: var(--purple-soft); color: var(--purple); }
-    .step-body p { font-size: 0.84rem; color: var(--muted); }
+    .is-done .node-num { background: var(--emerald); color: #FFF; }
+    .is-active .node-num { background: var(--blue); color: #FFF; animation: pulseRing 2s infinite; }
 
-    .note-box {
-      background: var(--amber-soft); border: 1px solid #FDE68A; color: #92400E;
-      border-radius: 12px; padding: 12px 14px; font-size: 0.86rem; margin-bottom: 18px;
-      display: none;
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(96, 165, 250, 0.55); }
+      70% { box-shadow: 0 0 0 9px rgba(96, 165, 250, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(96, 165, 250, 0); }
     }
 
-    .action-row { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    .meta-foot { margin-top: 14px; font-size: 0.78rem; color: var(--muted); text-align: center; }
+    .node-main { flex: 1; min-width: 0; }
+    .node-title { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 0.94rem; line-height: 1.25; }
+    .node-meta { font-size: 0.74rem; color: #94A3B8; margin-top: 2px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .node-badge {
+      font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+      padding: 2px 8px; border-radius: 999px; flex-shrink: 0;
+    }
+    .nb-client { background: rgba(56, 189, 248, 0.18); color: #7DD3FC; }
+    .nb-spec { background: rgba(245, 158, 11, 0.18); color: #FCD34D; }
+    .nb-sys { background: rgba(16, 185, 129, 0.18); color: #6EE7B7; }
+    .nb-tech { background: rgba(139, 92, 246, 0.22); color: #C4B5FD; }
 
-    footer { text-align: center; padding: 18px 16px 28px; font-size: 0.8rem; color: var(--muted); }
+    /* Animated SVG Connector */
+    .connector {
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      width: 100%;
+    }
+    .connector svg { height: 26px; width: 40px; overflow: visible; }
+    .flow-line {
+      stroke: rgba(148, 163, 184, 0.4);
+      stroke-width: 2;
+      stroke-dasharray: 4 4;
+      animation: dashFlow 1.2s linear infinite;
+    }
+    .connector.done .flow-line { stroke: rgba(52, 211, 153, 0.75); stroke-dasharray: none; animation: none; }
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -16; }
+    }
+
+    .loop-pill {
+      position: absolute;
+      right: 8px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: #FDA4AF;
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px dashed rgba(251, 113, 133, 0.45);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* Interactive Inspector Panel */
+    .inspector {
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 18px;
+      padding: 22px 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.24);
+    }
+    .ins-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 12px;
+    }
+    .ins-step {
+      font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--blue); background: #EFF6FF; padding: 4px 10px; border-radius: 999px;
+    }
+    .ins-sla {
+      font-size: 0.74rem; font-weight: 700; color: #047857; background: #ECFDF5;
+      padding: 4px 10px; border-radius: 999px;
+    }
+    .inspector h3 { font-size: 1.24rem; margin-bottom: 8px; }
+    .inspector p { font-size: 0.9rem; color: var(--muted); margin-bottom: 16px; }
+
+    .ins-note {
+      background: #FFFBEB; border: 1px solid #FDE68A; color: #92400E;
+      border-radius: 10px; padding: 10px 12px; font-size: 0.84rem;
+      margin-bottom: 16px; display: none;
+    }
+
+    .ins-actions { display: grid; grid-template-columns: 1fr; gap: 9px; margin-bottom: 16px; }
+    .ins-nav {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding-top: 14px; border-top: 1px solid var(--border);
+    }
+    .ins-nav .btn { min-height: 40px; padding: 8px 14px; font-size: 0.82rem; }
+
+    footer { text-align: center; padding: 20px 16px 28px; font-size: 0.8rem; color: var(--muted); }
     footer a { color: var(--blue); text-decoration: none; font-weight: 600; }
 
-    @media (min-width: 600px) {
-      .card { padding: 32px 30px; }
-      .form-grid { grid-template-columns: 1fr 1fr; }
-      .action-row { grid-template-columns: 1fr 1fr; }
+    @media (min-width: 720px) {
+      .lookup-form { grid-template-columns: 1fr 1fr auto; }
+      .flow-board { padding: 28px 26px; }
+    }
+    @media (min-width: 920px) {
+      .board-grid { grid-template-columns: 1.15fr 0.85fr; gap: 28px; }
+      .inspector { position: sticky; top: 88px; padding: 26px 24px; }
     }
   </style>
 </head>
@@ -202,52 +368,69 @@
   </header>
 
   <main>
-    <section class="card">
-      <span class="pill">Live 8-Stage Build Tracker</span>
-      <h1>Track Your Website Status</h1>
-      <p class="sub">Enter the Reference ID from your confirmation email/WhatsApp along with your registered email or last 4 digits of your phone.</p>
-
-      <form id="lookupForm">
-        <div class="form-grid">
-          <div class="fg">
-            <label for="refId">Reference ID *</label>
-            <input type="text" id="refId" placeholder="e.g., VF-101" required />
-          </div>
-          <div class="fg">
-            <label for="contactVal">Email or Last 4 Phone Digits *</label>
-            <input type="text" id="contactVal" placeholder="e.g., 4582 or name@company.com" required />
-          </div>
+    <section class="lookup-card">
+      <div class="lookup-top">
+        <div>
+          <span class="pill">Interactive 8-Stage Journey</span>
+          <h1>Track Your Website Build</h1>
         </div>
-        <button type="submit" class="btn btn-primary" id="checkBtn">Check Build Status →</button>
-      </form>
-
-      <div class="demo-hint">
-        Want to see how it looks? <button type="button" id="tryDemoBtn">Try Sample Tracker (VF-DEMO)</button>
+        <button type="button" class="btn btn-outline" id="tryDemoBtn">Load Sample Client (VF-DEMO)</button>
       </div>
+
+      <form class="lookup-form" id="lookupForm">
+        <div class="fg">
+          <label for="refId">Reference ID *</label>
+          <input type="text" id="refId" placeholder="e.g., VF-101" required />
+        </div>
+        <div class="fg">
+          <label for="contactVal">Registered Email or Last 4 Phone Digits *</label>
+          <input type="text" id="contactVal" placeholder="e.g., 4582 or name@company.com" required />
+        </div>
+        <button type="submit" class="btn btn-primary" id="checkBtn">Check Live Status →</button>
+      </form>
       <div class="err-box" id="errBox" role="alert"></div>
     </section>
 
-    <section class="card result-card" id="resultCard" aria-live="polite">
-      <div class="res-head">
+    <section class="flow-board" aria-label="Interactive 8-Stage Flowchart">
+      <div class="board-head">
         <div>
-          <h2 id="resBiz">Business Name</h2>
-          <div class="res-id" id="resRef">Ref: VF-101</div>
+          <h2 id="boardTitle">VerifyFirst 8-Stage Launch Flowchart</h2>
+          <div class="board-sub" id="boardSub">Tap any stage below to inspect deliverables, SLA &amp; live client actions.</div>
         </div>
-        <span class="badge-status" id="resBadge">Stage 3 of 8</span>
+        <span class="status-chip" id="boardBadge">Interactive Guide · Tap Any Node</span>
       </div>
 
-      <div class="note-box" id="resNote"></div>
+      <div class="legend">
+        <span class="leg-item"><span class="leg-dot" style="background:var(--sky);"></span> Client Action</span>
+        <span class="leg-item"><span class="leg-dot" style="background:var(--amber);"></span> Specialist Review</span>
+        <span class="leg-item"><span class="leg-dot" style="background:var(--emerald);"></span> Automated System</span>
+        <span class="leg-item"><span class="leg-dot" style="background:var(--violet);"></span> Tech Go-Live</span>
+      </div>
 
-      <ul class="steps" id="stepsList"></ul>
+      <div class="board-grid">
+        <div class="flow-track" id="flowTrack"></div>
 
-      <div class="action-row" id="actionRow"></div>
-      <div class="meta-foot" id="resUpdated"></div>
+        <aside class="inspector" id="inspector" aria-live="polite">
+          <div class="ins-top">
+            <span class="ins-step" id="insStep">Stage 3 of 8</span>
+            <span class="ins-sla" id="insSla">Window: 3–5 Days</span>
+          </div>
+          <h3 id="insTitle">Website Preview + Word Correction File</h3>
+          <p id="insDesc"></p>
+          <div class="ins-note" id="insNote"></div>
+          <div class="ins-actions" id="insActions"></div>
+          <div class="ins-nav">
+            <button type="button" class="btn btn-outline" id="prevStageBtn">← Previous</button>
+            <button type="button" class="btn btn-primary" id="nextStageBtn">Next Stage →</button>
+          </div>
+        </aside>
+      </div>
     </section>
   </main>
 
   <footer>
     Need help? WhatsApp <a href="https://wa.me/919989224582" target="_blank" rel="noopener">+91 99892 24582</a> ·
-    <a href="https://verifyfirst.co.in/#request">Submit New Card</a>
+    <a href="https://verifyfirst.co.in/#request">Submit Visiting Card</a>
   </footer>
 
   <script>
@@ -255,17 +438,65 @@
     const TRACKER_API_URL = "";
 
     const STAGES = [
-      { num: 1, owner: "Client", cls: "own-client", title: "1. Upload Documents & Visiting Card", desc: "Logo, visiting card, brochure, and business details submitted." },
-      { num: 2, owner: "Specialist", cls: "own-spec", title: "2. Specialist Review (24h TAT)", desc: "24-hour review of logo, copy, and mobile layout (clock pauses on missing-info queries)." },
-      { num: 3, owner: "System", cls: "own-sys", title: "3. Website Preview + Word Correction File", desc: "Initial preview live on VerifyFirst with a downloadable Word (.docx) copy for marking edits." },
-      { num: 4, owner: "Client", cls: "own-client", title: "4. Upload Corrected Document", desc: "Share your edited Word document or WhatsApp correction notes (revision round counted)." },
-      { num: 5, owner: "Specialist", cls: "own-spec", title: "5. Revision & Finalised Website Preview", desc: "Requested edits applied within 24–48 hrs and finalised preview published for sign-off." },
-      { num: 6, owner: "Client", cls: "own-client", title: "6. Domain Selection & Launch Acceptance", desc: "Confirm your .com / .in domain availability and approve launch." },
-      { num: 7, owner: "Tech", cls: "own-tech", title: "7. Go-Live on Custom Domain", desc: "Domain mapping, HTTPS SSL, live publish & full source handover within 24 hrs." },
-      { num: 8, owner: "Client", cls: "own-client", title: "8. Launch Payment", desc: "Complete one-time launch payment via Razorpay / UPI with automated receipt." }
+      {
+        num: 1, owner: "Client", ownCls: "own-client", badgeCls: "nb-client",
+        sla: "~2 Mins", loop: "↻ Query if missing info",
+        title: "Upload Documents & Visiting Card",
+        short: "Logo, visiting card, brochure & brief",
+        desc: "Client uploads their visiting card, logo, brochure, and basic business details. Checklist verified before specialist review starts."
+      },
+      {
+        num: 2, owner: "Specialist", ownCls: "own-spec", badgeCls: "nb-spec",
+        sla: "24h TAT",
+        title: "Specialist Review & Build",
+        short: "24-hr review (clock pauses on query)",
+        desc: "A real specialist extracts your logo, writes accurate industry copy, checks mobile spacing, and builds your initial preview within 24 hours."
+      },
+      {
+        num: 3, owner: "System", ownCls: "own-sys", badgeCls: "nb-sys",
+        sla: "3–5 Day Review",
+        title: "Website Preview + Word Correction File",
+        short: "Initial preview + downloadable .docx",
+        desc: "Your mobile-first preview goes live on verifyfirst.co.in along with an editable Word (.docx) copy so you can mark exact corrections."
+      },
+      {
+        num: 4, owner: "Client", ownCls: "own-client", badgeCls: "nb-client",
+        sla: "Revision Round", loop: "↻ More changes? (round limit)",
+        title: "Upload Corrected Document",
+        short: "Send marked-up Word edits via WhatsApp",
+        desc: "Client uploads or shares the corrected Word file (or WhatsApp voice/text edits). Each revision round is tracked transparently."
+      },
+      {
+        num: 5, owner: "Specialist", ownCls: "own-spec", badgeCls: "nb-spec",
+        sla: "24–48h Turnaround",
+        title: "Revision & Finalised Website Preview",
+        short: "Edits applied & version-tracked preview",
+        desc: "Specialist applies all requested refinements within 24–48 hours and publishes the finalised preview for your final sign-off."
+      },
+      {
+        num: 6, owner: "Client", ownCls: "own-client", badgeCls: "nb-client",
+        sla: "Client Sign-Off",
+        title: "Domain Selection & Launch Acceptance",
+        short: "Check .com / .in availability & approve",
+        desc: "Client confirms domain availability (.com / .in) in their own name and gives formal launch acceptance to go live."
+      },
+      {
+        num: 7, owner: "Tech", ownCls: "own-tech", badgeCls: "nb-tech",
+        sla: "24h Go-Live",
+        title: "Go-Live on Custom Domain",
+        short: "DNS, HTTPS SSL & live publish",
+        desc: "Tech team connects your custom domain, activates free HTTPS SSL, verifies live pages, and prepares your full source handover."
+      },
+      {
+        num: 8, owner: "Client", ownCls: "own-client", badgeCls: "nb-client",
+        sla: "Full Code Handover",
+        title: "Launch Payment & Full Ownership",
+        short: "Pay via Razorpay / UPI + receipt",
+        desc: "Complete your one-time launch payment via Razorpay/UPI (with automated receipt) and receive 100% of your website source files."
+      }
     ];
 
-    const DEMO_RECORD = {
+    let activeData = {
       refId: "VF-DEMO",
       businessName: "Nano Drishti Analytical Services (Sample)",
       stage: 3,
@@ -274,77 +505,130 @@
       selectedDomain: "www.nanodrishti.com",
       liveUrl: "https://www.nanodrishti.com/",
       paymentStatus: "Pending",
-      notes: "Your 24-hour preview & downloadable Word correction file are ready! Mark any edits and upload/send back when ready.",
-      lastUpdated: "Sample Live Preview"
+      notes: "Tap any stage on the left to explore the full 8-stage VerifyFirst workflow!"
     };
+    let selectedStage = 3;
 
     function parseStageNumber(stageStr) {
       const m = String(stageStr || "1").match(/\d+/);
       return m ? Math.min(8, Math.max(1, parseInt(m[0], 10))) : 1;
     }
 
-    function renderTracker(data) {
-      const card = document.getElementById("resultCard");
-      const stageNum = typeof data.stage === "number" ? data.stage : parseStageNumber(data.stage);
-      document.getElementById("resBiz").textContent = data.businessName || "Client Website";
-      const domText = data.selectedDomain ? ` · Domain: ${data.selectedDomain}` : "";
-      document.getElementById("resRef").textContent = `Reference ID: ${data.refId}${domText} · Payment: ${data.paymentStatus || "Pending"}`;
-      document.getElementById("resBadge").textContent = (stageNum === 8 && String(data.paymentStatus).toLowerCase() === "paid") ? "✓ Live & Paid" : `Stage ${stageNum} of 8`;
+    function renderFlowchart() {
+      const currentStage = typeof activeData.stage === "number" ? activeData.stage : parseStageNumber(activeData.stage);
+      const track = document.getElementById("flowTrack");
 
-      const noteBox = document.getElementById("resNote");
-      if (data.notes) {
+      track.innerHTML = STAGES.map((s, idx) => {
+        const isDone = s.num < currentStage || (currentStage === 8 && s.num === 8 && String(activeData.paymentStatus).toLowerCase() === "paid");
+        const isCurrent = s.num === currentStage && !isDone;
+        const isSelected = s.num === selectedStage;
+        const stateCls = `${isDone ? "is-done" : ""} ${isCurrent ? "is-active" : ""} ${isSelected ? "is-selected" : ""}`;
+        const mark = isDone ? "✓" : s.num;
+
+        const connector = idx < STAGES.length - 1 ? `
+          <div class="connector ${isDone ? "done" : ""}">
+            <svg viewBox="0 0 40 26" aria-hidden="true">
+              <line x1="20" y1="0" x2="20" y2="21" class="flow-line"/>
+              <polygon points="15,17 25,17 20,25" fill="${isDone ? '#10B981' : '#94A3B8'}"/>
+            </svg>
+            ${s.loop ? `<span class="loop-pill">${s.loop}</span>` : ""}
+          </div>` : "";
+
+        return `
+          <div class="node-wrap">
+            <button type="button" class="flow-node ${s.ownCls} ${stateCls}" data-stage="${s.num}">
+              <span class="node-num">${mark}</span>
+              <div class="node-main">
+                <div class="node-title">${s.num}. ${s.title}</div>
+                <div class="node-meta">
+                  <span>${s.short}</span>
+                  <span>· ${s.sla}</span>
+                </div>
+              </div>
+              <span class="node-badge ${s.badgeCls}">${s.owner}</span>
+            </button>
+            ${connector}
+          </div>
+        `;
+      }).join("");
+
+      track.querySelectorAll(".flow-node").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedStage = parseInt(btn.dataset.stage, 10);
+          renderFlowchart();
+          renderInspector();
+        });
+      });
+    }
+
+    function renderInspector() {
+      const s = STAGES[selectedStage - 1];
+      const currentStage = typeof activeData.stage === "number" ? activeData.stage : parseStageNumber(activeData.stage);
+
+      document.getElementById("insStep").textContent = `Stage ${s.num} of 8 · ${s.owner}`;
+      document.getElementById("insSla").textContent = s.sla;
+      document.getElementById("insTitle").textContent = s.title;
+      document.getElementById("insDesc").textContent = s.desc;
+
+      const noteBox = document.getElementById("insNote");
+      if (activeData.notes && s.num === currentStage) {
         noteBox.style.display = "block";
-        noteBox.textContent = `Studio Note: ${data.notes}`;
+        noteBox.textContent = `Studio Note: ${activeData.notes}`;
       } else {
         noteBox.style.display = "none";
       }
 
-      const list = document.getElementById("stepsList");
-      list.innerHTML = STAGES.map((s) => {
-        const cls = s.num < stageNum || (stageNum === 8 && s.num === 8) ? "done" : (s.num === stageNum ? "active" : "");
-        const mark = cls === "done" ? "✓" : s.num;
-        return `<li class="step ${cls}">
-          <span class="step-dot">${mark}</span>
-          <div class="step-body">
-            <div class="step-top">
-              <h3>${s.title}</h3>
-              <span class="owner-tag ${s.cls}">${s.owner}</span>
-            </div>
-            <p>${s.desc}</p>
-          </div>
-        </li>`;
-      }).join("");
+      const actions = [];
+      if (s.num === 1) {
+        actions.push(`<a href="https://verifyfirst.co.in/#request" class="btn btn-primary">Upload Visiting Card &amp; Brief →</a>`);
+      }
+      if ((s.num === 3 || s.num === 5) && activeData.previewUrl) {
+        actions.push(`<a href="${activeData.previewUrl}" target="_blank" rel="noopener" class="btn btn-outline">${s.num === 5 ? "Open Finalised Preview ↗" : "Open Initial Preview ↗"}</a>`);
+      }
+      if (s.num === 3 && activeData.wordDocUrl) {
+        actions.push(`<a href="${activeData.wordDocUrl}" target="_blank" rel="noopener" class="btn btn-emerald">Download Word Correction File (.docx) ↗</a>`);
+      }
+      if (s.num === 4) {
+        const waEdit = `https://wa.me/919989224582?text=${encodeURIComponent(`Hi VerifyFirst, sharing corrected Word document / edits for ${activeData.businessName || activeData.refId} (${activeData.refId}).`)}`;
+        actions.push(`<a href="${waEdit}" target="_blank" rel="noopener" class="btn btn-emerald">Upload Corrected Doc via WhatsApp →</a>`);
+      }
+      if (s.num === 6) {
+        const waAccept = `https://wa.me/919989224582?text=${encodeURIComponent(`Hi VerifyFirst, I approve the finalised preview and domain (${activeData.selectedDomain || "my domain"}) for launch (${activeData.refId}).`)}`;
+        actions.push(`<a href="${waAccept}" target="_blank" rel="noopener" class="btn btn-emerald">Confirm Domain &amp; Launch Acceptance →</a>`);
+      }
+      if (s.num === 7 && activeData.liveUrl) {
+        actions.push(`<a href="${activeData.liveUrl}" target="_blank" rel="noopener" class="btn btn-emerald">Visit Live Website ↗</a>`);
+      }
+      if (s.num === 8) {
+        const payUrl = `https://verifyfirst.co.in/pay/?client=${encodeURIComponent(activeData.businessName || activeData.refId)}`;
+        actions.push(`<a href="${payUrl}" class="btn btn-emerald">Pay Launch Fee (Razorpay / UPI) →</a>`);
+      }
+      if (actions.length === 0) {
+        actions.push(`<a href="https://wa.me/919989224582?text=${encodeURIComponent(`Hi VerifyFirst, checking stage ${s.num} for ${activeData.refId}`)}" target="_blank" rel="noopener" class="btn btn-outline">Message Specialist on WhatsApp →</a>`);
+      }
+      document.getElementById("insActions").innerHTML = actions.join("");
 
-      const actions = document.getElementById("actionRow");
-      const btns = [];
-      if (data.previewUrl && stageNum >= 3 && stageNum < 7) {
-        btns.push(`<a href="${data.previewUrl}" target="_blank" rel="noopener" class="btn btn-outline">${stageNum >= 5 ? "Open Finalised Preview ↗" : "Open Initial Preview ↗"}</a>`);
-      }
-      if (data.wordDocUrl && (stageNum === 3 || stageNum === 4)) {
-        btns.push(`<a href="${data.wordDocUrl}" target="_blank" rel="noopener" class="btn btn-outline">Download Word Copy (.docx) ↗</a>`);
-      }
-      if (stageNum === 3 || stageNum === 4) {
-        const waEdit = `https://wa.me/919989224582?text=${encodeURIComponent(`Hi VerifyFirst, sharing corrected Word document / edits for ${data.businessName || data.refId} (${data.refId}).`)}`;
-        btns.push(`<a href="${waEdit}" target="_blank" rel="noopener" class="btn btn-emerald">Upload Corrected Doc (WhatsApp) →</a>`);
-      }
-      if (stageNum === 6) {
-        const waAccept = `https://wa.me/919989224582?text=${encodeURIComponent(`Hi VerifyFirst, I approve the finalised preview and domain (${data.selectedDomain || "my domain"}) for launch (${data.refId}).`)}`;
-        btns.push(`<a href="${waAccept}" target="_blank" rel="noopener" class="btn btn-emerald">Confirm Domain &amp; Launch Acceptance →</a>`);
-      }
-      if (data.liveUrl && stageNum >= 7) {
-        btns.push(`<a href="${data.liveUrl}" target="_blank" rel="noopener" class="btn btn-outline">Visit Live Website ↗</a>`);
-      }
-      if ((stageNum === 7 || stageNum === 8) && String(data.paymentStatus).toLowerCase() !== "paid") {
-        const payUrl = `https://verifyfirst.co.in/pay/?client=${encodeURIComponent(data.businessName || data.refId)}`;
-        btns.push(`<a href="${payUrl}" class="btn btn-emerald">Pay Launch Fee →</a>`);
-      }
-      if (btns.length === 0) {
-        btns.push(`<a href="https://wa.me/919989224582?text=${encodeURIComponent(`Hi VerifyFirst, checking status for ${data.refId}`)}" target="_blank" rel="noopener" class="btn btn-outline">Message Studio on WhatsApp →</a>`);
-      }
-      actions.innerHTML = btns.join("");
-      document.getElementById("resUpdated").textContent = data.lastUpdated ? `Last updated: ${data.lastUpdated}` : "";
-      card.classList.add("show");
-      card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      document.getElementById("prevStageBtn").disabled = selectedStage <= 1;
+      document.getElementById("nextStageBtn").disabled = selectedStage >= 8;
+    }
+
+    document.getElementById("prevStageBtn").addEventListener("click", () => {
+      if (selectedStage > 1) { selectedStage--; renderFlowchart(); renderInspector(); }
+    });
+    document.getElementById("nextStageBtn").addEventListener("click", () => {
+      if (selectedStage < 8) { selectedStage++; renderFlowchart(); renderInspector(); }
+    });
+
+    function loadRecord(data) {
+      activeData = data;
+      const cur = typeof data.stage === "number" ? data.stage : parseStageNumber(data.stage);
+      selectedStage = cur;
+      document.getElementById("boardTitle").textContent = data.businessName || "Client Build Tracker";
+      const dom = data.selectedDomain ? ` · ${data.selectedDomain}` : "";
+      document.getElementById("boardSub").textContent = `Ref: ${data.refId}${dom} · Payment: ${data.paymentStatus || "Pending"}`;
+      document.getElementById("boardBadge").textContent = (cur === 8 && String(data.paymentStatus).toLowerCase() === "paid") ? "✓ Live & Paid" : `Active: Stage ${cur} of 8`;
+      renderFlowchart();
+      renderInspector();
     }
 
     async function lookupStatus(refId, contact) {
@@ -352,13 +636,23 @@
       errBox.style.display = "none";
 
       if (refId.toUpperCase() === "VF-DEMO") {
-        renderTracker(DEMO_RECORD);
+        loadRecord({
+          refId: "VF-DEMO",
+          businessName: "Nano Drishti Analytical Services (Sample)",
+          stage: 3,
+          previewUrl: "https://verifyfirst.co.in/nanodrishti/",
+          wordDocUrl: "https://verifyfirst.co.in/#request",
+          selectedDomain: "www.nanodrishti.com",
+          liveUrl: "https://www.nanodrishti.com/",
+          paymentStatus: "Pending",
+          notes: "Your 24-hour preview & Word correction file are ready! Mark edits or step through Stages 1–8."
+        });
         return;
       }
 
       if (!TRACKER_API_URL) {
         errBox.style.display = "block";
-        errBox.textContent = "Live Google Sheet tracking is not connected yet. Click 'Try Sample Tracker (VF-DEMO)' above to preview, or WhatsApp +91 99892 24582 for your status.";
+        errBox.textContent = "Live Google Sheet tracking is not connected yet. Click 'Load Sample Client (VF-DEMO)' or tap any stage in the interactive flowchart below!";
         return;
       }
 
@@ -366,43 +660,39 @@
       btn.disabled = true;
       btn.textContent = "Checking...";
       try {
-        const url = `${TRACKER_API_URL}?id=${encodeURIComponent(refId)}&c=${encodeURIComponent(contact)}`;
-        const res = await fetch(url);
+        const res = await fetch(`${TRACKER_API_URL}?id=${encodeURIComponent(refId)}&c=${encodeURIComponent(contact)}`);
         const json = await res.json();
-        if (!json.ok) {
-          throw new Error(json.error || "No matching record found. Please verify your Reference ID and Email/Phone.");
-        }
-        renderTracker(json.data);
+        if (!json.ok) throw new Error(json.error || "No matching record found.");
+        loadRecord(json.data);
       } catch (err) {
-        document.getElementById("resultCard").classList.remove("show");
         errBox.style.display = "block";
         errBox.textContent = err.message;
       } finally {
         btn.disabled = false;
-        btn.textContent = "Check Build Status →";
+        btn.textContent = "Check Live Status →";
       }
     }
 
     document.getElementById("lookupForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const id = document.getElementById("refId").value.trim();
-      const c = document.getElementById("contactVal").value.trim();
-      lookupStatus(id, c);
+      lookupStatus(document.getElementById("refId").value.trim(), document.getElementById("contactVal").value.trim());
     });
 
     document.getElementById("tryDemoBtn").addEventListener("click", () => {
       document.getElementById("refId").value = "VF-DEMO";
       document.getElementById("contactVal").value = "9999";
-      renderTracker(DEMO_RECORD);
+      lookupStatus("VF-DEMO", "9999");
     });
 
+    // Initial render
+    renderFlowchart();
+    renderInspector();
+
     const params = new URLSearchParams(window.location.search);
-    const qId = params.get("id");
-    const qC = params.get("c");
-    if (qId && qC) {
-      document.getElementById("refId").value = qId;
-      document.getElementById("contactVal").value = qC;
-      lookupStatus(qId, qC);
+    if (params.get("id") && params.get("c")) {
+      document.getElementById("refId").value = params.get("id");
+      document.getElementById("contactVal").value = params.get("c");
+      lookupStatus(params.get("id"), params.get("c"));
     }
   </script>
 </body>
