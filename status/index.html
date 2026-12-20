@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0A1426" />
+  <title>Track Your Website Build — VerifyFirst Website Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0A1426;
+      --blue: #2563EB;
+      --emerald: #059669;
+      --emerald-soft: #ECFDF5;
+      --amber: #D97706;
+      --amber-soft: #FFFBEB;
+      --bg: #F1F5F9;
+      --surface: #FFFFFF;
+      --ink: #0F172A;
+      --muted: #475569;
+      --border: #E2E8F0;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { overflow-x: hidden; -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background:
+        radial-gradient(ellipse 70% 45% at 50% 0%, rgba(37, 99, 235, 0.12), transparent 60%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    h1, h2, h3 { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -0.02em; }
+
+    header {
+      background: var(--navy);
+      color: #FFF;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 14px 20px;
+    }
+    .head-in {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: #FFF; text-decoration: none; }
+    .brand-mark {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #1E3A8A, #2563EB);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: grid; place-items: center;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 14px;
+    }
+    .brand-name { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1rem; }
+    .home-link { color: #93C5FD; font-size: 0.85rem; font-weight: 600; text-decoration: none; }
+    .home-link:hover { color: #FFF; }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 680px;
+      margin: 26px auto 40px;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px 20px;
+      box-shadow: 0 18px 40px rgba(10, 20, 38, 0.08);
+      margin-bottom: 20px;
+    }
+    .pill {
+      display: inline-block;
+      background: #EFF6FF; color: var(--blue);
+      font-size: 0.75rem; font-weight: 700; padding: 4px 12px; border-radius: 999px;
+      margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    h1 { font-size: clamp(1.5rem, 4.5vw, 2rem); margin-bottom: 8px; }
+    .sub { color: var(--muted); font-size: 0.94rem; margin-bottom: 20px; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .fg label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 5px; }
+    .fg input {
+      width: 100%; min-height: 46px; padding: 10px 14px;
+      border: 1.5px solid #CBD5E1; border-radius: 11px;
+      background: #F8FAFC; color: var(--ink); font-family: inherit; font-size: 16px;
+    }
+    .fg input:focus { outline: none; border-color: var(--blue); background: #FFF; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 48px; padding: 12px 20px; border-radius: 12px;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 0.94rem;
+      text-decoration: none; cursor: pointer; border: none; transition: 0.18s ease;
+    }
+    .btn-primary { background: var(--blue); color: #FFF; width: 100%; margin-top: 14px; }
+    .btn-primary:hover { background: #1D4ED8; }
+    .btn-emerald { background: var(--emerald); color: #FFF; }
+    .btn-outline { background: #FFF; color: var(--ink); border: 1.5px solid var(--border); }
+
+    .demo-hint {
+      margin-top: 12px; font-size: 0.8rem; color: var(--muted); text-align: center;
+    }
+    .demo-hint button {
+      background: none; border: none; color: var(--blue); font-weight: 700;
+      cursor: pointer; text-decoration: underline; font-size: 0.8rem;
+    }
+
+    .err-box {
+      display: none; margin-top: 14px; padding: 12px 14px;
+      background: #FEF2F2; border: 1px solid #FECACA; color: #B91C1C;
+      border-radius: 11px; font-size: 0.88rem; font-weight: 600;
+    }
+
+    /* Result Tracker */
+    .result-card { display: none; }
+    .result-card.show { display: block; }
+    .res-head {
+      display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px;
+      padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 20px;
+    }
+    .res-head h2 { font-size: 1.35rem; }
+    .res-id { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+    .badge-status {
+      font-size: 0.76rem; font-weight: 700; padding: 5px 12px; border-radius: 999px;
+      background: var(--emerald-soft); color: var(--emerald);
+    }
+
+    .steps { list-style: none; display: grid; gap: 14px; margin-bottom: 22px; }
+    .step {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 14px; border-radius: 14px; border: 1px solid var(--border);
+      background: #F8FAFC;
+    }
+    .step.done { background: #F0FDF4; border-color: #BBF7D0; }
+    .step.active { background: #EFF6FF; border-color: #93C5FD; box-shadow: 0 6px 18px rgba(37, 99, 235, 0.1); }
+    .step-dot {
+      width: 30px; height: 30px; border-radius: 50%;
+      display: grid; place-items: center; flex-shrink: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 0.82rem;
+      background: #E2E8F0; color: var(--muted);
+    }
+    .step.done .step-dot { background: var(--emerald); color: #FFF; }
+    .step.active .step-dot { background: var(--blue); color: #FFF; }
+    .step-body h3 { font-size: 0.98rem; margin-bottom: 2px; }
+    .step-body p { font-size: 0.84rem; color: var(--muted); }
+
+    .note-box {
+      background: var(--amber-soft); border: 1px solid #FDE68A; color: #92400E;
+      border-radius: 12px; padding: 12px 14px; font-size: 0.86rem; margin-bottom: 18px;
+      display: none;
+    }
+
+    .action-row { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .meta-foot { margin-top: 14px; font-size: 0.78rem; color: var(--muted); text-align: center; }
+
+    footer { text-align: center; padding: 18px 16px 28px; font-size: 0.8rem; color: var(--muted); }
+    footer a { color: var(--blue); text-decoration: none; font-weight: 600; }
+
+    @media (min-width: 600px) {
+      .card { padding: 32px 30px; }
+      .form-grid { grid-template-columns: 1fr 1fr; }
+      .action-row { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="head-in">
+      <a href="https://verifyfirst.co.in/" class="brand">
+        <span class="brand-mark">VF</span>
+        <span class="brand-name">VerifyFirst Studio</span>
+      </a>
+      <a href="https://verifyfirst.co.in/" class="home-link">← Main Website</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <span class="pill">Live Build Tracker</span>
+      <h1>Track Your Website Status</h1>
+      <p class="sub">Enter the Reference ID from your confirmation email/WhatsApp along with your registered email or last 4 digits of your phone.</p>
+
+      <form id="lookupForm">
+        <div class="form-grid">
+          <div class="fg">
+            <label for="refId">Reference ID *</label>
+            <input type="text" id="refId" placeholder="e.g., VF-101" required />
+          </div>
+          <div class="fg">
+            <label for="contactVal">Email or Last 4 Phone Digits *</label>
+            <input type="text" id="contactVal" placeholder="e.g., 4582 or name@company.com" required />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" id="checkBtn">Check Build Status →</button>
+      </form>
+
+      <div class="demo-hint">
+        Want to see how it looks? <button type="button" id="tryDemoBtn">Try Sample Tracker (VF-DEMO)</button>
+      </div>
+      <div class="err-box" id="errBox" role="alert"></div>
+    </section>
+
+    <section class="card result-card" id="resultCard" aria-live="polite">
+      <div class="res-head">
+        <div>
+          <h2 id="resBiz">Business Name</h2>
+          <div class="res-id" id="resRef">Ref: VF-101</div>
+        </div>
+        <span class="badge-status" id="resBadge">Stage 3 of 5</span>
+      </div>
+
+      <div class="note-box" id="resNote"></div>
+
+      <ul class="steps" id="stepsList"></ul>
+
+      <div class="action-row" id="actionRow"></div>
+      <div class="meta-foot" id="resUpdated"></div>
+    </section>
+  </main>
+
+  <footer>
+    Need help? WhatsApp <a href="https://wa.me/919989224582" target="_blank" rel="noopener">+91 99892 24582</a> ·
+    <a href="https://verifyfirst.co.in/#request">Submit New Card</a>
+  </footer>
+
+  <script>
+    // Paste your deployed Google Apps Script Web App URL below once deployed:
+    const TRACKER_API_URL = "";
+
+    const STAGES = [
+      { num: 1, title: "1. Documents & Visiting Card Received", desc: "Your business details and card are logged for specialist review." },
+      { num: 2, title: "2. Specialist Review & 24-Hour Build", desc: "Logo extraction, mobile layout, and copy verification in progress." },
+      { num: 3, title: "3. Initial Preview Ready on VerifyFirst", desc: "Review your live mobile preview and share any edits before paying." },
+      { num: 4, title: "4. Launch Payment & Domain Setup", desc: "Complete your launch payment to begin DNS, SSL & email cutover." },
+      { num: 5, title: "5. Live on Your Custom Domain", desc: "Your website is live with HTTPS SSL and full source handover." }
+    ];
+
+    const DEMO_RECORD = {
+      refId: "VF-DEMO",
+      businessName: "Nano Drishti Analytical Services (Sample)",
+      stage: 3,
+      previewUrl: "https://verifyfirst.co.in/nanodrishti/",
+      liveUrl: "https://www.nanodrishti.com/",
+      paymentStatus: "Pending",
+      notes: "Your 24-hour preview is ready! Review on your phone and tap 'Pay Launch Fee' when ready to go live.",
+      lastUpdated: "Sample Live Preview"
+    };
+
+    function parseStageNumber(stageStr) {
+      const m = String(stageStr || "1").match(/\d+/);
+      return m ? Math.min(5, Math.max(1, parseInt(m[0], 10))) : 1;
+    }
+
+    function renderTracker(data) {
+      const card = document.getElementById("resultCard");
+      const stageNum = typeof data.stage === "number" ? data.stage : parseStageNumber(data.stage);
+      document.getElementById("resBiz").textContent = data.businessName || "Client Website";
+      document.getElementById("resRef").textContent = `Reference ID: ${data.refId} · Payment: ${data.paymentStatus || "Pending"}`;
+      document.getElementById("resBadge").textContent = stageNum === 5 ? "✓ Launched Live" : `Stage ${stageNum} of 5`;
+
+      const noteBox = document.getElementById("resNote");
+      if (data.notes) {
+        noteBox.style.display = "block";
+        noteBox.textContent = `Studio Note: ${data.notes}`;
+      } else {
+        noteBox.style.display = "none";
+      }
+
+      const list = document.getElementById("stepsList");
+      list.innerHTML = STAGES.map((s) => {
+        const cls = s.num < stageNum || (stageNum === 5 && s.num === 5) ? "done" : (s.num === stageNum ? "active" : "");
+        const mark = cls === "done" ? "✓" : s.num;
+        return `<li class="step ${cls}">
+          <span class="step-dot">${mark}</span>
+          <div class="step-body">
+            <h3>${s.title}</h3>
+            <p>${s.desc}</p>
+          </div>
+        </li>`;
+      }).join("");
+
+      const actions = document.getElementById("actionRow");
+      const btns = [];
+      if (data.previewUrl && stageNum >= 3) {
+        btns.push(`<a href="${data.previewUrl}" target="_blank" rel="noopener" class="btn btn-outline">Open Preview Website ↗</a>`);
+      }
+      if (stageNum >= 3 && stageNum < 5 && String(data.paymentStatus).toLowerCase() !== "paid") {
+        const payUrl = `https://verifyfirst.co.in/pay/?client=${encodeURIComponent(data.businessName || data.refId)}`;
+        btns.push(`<a href="${payUrl}" class="btn btn-emerald">Pay Launch Fee →</a>`);
+      }
+      if (data.liveUrl && stageNum === 5) {
+        btns.push(`<a href="${data.liveUrl}" target="_blank" rel="noopener" class="btn btn-emerald">Visit Live Website ↗</a>`);
+      }
+      if (btns.length === 0) {
+        btns.push(`<a href="https://wa.me/919989224582?text=${encodeURIComponent(`Hi VerifyFirst, checking status for ${data.refId}`)}" target="_blank" rel="noopener" class="btn btn-outline">Message Studio on WhatsApp →</a>`);
+      }
+      actions.innerHTML = btns.join("");
+      document.getElementById("resUpdated").textContent = data.lastUpdated ? `Last updated: ${data.lastUpdated}` : "";
+      card.classList.add("show");
+      card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    async function lookupStatus(refId, contact) {
+      const errBox = document.getElementById("errBox");
+      errBox.style.display = "none";
+
+      if (refId.toUpperCase() === "VF-DEMO") {
+        renderTracker(DEMO_RECORD);
+        return;
+      }
+
+      if (!TRACKER_API_URL) {
+        errBox.style.display = "block";
+        errBox.textContent = "Live Google Sheet tracking is not connected yet. Click 'Try Sample Tracker (VF-DEMO)' above to preview, or WhatsApp +91 99892 24582 for your status.";
+        return;
+      }
+
+      const btn = document.getElementById("checkBtn");
+      btn.disabled = true;
+      btn.textContent = "Checking...";
+      try {
+        const url = `${TRACKER_API_URL}?id=${encodeURIComponent(refId)}&c=${encodeURIComponent(contact)}`;
+        const res = await fetch(url);
+        const json = await res.json();
+        if (!json.ok) {
+          throw new Error(json.error || "No matching record found. Please verify your Reference ID and Email/Phone.");
+        }
+        renderTracker(json.data);
+      } catch (err) {
+        document.getElementById("resultCard").classList.remove("show");
+        errBox.style.display = "block";
+        errBox.textContent = err.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Check Build Status →";
+      }
+    }
+
+    document.getElementById("lookupForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const id = document.getElementById("refId").value.trim();
+      const c = document.getElementById("contactVal").value.trim();
+      lookupStatus(id, c);
+    });
+
+    document.getElementById("tryDemoBtn").addEventListener("click", () => {
+      document.getElementById("refId").value = "VF-DEMO";
+      document.getElementById("contactVal").value = "9999";
+      renderTracker(DEMO_RECORD);
+    });
+
+    // Support direct email links: /status/?id=VF-101&c=4582
+    const params = new URLSearchParams(window.location.search);
+    const qId = params.get("id");
+    const qC = params.get("c");
+    if (qId && qC) {
+      document.getElementById("refId").value = qId;
+      document.getElementById("contactVal").value = qC;
+      lookupStatus(qId, qC);
+    }
+  </script>
+</body>
+</html>
