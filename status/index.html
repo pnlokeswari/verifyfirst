@@ -17,6 +17,8 @@
       --emerald-soft: #ECFDF5;
       --amber: #D97706;
       --amber-soft: #FFFBEB;
+      --purple: #7C3AED;
+      --purple-soft: #F5F3FF;
       --bg: #F1F5F9;
       --surface: #FFFFFF;
       --ink: #0F172A;
@@ -45,7 +47,7 @@
       padding: 14px 20px;
     }
     .head-in {
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -67,7 +69,7 @@
     main {
       flex: 1;
       width: 100%;
-      max-width: 680px;
+      max-width: 720px;
       margin: 26px auto 40px;
       padding: 0 16px;
     }
@@ -100,14 +102,17 @@
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      min-height: 48px; padding: 12px 20px; border-radius: 12px;
-      font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 0.94rem;
+      min-height: 48px; padding: 12px 18px; border-radius: 12px;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 0.92rem;
       text-decoration: none; cursor: pointer; border: none; transition: 0.18s ease;
+      text-align: center;
     }
     .btn-primary { background: var(--blue); color: #FFF; width: 100%; margin-top: 14px; }
     .btn-primary:hover { background: #1D4ED8; }
     .btn-emerald { background: var(--emerald); color: #FFF; }
+    .btn-emerald:hover { background: #047857; }
     .btn-outline { background: #FFF; color: var(--ink); border: 1.5px solid var(--border); }
+    .btn-outline:hover { border-color: var(--blue); color: var(--blue); }
 
     .demo-hint {
       margin-top: 12px; font-size: 0.8rem; color: var(--muted); text-align: center;
@@ -128,18 +133,18 @@
     .result-card.show { display: block; }
     .res-head {
       display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px;
-      padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 20px;
+      padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 18px;
     }
-    .res-head h2 { font-size: 1.35rem; }
-    .res-id { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+    .res-head h2 { font-size: 1.32rem; }
+    .res-id { font-size: 0.82rem; color: var(--muted); font-weight: 600; margin-top: 2px; }
     .badge-status {
       font-size: 0.76rem; font-weight: 700; padding: 5px 12px; border-radius: 999px;
-      background: var(--emerald-soft); color: var(--emerald);
+      background: var(--emerald-soft); color: var(--emerald); white-space: nowrap;
     }
 
-    .steps { list-style: none; display: grid; gap: 14px; margin-bottom: 22px; }
+    .steps { list-style: none; display: grid; gap: 12px; margin-bottom: 22px; }
     .step {
-      display: flex; align-items: flex-start; gap: 14px;
+      display: flex; align-items: flex-start; gap: 13px;
       padding: 14px; border-radius: 14px; border: 1px solid var(--border);
       background: #F8FAFC;
     }
@@ -149,11 +154,21 @@
       width: 30px; height: 30px; border-radius: 50%;
       display: grid; place-items: center; flex-shrink: 0;
       font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 0.82rem;
-      background: #E2E8F0; color: var(--muted);
+      background: #E2E8F0; color: var(--muted); margin-top: 2px;
     }
     .step.done .step-dot { background: var(--emerald); color: #FFF; }
     .step.active .step-dot { background: var(--blue); color: #FFF; }
-    .step-body h3 { font-size: 0.98rem; margin-bottom: 2px; }
+    .step-body { flex: 1; min-width: 0; }
+    .step-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 3px; }
+    .step-body h3 { font-size: 0.96rem; }
+    .owner-tag {
+      font-size: 0.68rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .own-client { background: #DBEAFE; color: #1D4ED8; }
+    .own-spec { background: #FEF3C7; color: #B45309; }
+    .own-sys { background: #DCFCE7; color: #15803D; }
+    .own-tech { background: var(--purple-soft); color: var(--purple); }
     .step-body p { font-size: 0.84rem; color: var(--muted); }
 
     .note-box {
@@ -188,7 +203,7 @@
 
   <main>
     <section class="card">
-      <span class="pill">Live Build Tracker</span>
+      <span class="pill">Live 8-Stage Build Tracker</span>
       <h1>Track Your Website Status</h1>
       <p class="sub">Enter the Reference ID from your confirmation email/WhatsApp along with your registered email or last 4 digits of your phone.</p>
 
@@ -218,7 +233,7 @@
           <h2 id="resBiz">Business Name</h2>
           <div class="res-id" id="resRef">Ref: VF-101</div>
         </div>
-        <span class="badge-status" id="resBadge">Stage 3 of 5</span>
+        <span class="badge-status" id="resBadge">Stage 3 of 8</span>
       </div>
 
       <div class="note-box" id="resNote"></div>
@@ -240,11 +255,14 @@
     const TRACKER_API_URL = "";
 
     const STAGES = [
-      { num: 1, title: "1. Documents & Visiting Card Received", desc: "Your business details and card are logged for specialist review." },
-      { num: 2, title: "2. Specialist Review & 24-Hour Build", desc: "Logo extraction, mobile layout, and copy verification in progress." },
-      { num: 3, title: "3. Initial Preview Ready on VerifyFirst", desc: "Review your live mobile preview and share any edits before paying." },
-      { num: 4, title: "4. Launch Payment & Domain Setup", desc: "Complete your launch payment to begin DNS, SSL & email cutover." },
-      { num: 5, title: "5. Live on Your Custom Domain", desc: "Your website is live with HTTPS SSL and full source handover." }
+      { num: 1, owner: "Client", cls: "own-client", title: "1. Upload Documents & Visiting Card", desc: "Logo, visiting card, brochure, and business details submitted." },
+      { num: 2, owner: "Specialist", cls: "own-spec", title: "2. Specialist Review (24h TAT)", desc: "24-hour review of logo, copy, and mobile layout (clock pauses on missing-info queries)." },
+      { num: 3, owner: "System", cls: "own-sys", title: "3. Website Preview + Word Correction File", desc: "Initial preview live on VerifyFirst with a downloadable Word (.docx) copy for marking edits." },
+      { num: 4, owner: "Client", cls: "own-client", title: "4. Upload Corrected Document", desc: "Share your edited Word document or WhatsApp correction notes (revision round counted)." },
+      { num: 5, owner: "Specialist", cls: "own-spec", title: "5. Revision & Finalised Website Preview", desc: "Requested edits applied within 24–48 hrs and finalised preview published for sign-off." },
+      { num: 6, owner: "Client", cls: "own-client", title: "6. Domain Selection & Launch Acceptance", desc: "Confirm your .com / .in domain availability and approve launch." },
+      { num: 7, owner: "Client", cls: "own-client", title: "7. Launch Payment", desc: "Complete one-time launch payment via Razorpay / UPI with automated receipt." },
+      { num: 8, owner: "Tech", cls: "own-tech", title: "8. Go-Live on Custom Domain", desc: "Domain mapping, HTTPS SSL, live publish & full source handover within 24 hrs." }
     ];
 
     const DEMO_RECORD = {
@@ -252,23 +270,26 @@
       businessName: "Nano Drishti Analytical Services (Sample)",
       stage: 3,
       previewUrl: "https://verifyfirst.co.in/nanodrishti/",
+      wordDocUrl: "https://verifyfirst.co.in/#request",
+      selectedDomain: "www.nanodrishti.com",
       liveUrl: "https://www.nanodrishti.com/",
       paymentStatus: "Pending",
-      notes: "Your 24-hour preview is ready! Review on your phone and tap 'Pay Launch Fee' when ready to go live.",
+      notes: "Your 24-hour preview & downloadable Word correction file are ready! Mark any edits and upload/send back when ready.",
       lastUpdated: "Sample Live Preview"
     };
 
     function parseStageNumber(stageStr) {
       const m = String(stageStr || "1").match(/\d+/);
-      return m ? Math.min(5, Math.max(1, parseInt(m[0], 10))) : 1;
+      return m ? Math.min(8, Math.max(1, parseInt(m[0], 10))) : 1;
     }
 
     function renderTracker(data) {
       const card = document.getElementById("resultCard");
       const stageNum = typeof data.stage === "number" ? data.stage : parseStageNumber(data.stage);
       document.getElementById("resBiz").textContent = data.businessName || "Client Website";
-      document.getElementById("resRef").textContent = `Reference ID: ${data.refId} · Payment: ${data.paymentStatus || "Pending"}`;
-      document.getElementById("resBadge").textContent = stageNum === 5 ? "✓ Launched Live" : `Stage ${stageNum} of 5`;
+      const domText = data.selectedDomain ? ` · Domain: ${data.selectedDomain}` : "";
+      document.getElementById("resRef").textContent = `Reference ID: ${data.refId}${domText} · Payment: ${data.paymentStatus || "Pending"}`;
+      document.getElementById("resBadge").textContent = stageNum === 8 ? "✓ Live on Domain" : `Stage ${stageNum} of 8`;
 
       const noteBox = document.getElementById("resNote");
       if (data.notes) {
@@ -280,12 +301,15 @@
 
       const list = document.getElementById("stepsList");
       list.innerHTML = STAGES.map((s) => {
-        const cls = s.num < stageNum || (stageNum === 5 && s.num === 5) ? "done" : (s.num === stageNum ? "active" : "");
+        const cls = s.num < stageNum || (stageNum === 8 && s.num === 8) ? "done" : (s.num === stageNum ? "active" : "");
         const mark = cls === "done" ? "✓" : s.num;
         return `<li class="step ${cls}">
           <span class="step-dot">${mark}</span>
           <div class="step-body">
-            <h3>${s.title}</h3>
+            <div class="step-top">
+              <h3>${s.title}</h3>
+              <span class="owner-tag ${s.cls}">${s.owner}</span>
+            </div>
             <p>${s.desc}</p>
           </div>
         </li>`;
@@ -293,14 +317,25 @@
 
       const actions = document.getElementById("actionRow");
       const btns = [];
-      if (data.previewUrl && stageNum >= 3) {
-        btns.push(`<a href="${data.previewUrl}" target="_blank" rel="noopener" class="btn btn-outline">Open Preview Website ↗</a>`);
+      if (data.previewUrl && stageNum >= 3 && stageNum < 8) {
+        btns.push(`<a href="${data.previewUrl}" target="_blank" rel="noopener" class="btn btn-outline">${stageNum >= 5 ? "Open Finalised Preview ↗" : "Open Initial Preview ↗"}</a>`);
       }
-      if (stageNum >= 3 && stageNum < 5 && String(data.paymentStatus).toLowerCase() !== "paid") {
+      if (data.wordDocUrl && (stageNum === 3 || stageNum === 4)) {
+        btns.push(`<a href="${data.wordDocUrl}" target="_blank" rel="noopener" class="btn btn-outline">Download Word Copy (.docx) ↗</a>`);
+      }
+      if (stageNum === 3 || stageNum === 4) {
+        const waEdit = `https://wa.me/919989224582?text=${encodeURIComponent(`Hi VerifyFirst, sharing corrected Word document / edits for ${data.businessName || data.refId} (${data.refId}).`)}`;
+        btns.push(`<a href="${waEdit}" target="_blank" rel="noopener" class="btn btn-emerald">Upload Corrected Doc (WhatsApp) →</a>`);
+      }
+      if (stageNum === 6) {
+        const waAccept = `https://wa.me/919989224582?text=${encodeURIComponent(`Hi VerifyFirst, I approve the finalised preview and domain (${data.selectedDomain || "my domain"}) for launch (${data.refId}).`)}`;
+        btns.push(`<a href="${waAccept}" target="_blank" rel="noopener" class="btn btn-emerald">Confirm Domain &amp; Launch Acceptance →</a>`);
+      }
+      if ((stageNum === 6 || stageNum === 7) && String(data.paymentStatus).toLowerCase() !== "paid") {
         const payUrl = `https://verifyfirst.co.in/pay/?client=${encodeURIComponent(data.businessName || data.refId)}`;
         btns.push(`<a href="${payUrl}" class="btn btn-emerald">Pay Launch Fee →</a>`);
       }
-      if (data.liveUrl && stageNum === 5) {
+      if (data.liveUrl && stageNum === 8) {
         btns.push(`<a href="${data.liveUrl}" target="_blank" rel="noopener" class="btn btn-emerald">Visit Live Website ↗</a>`);
       }
       if (btns.length === 0) {
@@ -361,7 +396,6 @@
       renderTracker(DEMO_RECORD);
     });
 
-    // Support direct email links: /status/?id=VF-101&c=4582
     const params = new URLSearchParams(window.location.search);
     const qId = params.get("id");
     const qC = params.get("c");
