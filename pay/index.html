@@ -208,9 +208,9 @@
       </div>
 
       <div class="wa-box">
-        <p>Completed payment? Tap below to notify us on WhatsApp so we start your domain cutover right away.</p>
-        <a id="waLink" href="https://wa.me/919989224582?text=Hi%20VerifyFirst%2C%20I%20have%20completed%20the%20Razorpay%20payment.%20Please%20proceed%20with%20my%20website%20launch." target="_blank" rel="noopener" class="btn-wa">
-          Confirm Payment on WhatsApp →
+        <p>Once your Razorpay payment succeeds, you will receive an instant email receipt automatically and our team will complete your full source-code handover.</p>
+        <a href="https://verifyfirst.co.in/status/" class="btn-wa" style="background:var(--blue);">
+          Track Your Build Status →
         </a>
       </div>
     </div>
@@ -228,8 +228,6 @@
       const banner = document.getElementById('clientBanner');
       banner.style.display = 'block';
       banner.textContent = `Prepared for: ${client}`;
-      const wa = document.getElementById('waLink');
-      wa.href = `https://wa.me/919989224582?text=${encodeURIComponent(`Hi VerifyFirst, payment completed for ${client}. Please proceed with our website launch.`)}`;
     }
   </script>
 </body>
