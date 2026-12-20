@@ -449,7 +449,7 @@
 
   <script>
     // Paste your deployed Google Apps Script Web App URL below once deployed:
-    const TRACKER_API_URL = "";
+    const TRACKER_API_URL = "https://script.google.com/macros/s/AKfycbw6rnhCAVo0azqnm-vM3RCNM9DtEPcUO7KcBp6Fs59vCmW61Izlr8SjWS5VmqCFTMQPTQ/exec";
 
     const STAGES = [
       {
@@ -737,7 +737,7 @@
       btn.disabled = true;
       btn.textContent = "Checking...";
       try {
-        const res = await fetch(`${TRACKER_API_URL}?id=${encodeURIComponent(refId)}&c=${encodeURIComponent(contact)}`);
+        const res = await fetch(`${TRACKER_API_URL}?id=${encodeURIComponent(refId)}&contact=${encodeURIComponent(contact)}`);
         const json = await res.json();
         if (!json.ok) throw new Error(json.error || "No matching record found.");
         loadRecord(json.data);
@@ -765,10 +765,11 @@
     renderInspector();
 
     const params = new URLSearchParams(window.location.search);
-    if (params.get("id") && params.get("c")) {
+    const qContact = params.get("contact") || params.get("c");
+    if (params.get("id") && qContact) {
       document.getElementById("refId").value = params.get("id");
-      document.getElementById("contactVal").value = params.get("c");
-      lookupStatus(params.get("id"), params.get("c"));
+      document.getElementById("contactVal").value = qContact;
+      lookupStatus(params.get("id"), qContact);
     }
   </script>
 </body>
