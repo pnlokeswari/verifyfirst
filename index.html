@@ -2879,7 +2879,7 @@
     (() => {
       // Optional: plug in your Formspree / Web3Forms / Google Apps Script endpoint URL here
       // Example: const FORM_ENDPOINT = "https://formspree.io/f/your-id";
-      const FORM_ENDPOINT = "";
+      const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbyltZWFsjLwonTOdqSNyyYwK6UJwLBZYfyciaKCy9uHkH2wDPkUDSdcf_Bctb3Pm990rw/exec";
       const WHATSAPP_NUMBER = "919989224582";
       const STUDIO_EMAIL = "pnlokeswari@gmail.com";
 
@@ -3094,20 +3094,56 @@
           submitBtn.disabled = true;
           submitBtn.textContent = "Submitting…";
           try {
-            const fd = new FormData(form);
+            let fileBase64 = "";
+            let mimeType = "";
+            const fileObj = cardFileInput.files && cardFileInput.files[0];
+            if (fileObj && fileObj.size <= 5 * 1024 * 1024) {
+              fileBase64 = await new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(String(reader.result || "").split(",")[1] || "");
+                reader.onerror = () => resolve("");
+                reader.readAsDataURL(fileObj);
+              });
+              mimeType = fileObj.type || "application/octet-stream";
+            }
+
             const res = await fetch(FORM_ENDPOINT, {
               method: "POST",
-              body: fd,
-              headers: { Accept: "application/json" }
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify({
+                action: "new_lead",
+                ...data,
+                mimeType,
+                fileBase64
+              })
             });
-            if (!res.ok) throw new Error("Network error");
+            const json = await res.json();
+            if (!json.ok) throw new Error(json.error || "Submission failed");
+
             lastSubmitAt = Date.now();
             form.reset();
             uploadLabel.textContent = "Tap to upload visiting card or brochure";
             uploadSub.textContent = "JPG, PNG, WebP, or PDF (max 10 MB)";
-            showFeedback("Request received! We'll send your preview link within 24 hours.", "success");
+
+            const wrap = document.createElement("div");
+            const p = document.createElement("p");
+            p.textContent = `Thank you! Your request is logged under Reference ID ${json.refId}. We've emailed your confirmation and will deliver your live preview within 24 hours.`;
+            wrap.appendChild(p);
+
+            if (json.trackUrl) {
+              const actions = document.createElement("div");
+              actions.className = "modal-actions";
+              const trackBtn = document.createElement("a");
+              trackBtn.href = json.trackUrl;
+              trackBtn.className = "btn btn-primary btn-sm";
+              trackBtn.textContent = "Track Your Build Live →";
+              actions.appendChild(trackBtn);
+              wrap.appendChild(actions);
+            }
+            openModal("Preview Request Received!", wrap);
+            showFeedback(`Request received! Reference ID: ${json.refId}. Check your email for your live tracker link.`, "success");
           } catch {
-            showFeedback("Could not send automatically right now. Please tap 'Send via WhatsApp' below—your details are ready.", "error");
+            showFeedback("Could not submit automatically right now. Please tap 'Send via WhatsApp' below—your details are ready.", "error");
           } finally {
             submitBtn.disabled = false;
             submitBtn.textContent = "Request Free 24-Hour Preview →";
