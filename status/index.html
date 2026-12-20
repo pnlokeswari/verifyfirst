@@ -539,17 +539,29 @@
       });
     }
 
-    async function sendClientAction(payload, msgEl) {
+    let lastContactUsed = "";
+
+    async function sendClientAction(payload, msgEl, triggerBtn) {
       msgEl.className = "fb-msg";
       msgEl.textContent = "";
+      const origText = triggerBtn ? triggerBtn.textContent : "";
+      if (triggerBtn) {
+        triggerBtn.disabled = true;
+        triggerBtn.textContent = "Saving…";
+      }
 
       if (activeData.refId === "VF-DEMO" || !TRACKER_API_URL) {
+        if (triggerBtn) {
+          triggerBtn.disabled = false;
+          triggerBtn.textContent = origText;
+        }
         msgEl.className = "fb-msg ok";
         msgEl.textContent = payload.action === "accept"
-          ? `Recorded (Preview Mode): "${activeData.businessName}" accepted for launch!`
+          ? `Recorded (Sample Mode): "${activeData.businessName}" accepted! Enter your real Ref ID above to save to Google Sheet.`
           : payload.action === "upload"
-            ? `Recorded (Preview Mode): "${payload.fileName}" queued for specialist update.`
-            : `Recorded (Preview Mode): Your content comments have been noted.`;
+            ? `Recorded (Sample Mode): "${payload.fileName}" queued.`
+            : `Recorded (Sample Mode): Comments noted.`;
+        msgEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
         return;
       }
 
@@ -567,9 +579,19 @@
         if (!json.ok) throw new Error(json.error || "Could not submit. Please email pnlokeswari@gmail.com.");
         msgEl.className = "fb-msg ok";
         msgEl.textContent = json.message || "Saved and sent to the VerifyFirst team!";
+        msgEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        if (lastContactUsed) {
+          setTimeout(() => lookupStatus(activeData.refId, lastContactUsed), 1200);
+        }
       } catch (err) {
         msgEl.className = "fb-msg err";
         msgEl.textContent = err.message;
+        msgEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      } finally {
+        if (triggerBtn) {
+          triggerBtn.disabled = false;
+          triggerBtn.textContent = origText;
+        }
       }
     }
 
@@ -612,6 +634,7 @@
         reviewBox.innerHTML = `
           <div class="review-box">
             <h4>Your Response (Choose Any Option)</h4>
+            <div id="fbMsg" class="fb-msg" role="status" style="margin-bottom:10px;margin-top:0;"></div>
             <button type="button" class="btn btn-emerald" id="acceptBtn" style="width:100%;">✓ Accept Preview as Final</button>
 
             <div class="review-divider"></div>
@@ -625,27 +648,30 @@
             <label class="file-label" for="contentComments">Or Provide Comments on the Content</label>
             <textarea id="contentComments" class="comment-area" placeholder="Mention any text, phone number, service, or image edits..."></textarea>
             <button type="button" class="btn btn-primary" id="submitCommentBtn" style="width:100%;">Submit Content Comments →</button>
-
-            <div id="fbMsg" class="fb-msg" role="status"></div>
           </div>
         `;
 
         const fbMsg = document.getElementById("fbMsg");
-        document.getElementById("acceptBtn").addEventListener("click", () => {
-          sendClientAction({ action: "accept" }, fbMsg);
+        const acceptBtnEl = document.getElementById("acceptBtn");
+        const uploadDocBtnEl = document.getElementById("uploadDocBtn");
+        const submitCommentBtnEl = document.getElementById("submitCommentBtn");
+        acceptBtnEl.addEventListener("click", () => {
+          sendClientAction({ action: "accept" }, fbMsg, acceptBtnEl);
         });
 
-        document.getElementById("uploadDocBtn").addEventListener("click", () => {
+        uploadDocBtnEl.addEventListener("click", () => {
           const input = document.getElementById("wordUpload");
           const file = input.files && input.files[0];
           if (!file) {
             fbMsg.className = "fb-msg err";
             fbMsg.textContent = "Please choose your corrected Word or PDF file first.";
+            fbMsg.scrollIntoView({ behavior: "smooth", block: "nearest" });
             return;
           }
           if (file.size > 5 * 1024 * 1024) {
             fbMsg.className = "fb-msg err";
             fbMsg.textContent = "File must be under 5 MB. Please email larger files to pnlokeswari@gmail.com.";
+            fbMsg.scrollIntoView({ behavior: "smooth", block: "nearest" });
             return;
           }
           const reader = new FileReader();
@@ -656,30 +682,32 @@
               fileName: file.name,
               mimeType: file.type || "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
               fileBase64: base64
-            }, fbMsg);
+            }, fbMsg, uploadDocBtnEl);
           };
           reader.readAsDataURL(file);
         });
 
-        document.getElementById("submitCommentBtn").addEventListener("click", () => {
+        submitCommentBtnEl.addEventListener("click", () => {
           const text = document.getElementById("contentComments").value.trim();
           if (!text) {
             fbMsg.className = "fb-msg err";
             fbMsg.textContent = "Please enter your comments before submitting.";
+            fbMsg.scrollIntoView({ behavior: "smooth", block: "nearest" });
             return;
           }
-          sendClientAction({ action: "comment", comments: text }, fbMsg);
+          sendClientAction({ action: "comment", comments: text }, fbMsg, submitCommentBtnEl);
         });
       } else if (s.num === 3) {
         reviewBox.innerHTML = `
           <div class="review-box">
             <h4>Confirm Domain &amp; Live Launch</h4>
+            <div id="fbMsg" class="fb-msg" role="status" style="margin-bottom:10px;margin-top:0;"></div>
             <button type="button" class="btn btn-primary" id="acceptDomainBtn" style="width:100%;">✓ Confirm Domain (${activeData.selectedDomain || "Custom Domain"}) &amp; Go-Live</button>
-            <div id="fbMsg" class="fb-msg" role="status"></div>
           </div>
         `;
-        document.getElementById("acceptDomainBtn").addEventListener("click", () => {
-          sendClientAction({ action: "accept", comments: `Domain confirmed: ${activeData.selectedDomain || "Custom Domain"}` }, document.getElementById("fbMsg"));
+        const domBtn = document.getElementById("acceptDomainBtn");
+        domBtn.addEventListener("click", () => {
+          sendClientAction({ action: "accept", comments: `Domain confirmed: ${activeData.selectedDomain || "Custom Domain"}` }, document.getElementById("fbMsg"), domBtn);
         });
       } else {
         reviewBox.innerHTML = "";
@@ -736,8 +764,9 @@
       const btn = document.getElementById("checkBtn");
       btn.disabled = true;
       btn.textContent = "Checking...";
+      lastContactUsed = contact;
       try {
-        const res = await fetch(`${TRACKER_API_URL}?id=${encodeURIComponent(refId)}&contact=${encodeURIComponent(contact)}`);
+        const res = await fetch(`${TRACKER_API_URL}?id=${encodeURIComponent(refId)}&contact=${encodeURIComponent(contact)}&_t=${Date.now()}`, { cache: "no-store" });
         const json = await res.json();
         if (!json.ok) throw new Error(json.error || "No matching record found.");
         loadRecord(json.data);
