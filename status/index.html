@@ -261,8 +261,8 @@
       { num: 4, owner: "Client", cls: "own-client", title: "4. Upload Corrected Document", desc: "Share your edited Word document or WhatsApp correction notes (revision round counted)." },
       { num: 5, owner: "Specialist", cls: "own-spec", title: "5. Revision & Finalised Website Preview", desc: "Requested edits applied within 24–48 hrs and finalised preview published for sign-off." },
       { num: 6, owner: "Client", cls: "own-client", title: "6. Domain Selection & Launch Acceptance", desc: "Confirm your .com / .in domain availability and approve launch." },
-      { num: 7, owner: "Client", cls: "own-client", title: "7. Launch Payment", desc: "Complete one-time launch payment via Razorpay / UPI with automated receipt." },
-      { num: 8, owner: "Tech", cls: "own-tech", title: "8. Go-Live on Custom Domain", desc: "Domain mapping, HTTPS SSL, live publish & full source handover within 24 hrs." }
+      { num: 7, owner: "Tech", cls: "own-tech", title: "7. Go-Live on Custom Domain", desc: "Domain mapping, HTTPS SSL, live publish & full source handover within 24 hrs." },
+      { num: 8, owner: "Client", cls: "own-client", title: "8. Launch Payment", desc: "Complete one-time launch payment via Razorpay / UPI with automated receipt." }
     ];
 
     const DEMO_RECORD = {
@@ -289,7 +289,7 @@
       document.getElementById("resBiz").textContent = data.businessName || "Client Website";
       const domText = data.selectedDomain ? ` · Domain: ${data.selectedDomain}` : "";
       document.getElementById("resRef").textContent = `Reference ID: ${data.refId}${domText} · Payment: ${data.paymentStatus || "Pending"}`;
-      document.getElementById("resBadge").textContent = stageNum === 8 ? "✓ Live on Domain" : `Stage ${stageNum} of 8`;
+      document.getElementById("resBadge").textContent = (stageNum === 8 && String(data.paymentStatus).toLowerCase() === "paid") ? "✓ Live & Paid" : `Stage ${stageNum} of 8`;
 
       const noteBox = document.getElementById("resNote");
       if (data.notes) {
@@ -317,7 +317,7 @@
 
       const actions = document.getElementById("actionRow");
       const btns = [];
-      if (data.previewUrl && stageNum >= 3 && stageNum < 8) {
+      if (data.previewUrl && stageNum >= 3 && stageNum < 7) {
         btns.push(`<a href="${data.previewUrl}" target="_blank" rel="noopener" class="btn btn-outline">${stageNum >= 5 ? "Open Finalised Preview ↗" : "Open Initial Preview ↗"}</a>`);
       }
       if (data.wordDocUrl && (stageNum === 3 || stageNum === 4)) {
@@ -331,12 +331,12 @@
         const waAccept = `https://wa.me/919989224582?text=${encodeURIComponent(`Hi VerifyFirst, I approve the finalised preview and domain (${data.selectedDomain || "my domain"}) for launch (${data.refId}).`)}`;
         btns.push(`<a href="${waAccept}" target="_blank" rel="noopener" class="btn btn-emerald">Confirm Domain &amp; Launch Acceptance →</a>`);
       }
-      if ((stageNum === 6 || stageNum === 7) && String(data.paymentStatus).toLowerCase() !== "paid") {
+      if (data.liveUrl && stageNum >= 7) {
+        btns.push(`<a href="${data.liveUrl}" target="_blank" rel="noopener" class="btn btn-outline">Visit Live Website ↗</a>`);
+      }
+      if ((stageNum === 7 || stageNum === 8) && String(data.paymentStatus).toLowerCase() !== "paid") {
         const payUrl = `https://verifyfirst.co.in/pay/?client=${encodeURIComponent(data.businessName || data.refId)}`;
         btns.push(`<a href="${payUrl}" class="btn btn-emerald">Pay Launch Fee →</a>`);
-      }
-      if (data.liveUrl && stageNum === 8) {
-        btns.push(`<a href="${data.liveUrl}" target="_blank" rel="noopener" class="btn btn-emerald">Visit Live Website ↗</a>`);
       }
       if (btns.length === 0) {
         btns.push(`<a href="https://wa.me/919989224582?text=${encodeURIComponent(`Hi VerifyFirst, checking status for ${data.refId}`)}" target="_blank" rel="noopener" class="btn btn-outline">Message Studio on WhatsApp →</a>`);
