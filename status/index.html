@@ -211,17 +211,49 @@
     .c-emerald { border-left: 4px solid var(--emerald); }
 
     .flow-node.is-done {
-      background: rgba(16, 185, 129, 0.12);
-      border-color: rgba(52, 211, 153, 0.38);
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(52, 211, 153, 0.45);
+    }
+    .flow-node.is-pending {
+      opacity: 0.62;
+    }
+    .flow-node.is-pending:hover {
+      opacity: 0.92;
     }
     .flow-node.is-active {
-      background: rgba(37, 99, 235, 0.24);
-      border-color: #60A5FA;
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25), 0 12px 28px rgba(37, 99, 235, 0.25);
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.34) 0%, rgba(14, 165, 233, 0.24) 100%);
+      border-color: #38BDF8;
+      animation: activeGlow 2.2s ease-in-out infinite;
     }
     .flow-node.is-selected {
-      outline: 2px solid #F8FAFC;
+      outline: 1.5px dashed rgba(248, 250, 252, 0.65);
       outline-offset: 2px;
+      opacity: 1;
+    }
+
+    @keyframes activeGlow {
+      0%, 100% {
+        box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35), 0 0 22px rgba(56, 189, 248, 0.38);
+      }
+      50% {
+        box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.55), 0 0 34px rgba(37, 99, 235, 0.65);
+      }
+    }
+
+    .cur-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #0EA5E9;
+      color: #FFFFFF;
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      box-shadow: 0 0 12px rgba(14, 165, 233, 0.75);
+      flex-shrink: 0;
     }
 
     .node-num {
@@ -503,9 +535,11 @@
       track.innerHTML = STAGES.map((s, idx) => {
         const isDone = s.num < currentStage || (currentStage === 4 && s.num === 4 && String(activeData.paymentStatus).toLowerCase() === "paid");
         const isCurrent = s.num === currentStage && !isDone;
+        const isPending = !isDone && !isCurrent;
         const isSelected = s.num === selectedStage;
-        const stateCls = `${isDone ? "is-done" : ""} ${isCurrent ? "is-active" : ""} ${isSelected ? "is-selected" : ""}`;
+        const stateCls = `${isDone ? "is-done" : ""} ${isCurrent ? "is-active" : ""} ${isPending ? "is-pending" : ""} ${isSelected ? "is-selected" : ""}`;
         const mark = isDone ? "✓" : s.num;
+        const rightTag = isCurrent ? `<span class="cur-tag">● Current</span>` : `<span class="node-sla">${isDone ? "Done ✓" : s.sla}</span>`;
 
         const connector = idx < STAGES.length - 1 ? `
           <div class="connector ${isDone ? "done" : ""}">
@@ -523,7 +557,7 @@
                 <div class="node-title">${s.num}. ${s.title}</div>
                 <div class="node-meta">${s.short}</div>
               </div>
-              <span class="node-sla">${s.sla}</span>
+              ${rightTag}
             </button>
             ${connector}
           </div>
