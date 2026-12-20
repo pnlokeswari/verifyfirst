@@ -286,7 +286,7 @@
       padding: 4px 10px; border-radius: 999px;
     }
     .inspector h3 { font-size: 1.28rem; margin-bottom: 8px; }
-    .inspector p { font-size: 0.92rem; color: var(--muted); margin-bottom: 18px; }
+    .inspector p { font-size: 0.92rem; color: var(--muted); margin-bottom: 16px; }
 
     .ins-note {
       background: #FFFBEB; border: 1px solid #FDE68A; color: #92400E;
@@ -294,7 +294,69 @@
       margin-bottom: 16px; display: none;
     }
 
-    .ins-actions { display: grid; grid-template-columns: 1fr; gap: 9px; margin-bottom: 16px; }
+    .ins-actions { display: grid; grid-template-columns: 1fr; gap: 9px; margin-bottom: 14px; }
+
+    /* Client Review Box (Accept / Upload Word / Comment) */
+    .review-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .review-box h4 {
+      font-size: 0.86rem;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+    .review-divider {
+      border-top: 1px dashed #CBD5E1;
+      margin: 12px 0;
+    }
+    .file-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .file-input {
+      width: 100%;
+      font-size: 0.82rem;
+      padding: 8px;
+      background: #FFF;
+      border: 1px dashed #94A3B8;
+      border-radius: 9px;
+      margin-bottom: 8px;
+    }
+    .comment-area {
+      width: 100%;
+      min-height: 76px;
+      padding: 10px 12px;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 10px;
+      background: #FFF;
+      font-family: inherit;
+      font-size: 16px;
+      resize: vertical;
+      margin-bottom: 8px;
+    }
+    .comment-area:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .fb-msg {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .fb-msg.ok { display: block; background: #ECFDF5; border: 1px solid #A7F3D0; color: #065F46; }
+    .fb-msg.err { display: block; background: #FEF2F2; border: 1px solid #FECACA; color: #B91C1C; }
+
     .ins-nav {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       padding-top: 14px; border-top: 1px solid var(--border);
@@ -309,7 +371,7 @@
       .flow-board { padding: 30px 28px; }
     }
     @media (min-width: 900px) {
-      .board-grid { grid-template-columns: 1.1fr 0.9fr; gap: 28px; }
+      .board-grid { grid-template-columns: 1.05fr 0.95fr; gap: 28px; }
       .inspector { padding: 26px 24px; }
     }
   </style>
@@ -353,7 +415,7 @@
       <div class="board-head">
         <div>
           <h2 id="boardTitle">Your 4-Step Website Journey</h2>
-          <div class="board-sub" id="boardSub">Tap any step to view details and open your preview, Word edits, or payment link.</div>
+          <div class="board-sub" id="boardSub">Tap any step to view details, accept preview, upload Word edits, or share comments.</div>
         </div>
         <span class="status-chip" id="boardBadge">Interactive · Tap Any Step</span>
       </div>
@@ -364,12 +426,13 @@
         <aside class="inspector" id="inspector" aria-live="polite">
           <div class="ins-top">
             <span class="ins-step" id="insStep">Step 2 of 4</span>
-            <span class="ins-sla" id="insSla">Ready in 24h</span>
+            <span class="ins-sla" id="insSla">Review &amp; Edit</span>
           </div>
           <h3 id="insTitle">Preview &amp; Word Edits</h3>
           <p id="insDesc"></p>
           <div class="ins-note" id="insNote"></div>
           <div class="ins-actions" id="insActions"></div>
+          <div id="reviewContainer"></div>
           <div class="ins-nav">
             <button type="button" class="btn btn-outline" id="prevStageBtn">← Previous</button>
             <button type="button" class="btn btn-primary" id="nextStageBtn">Next Step →</button>
@@ -380,7 +443,7 @@
   </main>
 
   <footer>
-    Need help? WhatsApp <a href="https://wa.me/919989224582" target="_blank" rel="noopener">+91 99892 24582</a> ·
+    Need help? Email <a href="mailto:pnlokeswari@gmail.com">pnlokeswari@gmail.com</a> ·
     <a href="https://verifyfirst.co.in/#request">Submit Visiting Card</a>
   </footer>
 
@@ -398,14 +461,14 @@
       {
         num: 2, colorCls: "c-amber", sla: "Review & Edit",
         title: "Preview & Word Edits",
-        short: "Inspect live preview & share any corrections",
-        desc: "Your preview is live on VerifyFirst! Open it on your phone, download the editable Word (.docx) copy if you want changes, and send back your edits via WhatsApp."
+        short: "Accept preview, upload Word copy, or comment",
+        desc: "Your preview is live on VerifyFirst! Open it, download the Word (.docx) copy if needed, and either accept the preview, upload your corrected Word file, or leave comments below."
       },
       {
         num: 3, colorCls: "c-violet", sla: "Go-Live",
         title: "Live on Your Domain",
         short: "Custom .com / .in domain + HTTPS SSL live",
-        desc: "Once you confirm your domain and final preview, our tech team maps your custom domain, enables free HTTPS SSL, and publishes your site live."
+        desc: "Once you accept the preview and confirm your domain, our tech team maps your custom domain, activates free HTTPS SSL, and publishes your website live."
       },
       {
         num: 4, colorCls: "c-emerald", sla: "Full Ownership",
@@ -424,7 +487,7 @@
       selectedDomain: "www.nanodrishti.com",
       liveUrl: "https://www.nanodrishti.com/",
       paymentStatus: "Pending",
-      notes: "Tap any of the 4 steps to inspect how simple your website launch is!"
+      notes: "Your 24-hour preview & Word file are ready! Accept the preview, upload a corrected Word copy, or add comments below."
     };
     let selectedStage = 2;
 
@@ -476,6 +539,40 @@
       });
     }
 
+    async function sendClientAction(payload, msgEl) {
+      msgEl.className = "fb-msg";
+      msgEl.textContent = "";
+
+      if (activeData.refId === "VF-DEMO" || !TRACKER_API_URL) {
+        msgEl.className = "fb-msg ok";
+        msgEl.textContent = payload.action === "accept"
+          ? `Recorded (Preview Mode): "${activeData.businessName}" accepted for launch!`
+          : payload.action === "upload"
+            ? `Recorded (Preview Mode): "${payload.fileName}" queued for specialist update.`
+            : `Recorded (Preview Mode): Your content comments have been noted.`;
+        return;
+      }
+
+      try {
+        const res = await fetch(TRACKER_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            refId: activeData.refId,
+            businessName: activeData.businessName,
+            ...payload
+          })
+        });
+        const json = await res.json();
+        if (!json.ok) throw new Error(json.error || "Could not submit. Please email pnlokeswari@gmail.com.");
+        msgEl.className = "fb-msg ok";
+        msgEl.textContent = json.message || "Saved and sent to the VerifyFirst team!";
+      } catch (err) {
+        msgEl.className = "fb-msg err";
+        msgEl.textContent = err.message;
+      }
+    }
+
     function renderInspector() {
       const s = STAGES[selectedStage - 1];
       const currentStage = typeof activeData.stage === "number" ? activeData.stage : parseStageNumber(activeData.stage);
@@ -500,19 +597,93 @@
       if (s.num === 2) {
         if (activeData.previewUrl) actions.push(`<a href="${activeData.previewUrl}" target="_blank" rel="noopener" class="btn btn-outline">Open Preview Website ↗</a>`);
         if (activeData.wordDocUrl) actions.push(`<a href="${activeData.wordDocUrl}" target="_blank" rel="noopener" class="btn btn-outline">Download Word Copy (.docx) ↗</a>`);
-        const waEdit = `https://wa.me/919989224582?text=${encodeURIComponent(`Hi VerifyFirst, sharing edits / approval for ${activeData.businessName || activeData.refId} (${activeData.refId}).`)}`;
-        actions.push(`<a href="${waEdit}" target="_blank" rel="noopener" class="btn btn-emerald">Send Edits / Approve on WhatsApp →</a>`);
       }
-      if (s.num === 3) {
-        if (activeData.liveUrl) actions.push(`<a href="${activeData.liveUrl}" target="_blank" rel="noopener" class="btn btn-emerald">Visit Live Website ↗</a>`);
-        const waDom = `https://wa.me/919989224582?text=${encodeURIComponent(`Hi VerifyFirst, confirming domain (${activeData.selectedDomain || "our domain"}) for ${activeData.refId}.`)}`;
-        actions.push(`<a href="${waDom}" target="_blank" rel="noopener" class="btn btn-outline">Confirm Domain via WhatsApp →</a>`);
+      if (s.num === 3 && activeData.liveUrl) {
+        actions.push(`<a href="${activeData.liveUrl}" target="_blank" rel="noopener" class="btn btn-emerald">Visit Live Website ↗</a>`);
       }
       if (s.num === 4) {
         const payUrl = `https://verifyfirst.co.in/pay/?client=${encodeURIComponent(activeData.businessName || activeData.refId)}`;
         actions.push(`<a href="${payUrl}" class="btn btn-emerald">Pay Launch Fee (Razorpay / UPI) →</a>`);
       }
       document.getElementById("insActions").innerHTML = actions.join("");
+
+      const reviewBox = document.getElementById("reviewContainer");
+      if (s.num === 2) {
+        reviewBox.innerHTML = `
+          <div class="review-box">
+            <h4>Your Response (Choose Any Option)</h4>
+            <button type="button" class="btn btn-emerald" id="acceptBtn" style="width:100%;">✓ Accept Preview as Final</button>
+
+            <div class="review-divider"></div>
+
+            <label class="file-label" for="wordUpload">Or Upload Corrected Word Copy (.doc / .docx / .pdf)</label>
+            <input type="file" id="wordUpload" class="file-input" accept=".doc,.docx,.pdf" />
+            <button type="button" class="btn btn-outline" id="uploadDocBtn" style="width:100%;">Upload Corrected Word Copy ↑</button>
+
+            <div class="review-divider"></div>
+
+            <label class="file-label" for="contentComments">Or Provide Comments on the Content</label>
+            <textarea id="contentComments" class="comment-area" placeholder="Mention any text, phone number, service, or image edits..."></textarea>
+            <button type="button" class="btn btn-primary" id="submitCommentBtn" style="width:100%;">Submit Content Comments →</button>
+
+            <div id="fbMsg" class="fb-msg" role="status"></div>
+          </div>
+        `;
+
+        const fbMsg = document.getElementById("fbMsg");
+        document.getElementById("acceptBtn").addEventListener("click", () => {
+          sendClientAction({ action: "accept" }, fbMsg);
+        });
+
+        document.getElementById("uploadDocBtn").addEventListener("click", () => {
+          const input = document.getElementById("wordUpload");
+          const file = input.files && input.files[0];
+          if (!file) {
+            fbMsg.className = "fb-msg err";
+            fbMsg.textContent = "Please choose your corrected Word or PDF file first.";
+            return;
+          }
+          if (file.size > 5 * 1024 * 1024) {
+            fbMsg.className = "fb-msg err";
+            fbMsg.textContent = "File must be under 5 MB. Please email larger files to pnlokeswari@gmail.com.";
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = () => {
+            const base64 = String(reader.result || "").split(",")[1] || "";
+            sendClientAction({
+              action: "upload",
+              fileName: file.name,
+              mimeType: file.type || "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+              fileBase64: base64
+            }, fbMsg);
+          };
+          reader.readAsDataURL(file);
+        });
+
+        document.getElementById("submitCommentBtn").addEventListener("click", () => {
+          const text = document.getElementById("contentComments").value.trim();
+          if (!text) {
+            fbMsg.className = "fb-msg err";
+            fbMsg.textContent = "Please enter your comments before submitting.";
+            return;
+          }
+          sendClientAction({ action: "comment", comments: text }, fbMsg);
+        });
+      } else if (s.num === 3) {
+        reviewBox.innerHTML = `
+          <div class="review-box">
+            <h4>Confirm Domain &amp; Live Launch</h4>
+            <button type="button" class="btn btn-primary" id="acceptDomainBtn" style="width:100%;">✓ Confirm Domain (${activeData.selectedDomain || "Custom Domain"}) &amp; Go-Live</button>
+            <div id="fbMsg" class="fb-msg" role="status"></div>
+          </div>
+        `;
+        document.getElementById("acceptDomainBtn").addEventListener("click", () => {
+          sendClientAction({ action: "accept", comments: `Domain confirmed: ${activeData.selectedDomain || "Custom Domain"}` }, document.getElementById("fbMsg"));
+        });
+      } else {
+        reviewBox.innerHTML = "";
+      }
 
       document.getElementById("prevStageBtn").disabled = selectedStage <= 1;
       document.getElementById("nextStageBtn").disabled = selectedStage >= 4;
@@ -551,7 +722,7 @@
           selectedDomain: "www.nanodrishti.com",
           liveUrl: "https://www.nanodrishti.com/",
           paymentStatus: "Pending",
-          notes: "Your 24-hour preview & Word file are ready! Review on mobile and send any edits."
+          notes: "Your 24-hour preview & Word file are ready! Accept the preview, upload a corrected Word copy, or add comments below."
         });
         return;
       }
