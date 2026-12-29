@@ -444,7 +444,7 @@
 
       <div class="toolbar">
         <div class="filters" role="tablist" aria-label="Filter laptops by brand">
-          <button type="button" class="f-btn active" data-brand="all">All Brands (6)</button>
+          <button type="button" class="f-btn active" data-brand="all" id="allBrandsBtn">All Brands</button>
           <button type="button" class="f-btn" data-brand="dell">Dell Latitude</button>
           <button type="button" class="f-btn" data-brand="lenovo">Lenovo ThinkPad</button>
           <button type="button" class="f-btn" data-brand="hp">HP EliteBook</button>
@@ -545,7 +545,8 @@
   <div class="modal-bg" id="qvModal" role="dialog" aria-modal="true" aria-labelledby="qvTitle">
     <div class="modal-card">
       <button type="button" class="modal-x" id="qvClose" aria-label="Close">&times;</button>
-      <div class="modal-img"><img id="qvImg" src="" alt="" /></div>
+      <div class="modal-img" id="qvMediaWrap"><img id="qvImg" src="" alt="" /></div>
+      <div id="qvMediaTabs" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;"></div>
       <div id="qvThumbs" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;"></div>
       <h3 id="qvTitle" style="font-size:1.35rem;margin-bottom:6px;"></h3>
       <p id="qvSub" style="font-size:0.88rem;color:var(--muted);margin-bottom:14px;"></p>
@@ -558,80 +559,8 @@
     // Paste your deployed Google Apps Script Web App URL here to sync live Inventory & Enquiries:
     const INVENTORY_API_URL = "https://script.google.com/macros/s/AKfycbzVZYCg0TeztzVxpQP9aSm7dF5stYMv90uuB3iCIg8yWqfTko4uyHHv1cGdkJE6JIev/exec";
 
-    let LAPTOPS = [
-      {
-        id: 't14-g2', brand: 'lenovo', brandLabel: 'Lenovo',
-        name: 'Lenovo ThinkPad T14 Gen 2 (Touch)',
-        img: './images/thinkpad.jpg',
-        grade: 'Superb · Grade A+', rating: '4.9 ★ (184)', mrp: 92000,
-        cpu: 'Intel Core i5 / i7 11th Gen', screen: '14" FHD IPS Touchscreen',
-        os: 'Windows 11 Pro (Licensed)', battery: '≥85% Health + 65W Type-C',
-        variants: [
-          { label: '8GB / 256GB SSD', price: 24999 },
-          { label: '16GB / 512GB SSD', price: 28900 }
-        ]
-      },
-      {
-        id: 'lat-5420', brand: 'dell', brandLabel: 'Dell',
-        name: 'Dell Latitude 5420 (11th Gen)',
-        img: './images/dell-latitude.jpg',
-        grade: 'Mint · Grade A+', rating: '4.8 ★ (142)', mrp: 78000,
-        cpu: 'Intel Core i5-1145G7', screen: '14" FHD Anti-Glare',
-        os: 'Windows 11 Pro (Licensed)', battery: '≥85% Health + Orig. Charger',
-        variants: [
-          { label: '8GB / 256GB SSD', price: 21500 },
-          { label: '16GB / 512GB SSD', price: 24500 }
-        ]
-      },
-      {
-        id: 'hp-840-g8', brand: 'hp', brandLabel: 'HP',
-        name: 'HP EliteBook 840 G8 (Metal)',
-        img: './images/dell-latitude.jpg',
-        grade: 'Superb · Aluminum', rating: '4.9 ★ (96)', mrp: 84000,
-        cpu: 'Intel Core i5-1135G7', screen: '14" FHD IPS · B&O Audio',
-        os: 'Windows 11 Pro (Licensed)', battery: '≥88% Health + Backlit KB',
-        variants: [
-          { label: '8GB / 256GB SSD', price: 23500 },
-          { label: '16GB / 512GB SSD', price: 26500 }
-        ]
-      },
-      {
-        id: 'mba-m1', brand: 'apple', brandLabel: 'Apple',
-        name: 'Apple MacBook Air M1 (2020)',
-        img: './images/macbook-air.jpg',
-        grade: 'Superb · 90%+ Batt', rating: '4.9 ★ (218)', mrp: 92900,
-        cpu: 'Apple M1 (8-Core)', screen: '13.3" Retina True Tone',
-        os: 'macOS Sequoia Ready', battery: '90%+ Health + Type-C',
-        variants: [
-          { label: '8GB / 256GB SSD', price: 44500 },
-          { label: '16GB / 512GB SSD', price: 54900 }
-        ]
-      },
-      {
-        id: 'lat-7490', brand: 'dell', brandLabel: 'Dell',
-        name: 'Dell Latitude 7490 (8th Gen)',
-        img: './images/dell-latitude.jpg',
-        grade: 'Best Value · Carbon', rating: '4.7 ★ (310)', mrp: 62000,
-        cpu: 'Intel Core i5-8350U', screen: '14" FHD Anti-Glare',
-        os: 'Windows 11 Pro (Licensed)', battery: '≥80% Health + 6-Mo Warranty',
-        variants: [
-          { label: '8GB / 256GB SSD', price: 16900 },
-          { label: '16GB / 512GB SSD', price: 19900 }
-        ]
-      },
-      {
-        id: 'x1-g9', brand: 'lenovo', brandLabel: 'Lenovo',
-        name: 'Lenovo ThinkPad X1 Carbon Gen 9',
-        img: './images/thinkpad.jpg',
-        grade: 'Ultralight · 1.1kg', rating: '5.0 ★ (64)', mrp: 135000,
-        cpu: 'Intel Core i7-1185G7', screen: '14" FHD+ 16:10 Anti-Glare',
-        os: 'Windows 11 Pro (Licensed)', battery: '≥88% Health + 65W Type-C',
-        variants: [
-          { label: '16GB / 512GB SSD', price: 35500 },
-          { label: '32GB / 1TB SSD', price: 42500 }
-        ]
-      }
-    ];
+    let LAPTOPS = [];
+    let isLoadingInventory = true;
 
     const selectedVariant = {};
     LAPTOPS.forEach(l => selectedVariant[l.id] = 0);
@@ -650,9 +579,21 @@
         list = [...list].sort((a, b) => b.variants[selectedVariant[b.id]].price - a.variants[selectedVariant[a.id]].price);
       }
 
+      const allBtn = document.getElementById('allBrandsBtn');
+      if (allBtn) allBtn.textContent = isLoadingInventory ? 'All Brands' : `All Brands (${LAPTOPS.length})`;
+
       const grid = document.getElementById('laptopGrid');
+      if (isLoadingInventory) {
+        grid.innerHTML = `<p style="color:var(--muted);font-weight:600;">Loading live stock…</p>`;
+        return;
+      }
+      if (list.length === 0) {
+        grid.innerHTML = `<p style="color:var(--muted);font-weight:600;">No laptops currently listed in this category. Request a model below!</p>`;
+        return;
+      }
+
       grid.innerHTML = list.map(l => {
-        const vIdx = selectedVariant[l.id];
+        const vIdx = selectedVariant[l.id] || 0;
         const v = l.variants[vIdx];
         const offPct = Math.round(((l.mrp - v.price) / l.mrp) * 100);
         const varHtml = l.variants.map((vr, i) =>
@@ -661,12 +602,14 @@
 
         const imgs = Array.isArray(l.images) && l.images.length ? l.images : [l.img];
         const photoBadge = imgs.length > 1 ? `<span style="position:absolute;bottom:8px;right:8px;background:rgba(15,23,42,0.78);color:#FFF;font-size:0.68rem;font-weight:700;padding:3px 8px;border-radius:999px;">📷 ${imgs.length} Photos</span>` : '';
+        const videoBadge = l.videoUrl ? `<span style="position:absolute;bottom:8px;left:8px;background:rgba(37,99,235,0.9);color:#FFF;font-size:0.68rem;font-weight:700;padding:3px 8px;border-radius:999px;">▶ 30s Video</span>` : '';
 
         return `
           <article class="laptop-card">
             <div class="prod-img-wrap" data-qv="${l.id}">
               <span class="badge-off">${offPct}% OFF</span>
               <span class="badge-grade">${l.grade}</span>
+              ${videoBadge}
               ${photoBadge}
               <img src="${imgs[0]}" alt="${l.name}" loading="lazy" />
             </div>
@@ -714,24 +657,64 @@
       });
     }
 
+    function getEmbedVideoHtml(url) {
+      if (!url) return '';
+      const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+      if (yt) {
+        return `<iframe src="https://www.youtube.com/embed/${yt[1]}" style="width:100%;height:100%;border:0;border-radius:10px;" allowfullscreen></iframe>`;
+      }
+      if (url.includes('drive.google.com')) {
+        const drv = url.match(/\/d\/([A-Za-z0-9_-]+)/);
+        const previewUrl = drv ? `https://drive.google.com/file/d/${drv[1]}/preview` : url;
+        return `<iframe src="${previewUrl}" style="width:100%;height:100%;border:0;border-radius:10px;" allow="autoplay" allowfullscreen></iframe>`;
+      }
+      return `<video src="${url}" controls playsinline style="width:100%;height:100%;border-radius:10px;background:#000;"></video>`;
+    }
+
     function openQuickView(id) {
       const item = LAPTOPS.find(x => x.id === id);
-      const vr = item.variants[selectedVariant[item.id]];
+      const vr = item.variants[selectedVariant[item.id] || 0];
       const imgs = Array.isArray(item.images) && item.images.length ? item.images : [item.img];
-      const qvImgEl = document.getElementById('qvImg');
-      qvImgEl.src = imgs[0];
-      qvImgEl.alt = item.name;
+      const mediaWrap = document.getElementById('qvMediaWrap');
+      const mediaTabs = document.getElementById('qvMediaTabs');
       const thumbsEl = document.getElementById('qvThumbs');
+
+      function showPhoto(idx) {
+        mediaWrap.innerHTML = `<img id="qvImg" src="${imgs[idx]}" alt="${item.name}" style="max-height:100%;object-fit:contain;" />`;
+        thumbsEl.style.display = imgs.length > 1 ? 'flex' : 'none';
+      }
+
+      showPhoto(0);
       thumbsEl.innerHTML = imgs.length > 1 ? imgs.map((u, idx) =>
         `<img src="${u}" data-idx="${idx}" alt="" style="width:64px;height:48px;object-fit:contain;background:#F8FAFC;border:2px solid ${idx === 0 ? 'var(--blue)' : 'var(--border)'};border-radius:8px;padding:3px;cursor:pointer;" />`
       ).join('') : '';
       thumbsEl.querySelectorAll('img').forEach(th => {
         th.addEventListener('click', () => {
-          qvImgEl.src = imgs[parseInt(th.dataset.idx, 10)];
+          showPhoto(parseInt(th.dataset.idx, 10));
           thumbsEl.querySelectorAll('img').forEach(t => t.style.borderColor = 'var(--border)');
           th.style.borderColor = 'var(--blue)';
         });
       });
+
+      if (item.videoUrl) {
+        mediaTabs.innerHTML = `
+          <button type="button" class="var-pill active" id="tabPhotos">📷 Photos (${imgs.length})</button>
+          <button type="button" class="var-pill" id="tabVideo">▶ Watch 30s Video</button>
+        `;
+        document.getElementById('tabPhotos').onclick = () => {
+          document.getElementById('tabPhotos').classList.add('active');
+          document.getElementById('tabVideo').classList.remove('active');
+          showPhoto(0);
+        };
+        document.getElementById('tabVideo').onclick = () => {
+          document.getElementById('tabVideo').classList.add('active');
+          document.getElementById('tabPhotos').classList.remove('active');
+          thumbsEl.style.display = 'none';
+          mediaWrap.innerHTML = getEmbedVideoHtml(item.videoUrl);
+        };
+      } else {
+        mediaTabs.innerHTML = '';
+      }
       document.getElementById('qvTitle').textContent = item.name;
       document.getElementById('qvSub').textContent = `${item.grade} · ${vr.label} · ${formatINR(vr.price)} (MRP ${formatINR(item.mrp)})`;
       document.getElementById('qvSpecs').innerHTML = `
@@ -853,16 +836,17 @@
 
     async function loadLiveInventory() {
       renderGrid();
-      if (!INVENTORY_API_URL) return;
+      if (!INVENTORY_API_URL) { isLoadingInventory = false; renderGrid(); return; }
       try {
         const res = await fetch(`${INVENTORY_API_URL}?mode=public&_t=${Date.now()}`, { cache: 'no-store' });
         const json = await res.json();
         if (json.ok && Array.isArray(json.items)) {
           LAPTOPS = json.items;
           LAPTOPS.forEach(l => { if (selectedVariant[l.id] === undefined) selectedVariant[l.id] = 0; });
-          renderGrid();
         }
       } catch (e) {}
+      isLoadingInventory = false;
+      renderGrid();
     }
 
     loadLiveInventory();
