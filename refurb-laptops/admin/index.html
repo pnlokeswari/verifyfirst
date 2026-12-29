@@ -89,8 +89,9 @@
         </div>
         <div class="grid-2" style="margin-top:14px;">
           <div class="fg">
-            <label for="aVideo">Upload 30-Sec Video (Optional · MP4/MOV/WebM, max 15 MB)</label>
+            <label for="aVideo">Upload 30-Sec Video (Max 15 MB · 720p HD)</label>
             <input type="file" id="aVideo" accept="video/*" style="padding:8px;" />
+            <span style="display:block;font-size:0.74rem;color:var(--muted);margin-top:4px;">Limit: <strong>15 MB max</strong> (720p or WhatsApp-compressed clip). For larger HD videos, upload to Google Drive/YouTube and paste the link →</span>
           </div>
           <div class="fg">
             <label for="aVideoUrl">Or Paste Video Link (YouTube / Google Drive)</label>
@@ -209,6 +210,20 @@
         const url = URL.createObjectURL(f);
         return `<img src="${url}" alt="" style="width:64px;height:48px;object-fit:cover;border-radius:8px;border:1px solid var(--border);" />`;
       }).join('') + (files.length ? `<span style="font-size:0.78rem;color:var(--muted);align-self:center;">${files.length} photo(s) ready</span>` : '');
+    });
+
+    document.getElementById('aVideo').addEventListener('change', (e) => {
+      const f = e.target.files && e.target.files[0];
+      const msg = document.getElementById('addMsg');
+      if (f && f.size > 15 * 1024 * 1024) {
+        const mb = (f.size / (1024 * 1024)).toFixed(1);
+        e.target.value = '';
+        msg.className = 'msg err';
+        msg.textContent = `Selected video is ${mb} MB (max 15 MB allowed). Please compress to 720p or paste a Google Drive / YouTube link instead.`;
+      } else {
+        msg.className = 'msg';
+        msg.textContent = '';
+      }
     });
 
     document.getElementById('addBtn').addEventListener('click', async () => {
