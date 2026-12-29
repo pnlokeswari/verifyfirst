@@ -281,16 +281,29 @@
     .prod-img-wrap {
       background: #F7F8F8;
       border-radius: 8px;
-      aspect-ratio: 16 / 10;
-      padding: 12px;
-      display: grid;
-      place-items: center;
+      height: 210px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       overflow: hidden;
       cursor: pointer;
     }
     .prod-img-wrap img {
-      width: 100%; height: 100%; object-fit: contain;
+      width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain;
+      border-radius: 4px;
     }
+    .card-thumbs {
+      display: flex; gap: 6px; overflow-x: auto; padding: 2px 0;
+      scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    }
+    .card-thumbs::-webkit-scrollbar { display: none; }
+    .card-thumb {
+      width: 44px; height: 34px; flex-shrink: 0; border-radius: 5px;
+      border: 1.5px solid var(--border); background: #F7F8F8; padding: 2px;
+      cursor: pointer; object-fit: cover;
+    }
+    .card-thumb.active { border-color: #E77600; box-shadow: 0 0 0 1px #E77600; }
 
     /* Badges sit cleanly BELOW the image (never overlapping photo!) */
     .badge-row {
@@ -418,10 +431,10 @@
       font-size: 1.2rem; cursor: pointer; display: grid; place-items: center; z-index: 2;
     }
     .modal-img {
-      background: #F7F8F8; border-radius: 8px; padding: 12px;
-      aspect-ratio: 16 / 9; margin-bottom: 12px; display: grid; place-items: center;
+      background: #F7F8F8; border-radius: 8px; padding: 10px;
+      height: 240px; margin-bottom: 12px; display: flex; align-items: center; justify-content: center; overflow: hidden;
     }
-    .modal-img img { max-height: 100%; object-fit: contain; }
+    .modal-img img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
 
     footer {
       background: var(--amz-dark); color: #CBD5E1; padding: 28px 0;
@@ -728,12 +741,16 @@
         const imgs = Array.isArray(l.images) && l.images.length ? l.images : [l.img];
         const photoBadge = imgs.length > 1 ? `<span class="badge-media">📷 ${imgs.length} Photos</span>` : '';
         const videoBadge = l.videoUrl ? `<span class="badge-video">▶ 30s Video</span>` : '';
+        const thumbsRow = imgs.length > 1
+          ? `<div class="card-thumbs">${imgs.map((src, idx) => `<img src="${src}" class="card-thumb ${idx === 0 ? 'active' : ''}" data-card-img="${l.id}" data-src="${src}" alt="" loading="lazy" />`).join('')}</div>`
+          : '';
 
         return `
           <article class="laptop-card">
             <div class="prod-img-wrap" data-qv="${l.id}">
-              <img src="${imgs[0]}" alt="${l.name}" loading="lazy" />
+              <img id="main-img-${l.id}" src="${imgs[0]}" alt="${l.name}" loading="lazy" />
             </div>
+            ${thumbsRow}
             <div class="badge-row">
               <span class="badge-off">-${offPct}%</span>
               <span class="badge-grade">${l.grade}</span>
@@ -785,6 +802,15 @@
 
       grid.querySelectorAll('[data-qv]').forEach(el => {
         el.addEventListener('click', () => openQuickView(el.dataset.qv));
+      });
+
+      grid.querySelectorAll('.card-thumb').forEach(th => {
+        th.addEventListener('click', () => {
+          const main = document.getElementById('main-img-' + th.dataset.cardImg);
+          if (main) main.src = th.dataset.src;
+          th.parentElement.querySelectorAll('.card-thumb').forEach(x => x.classList.remove('active'));
+          th.classList.add('active');
+        });
       });
     }
 
