@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0B1324" />
+  <title>Store Admin — ApexTech Refurb Inventory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0B1324; --blue: #2563EB; --emerald: #059669; --rose: #E11D48;
+      --bg: #F1F5F9; --surface: #FFFFFF; --ink: #0F172A; --muted: #475569; --border: #DCE4F0;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; }
+    h1, h2, h3 { font-family: 'Space Grotesk', system-ui, sans-serif; letter-spacing: -0.02em; }
+    header { background: var(--navy); color: #FFF; padding: 14px 20px; }
+    .head-in { max-width: 1060px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .head-in a { color: #93C5FD; text-decoration: none; font-weight: 700; font-size: 0.86rem; }
+    main { max-width: 1060px; margin: 24px auto 48px; padding: 0 16px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px; box-shadow: 0 10px 28px rgba(11,19,36,0.06); margin-bottom: 22px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .fg label { display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 4px; color: var(--muted); }
+    .fg input, .fg select { width: 100%; min-height: 44px; padding: 9px 12px; border: 1.5px solid #CBD5E1; border-radius: 10px; font-size: 16px; background: #F8FAFC; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 18px; border-radius: 10px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.88rem; cursor: pointer; border: none; }
+    .btn-primary { background: var(--blue); color: #FFF; }
+    .btn-emerald { background: var(--emerald); color: #FFF; }
+    .btn-rose { background: #FFF1F2; color: var(--rose); border: 1px solid #FECDD3; }
+    .btn-outline { background: #FFF; color: var(--ink); border: 1.5px solid var(--border); }
+    .msg { display: none; margin-top: 12px; padding: 11px 14px; border-radius: 10px; font-size: 0.86rem; font-weight: 600; }
+    .msg.ok { display: block; background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; }
+    .msg.err { display: block; background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
+    .inv-list { display: grid; gap: 12px; margin-top: 14px; }
+    .inv-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px; border: 1px solid var(--border); border-radius: 14px; background: #F8FAFC; }
+    .inv-left { display: flex; align-items: center; gap: 12px; min-width: 240px; flex: 1; }
+    .inv-thumb { width: 64px; height: 48px; object-fit: contain; background: #FFF; border-radius: 8px; border: 1px solid var(--border); padding: 4px; }
+    .tag-stock { font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+    .t-in { background: #ECFDF5; color: var(--emerald); }
+    .t-sold { background: #FFE4E6; color: var(--rose); }
+    .inv-acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    @media (min-width: 640px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="head-in">
+      <strong style="font-family:'Space Grotesk',sans-serif;">ApexTech Refurb · Store Admin</strong>
+      <a href="../">← View Live Storefront</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Login Card -->
+    <section class="card" id="loginCard">
+      <h1 style="font-size:1.4rem;margin-bottom:6px;">Admin Sign In</h1>
+      <p style="font-size:0.88rem;color:var(--muted);margin-bottom:16px;">Enter your Admin PIN to add new laptops with photos or mark sold items.</p>
+      <div class="grid-2" style="align-items:end;">
+        <div class="fg"><label for="pinInput">Admin PIN *</label><input type="password" id="pinInput" placeholder="Default: 2026" /></div>
+        <button type="button" class="btn btn-primary" id="loginBtn">Unlock Admin Panel →</button>
+      </div>
+      <div id="loginMsg" class="msg"></div>
+    </section>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDash" style="display:none;">
+      <section class="card">
+        <h2 style="font-size:1.3rem;margin-bottom:14px;">+ Add New Laptop to Store</h2>
+        <div class="grid-2">
+          <div class="fg"><label for="aBrand">Brand *</label><select id="aBrand"><option value="dell">Dell</option><option value="lenovo">Lenovo</option><option value="hp">HP</option><option value="apple">Apple</option></select></div>
+          <div class="fg"><label for="aName">Model Name *</label><input type="text" id="aName" placeholder="e.g., Dell Latitude 5430 (12th Gen)" /></div>
+          <div class="fg"><label for="aGrade">Condition Grade</label><input type="text" id="aGrade" value="Superb · Grade A+" /></div>
+          <div class="fg"><label for="aMrp">Original MRP (₹)</label><input type="number" id="aMrp" placeholder="85000" /></div>
+          <div class="fg"><label for="aVar1">Config 1 *</label><input type="text" id="aVar1" value="8GB / 256GB SSD" /></div>
+          <div class="fg"><label for="aPrice1">Selling Price 1 (₹) *</label><input type="number" id="aPrice1" placeholder="23500" /></div>
+          <div class="fg"><label for="aVar2">Config 2 (Optional)</label><input type="text" id="aVar2" value="16GB / 512GB SSD" /></div>
+          <div class="fg"><label for="aPrice2">Selling Price 2 (₹)</label><input type="number" id="aPrice2" placeholder="26900" /></div>
+          <div class="fg"><label for="aCpu">Processor</label><input type="text" id="aCpu" placeholder="Intel Core i5 12th Gen" /></div>
+          <div class="fg"><label for="aScreen">Display</label><input type="text" id="aScreen" value='14" FHD Anti-Glare' /></div>
+          <div class="fg"><label for="aOs">Operating System</label><input type="text" id="aOs" value="Windows 11 Pro (Licensed)" /></div>
+          <div class="fg"><label for="aBatt">Battery &amp; Warranty</label><input type="text" id="aBatt" value="≥85% Health + 6-Mo Warranty" /></div>
+        </div>
+        <div class="fg" style="margin-top:14px;">
+          <label for="aPhoto">Upload Laptop Photo (JPG / PNG / WebP, max 4 MB)</label>
+          <input type="file" id="aPhoto" accept="image/*" style="padding:8px;" />
+        </div>
+        <button type="button" class="btn btn-emerald" id="addBtn" style="margin-top:16px;width:100%;">Publish Laptop to Live Store →</button>
+        <div id="addMsg" class="msg"></div>
+      </section>
+
+      <section class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <h2 style="font-size:1.3rem;">Manage Current Inventory</h2>
+          <button type="button" class="btn btn-outline" id="refreshBtn">Refresh List ↻</button>
+        </div>
+        <div id="invMsg" class="msg"></div>
+        <div id="invList" class="inv-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    // Paste your deployed Google Apps Script Web App URL here:
+    const INVENTORY_API_URL = "";
+    let currentPin = "";
+
+    async function loadInventory() {
+      const list = document.getElementById('invList');
+      const msg = document.getElementById('invMsg');
+      msg.className = 'msg';
+      if (!INVENTORY_API_URL) {
+        list.innerHTML = `<p style="font-size:0.88rem;color:var(--muted);">Connect your <code>INVENTORY_API_URL</code> (from <code>refurb-laptops-apps-script.gs</code>) to manage live Google Sheet stock here.</p>`;
+        return;
+      }
+      list.innerHTML = '<p style="font-size:0.88rem;color:var(--muted);">Loading inventory…</p>';
+      const res = await fetch(`${INVENTORY_API_URL}?mode=admin&pin=${encodeURIComponent(currentPin)}&_t=${Date.now()}`, { cache: 'no-store' });
+      const json = await res.json();
+      if (!json.ok) throw new Error(json.error || 'Failed to load');
+
+      list.innerHTML = json.items.map(item => {
+        const isSold = item.status.toLowerCase() === 'sold';
+        const price = item.variants[0] ? '₹' + Number(item.variants[0].price).toLocaleString('en-IN') : '';
+        return `
+          <div class="inv-row">
+            <div class="inv-left">
+              <img src="${item.img.startsWith('./') ? '../' + item.img.slice(2) : item.img}" class="inv-thumb" alt="" />
+              <div>
+                <strong>${item.name}</strong>
+                <div style="font-size:0.8rem;color:var(--muted);">${price} · ${item.grade}</div>
+              </div>
+            </div>
+            <div class="inv-acts">
+              <span class="tag-stock ${isSold ? 't-sold' : 't-in'}">${item.status}</span>
+              <button type="button" class="btn btn-outline toggle-btn" data-row="${item.rowNumber}" data-next="${isSold ? 'In Stock' : 'Sold'}">${isSold ? 'Mark In Stock' : 'Mark Sold'}</button>
+              <button type="button" class="btn btn-rose del-btn" data-row="${item.rowNumber}">Remove</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      list.querySelectorAll('.toggle-btn').forEach(b => {
+        b.addEventListener('click', async () => {
+          b.disabled = true;
+          await postAdmin({ action: 'toggle_status', rowNumber: b.dataset.row, status: b.dataset.next });
+          await loadInventory();
+        });
+      });
+      list.querySelectorAll('.del-btn').forEach(b => {
+        b.addEventListener('click', async () => {
+          if (!confirm('Remove this laptop permanently?')) return;
+          b.disabled = true;
+          await postAdmin({ action: 'delete_laptop', rowNumber: b.dataset.row });
+          await loadInventory();
+        });
+      });
+    }
+
+    async function postAdmin(payload) {
+      const res = await fetch(INVENTORY_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ pin: currentPin, ...payload })
+      });
+      return res.json();
+    }
+
+    document.getElementById('loginBtn').addEventListener('click', async () => {
+      const pin = document.getElementById('pinInput').value.trim();
+      const msg = document.getElementById('loginMsg');
+      msg.className = 'msg';
+      if (!pin) { msg.className = 'msg err'; msg.textContent = 'Please enter Admin PIN.'; return; }
+      currentPin = pin;
+
+      if (!INVENTORY_API_URL) {
+        if (pin !== '2026') { msg.className = 'msg err'; msg.textContent = 'Preview Mode PIN is 2026.'; return; }
+        document.getElementById('loginCard').style.display = 'none';
+        document.getElementById('adminDash').style.display = 'block';
+        loadInventory();
+        return;
+      }
+
+      try {
+        await loadInventory();
+        document.getElementById('loginCard').style.display = 'none';
+        document.getElementById('adminDash').style.display = 'block';
+      } catch (err) {
+        msg.className = 'msg err';
+        msg.textContent = err.message;
+      }
+    });
+
+    document.getElementById('addBtn').addEventListener('click', async () => {
+      const msg = document.getElementById('addMsg');
+      msg.className = 'msg';
+      const name = document.getElementById('aName').value.trim();
+      const price1 = document.getElementById('aPrice1').value.trim();
+      if (!name || !price1) {
+        msg.className = 'msg err'; msg.textContent = 'Model Name and Selling Price 1 are required.'; return;
+      }
+      if (!INVENTORY_API_URL) {
+        msg.className = 'msg ok'; msg.textContent = `Preview Mode: "${name}" ready! Connect INVENTORY_API_URL to publish directly to your Google Sheet.`; return;
+      }
+
+      const btn = document.getElementById('addBtn');
+      btn.disabled = true; btn.textContent = 'Uploading & Publishing…';
+      try {
+        let imageBase64 = '', mimeType = '', fileName = '';
+        const f = document.getElementById('aPhoto').files[0];
+        if (f) {
+          if (f.size > 4 * 1024 * 1024) throw new Error('Photo must be under 4 MB.');
+          fileName = f.name; mimeType = f.type;
+          imageBase64 = await new Promise(r => {
+            const rd = new FileReader();
+            rd.onload = () => r(String(rd.result || '').split(',')[1] || '');
+            rd.readAsDataURL(f);
+          });
+        }
+        const json = await postAdmin({
+          action: 'add_laptop',
+          brand: document.getElementById('aBrand').value,
+          name, grade: document.getElementById('aGrade').value,
+          mrp: document.getElementById('aMrp').value,
+          variant1: document.getElementById('aVar1').value, price1,
+          variant2: document.getElementById('aVar2').value, price2: document.getElementById('aPrice2').value,
+          cpu: document.getElementById('aCpu').value, screen: document.getElementById('aScreen').value,
+          os: document.getElementById('aOs').value, battery: document.getElementById('aBatt').value,
+          imageBase64, mimeType, fileName
+        });
+        if (!json.ok) throw new Error(json.error);
+        msg.className = 'msg ok'; msg.textContent = json.message;
+        document.getElementById('aName').value = '';
+        document.getElementById('aPhoto').value = '';
+        await loadInventory();
+      } catch (err) {
+        msg.className = 'msg err'; msg.textContent = err.message;
+      } finally {
+        btn.disabled = false; btn.textContent = 'Publish Laptop to Live Store →';
+      }
+    });
+
+    document.getElementById('refreshBtn').addEventListener('click', loadInventory);
+  </script>
+</body>
+</html>
