@@ -15,6 +15,7 @@
       --bg: #F1F5F9; --surface: #FFFFFF; --ink: #0F172A; --muted: #475569; --border: #DCE4F0;
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { overflow-x: hidden; -webkit-text-size-adjust: 100%; }
     body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; }
     h1, h2, h3 { font-family: 'Space Grotesk', system-ui, sans-serif; letter-spacing: -0.02em; }
     header { background: var(--navy); color: #FFF; padding: 14px 20px; }
@@ -23,6 +24,7 @@
     main { max-width: 1060px; margin: 24px auto 48px; padding: 0 16px; }
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px; box-shadow: 0 10px 28px rgba(11,19,36,0.06); margin-bottom: 22px; }
     .grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .grid-2 > *, .fg { min-width: 0; }
     .fg label { display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 4px; color: var(--muted); }
     .fg input, .fg select { width: 100%; min-height: 44px; padding: 9px 12px; border: 1.5px solid #CBD5E1; border-radius: 10px; font-size: 16px; background: #F8FAFC; }
     .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 18px; border-radius: 10px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.88rem; cursor: pointer; border: none; }
