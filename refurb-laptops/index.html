@@ -386,7 +386,6 @@
 <body>
   <div class="vf-bar">
     <span>Client Preview (Refurbished Laptops Store) · Built by VerifyFirst Website Studio</span>
-    <a href="https://verifyfirst.co.in/status/">Track Build / Share Edits →</a>
   </div>
 
   <header>
@@ -543,7 +542,6 @@
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;">
           <button type="button" class="btn btn-primary" onclick="submitEnquiry()">Submit Enquiry →</button>
-          <button type="button" class="btn btn-outline" onclick="demoBooking()">Pay ₹1,000 Booking Token (Demo)</button>
         </div>
         <div id="msgBox" class="msg-box" role="status"></div>
       </div>
@@ -846,13 +844,6 @@
         box.style.display = 'block';
         box.textContent = err.message;
       }
-    }
-
-    function demoBooking() {
-      const box = document.getElementById('msgBox');
-      box.className = 'msg-box msg-ok';
-      box.style.display = 'block';
-      box.textContent = 'Demo preview: On your client\'s live site, this opens their Razorpay / UPI checkout to collect a laptop booking token.';
     }
 
     async function loadLiveInventory() {
