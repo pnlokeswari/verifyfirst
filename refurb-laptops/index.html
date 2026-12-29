@@ -42,6 +42,7 @@
     h1, h2, h3, h4 { font-family: var(--font-head); letter-spacing: -0.025em; line-height: 1.16; }
     img { display: block; max-width: 100%; }
     .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 18px; }
+    .hero-grid > *, .grid-3 > *, .form-grid > *, .trust-mini > *, .strip-in > *, .fg { min-width: 0; }
 
     /* VerifyFirst Preview Bar */
     .vf-bar {
@@ -126,8 +127,8 @@
     .hero h1 { color: #FFF; font-size: clamp(1.72rem, 5.2vw, 3.05rem); margin-bottom: 10px; }
     .hero h1 span { color: #38BDF8; }
     .hero p { color: #CBD5E1; max-width: 54ch; margin-bottom: 18px; font-size: 0.94rem; }
-    .hero-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .hero-btns .btn { padding: 10px 12px; font-size: 0.84rem; min-height: 44px; }
+    .hero-btns { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .hero-btns .btn { padding: 11px 16px; font-size: 0.88rem; min-height: 44px; width: 100%; text-align: center; }
 
     .hero-showcase {
       background: rgba(255, 255, 255, 0.06);
@@ -221,7 +222,7 @@
       border: 1px solid #EEF2F7;
       border-radius: 14px;
       aspect-ratio: 16 / 11;
-      padding: 12px;
+      padding: 40px 14px 36px;
       margin-bottom: 14px;
       overflow: hidden;
       cursor: pointer;
@@ -304,7 +305,8 @@
     /* Form */
     .form-box {
       background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
-      padding: 24px; max-width: 720px; box-shadow: var(--shadow-md);
+      padding: 18px 16px; max-width: 720px; width: 100%; box-shadow: var(--shadow-md);
+      position: relative;
     }
     .form-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
     .fg label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 5px; }
