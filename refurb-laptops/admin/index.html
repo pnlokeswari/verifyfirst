@@ -87,6 +87,16 @@
           <input type="file" id="aPhoto" accept="image/*" multiple style="padding:8px;" />
           <div id="photoPreview" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;"></div>
         </div>
+        <div class="grid-2" style="margin-top:14px;">
+          <div class="fg">
+            <label for="aVideo">Upload 30-Sec Video (Optional · MP4/MOV/WebM, max 15 MB)</label>
+            <input type="file" id="aVideo" accept="video/*" style="padding:8px;" />
+          </div>
+          <div class="fg">
+            <label for="aVideoUrl">Or Paste Video Link (YouTube / Google Drive)</label>
+            <input type="url" id="aVideoUrl" placeholder="https://youtube.com/... or Drive link" />
+          </div>
+        </div>
         <button type="button" class="btn btn-emerald" id="addBtn" style="margin-top:16px;width:100%;">Publish Laptop to Live Store →</button>
         <div id="addMsg" class="msg"></div>
       </section>
@@ -227,6 +237,21 @@
           });
           images.push({ fileName: f.name, mimeType: f.type || 'image/jpeg', base64 });
         }
+
+        let videoBase64 = '', videoMimeType = '', videoFileName = '';
+        const vf = document.getElementById('aVideo').files[0];
+        if (vf) {
+          if (vf.size > 15 * 1024 * 1024) throw new Error('Video file must be under 15 MB (or paste a YouTube/Drive link).');
+          videoFileName = vf.name;
+          videoMimeType = vf.type || 'video/mp4';
+          btn.textContent = 'Uploading Video & Photos…';
+          videoBase64 = await new Promise(r => {
+            const rd = new FileReader();
+            rd.onload = () => r(String(rd.result || '').split(',')[1] || '');
+            rd.readAsDataURL(vf);
+          });
+        }
+
         const json = await postAdmin({
           action: 'add_laptop',
           brand: document.getElementById('aBrand').value,
@@ -236,12 +261,16 @@
           variant2: document.getElementById('aVar2').value, price2: document.getElementById('aPrice2').value,
           cpu: document.getElementById('aCpu').value, screen: document.getElementById('aScreen').value,
           os: document.getElementById('aOs').value, battery: document.getElementById('aBatt').value,
-          images
+          images,
+          videoBase64, videoMimeType, videoFileName,
+          videoUrl: document.getElementById('aVideoUrl').value.trim()
         });
         if (!json.ok) throw new Error(json.error);
         msg.className = 'msg ok'; msg.textContent = json.message;
         document.getElementById('aName').value = '';
         document.getElementById('aPhoto').value = '';
+        document.getElementById('aVideo').value = '';
+        document.getElementById('aVideoUrl').value = '';
         document.getElementById('photoPreview').innerHTML = '';
         await loadInventory();
       } catch (err) {
