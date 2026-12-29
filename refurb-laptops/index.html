@@ -114,84 +114,92 @@
         radial-gradient(ellipse 65% 55% at 86% 18%, rgba(14, 165, 233, 0.24), transparent 60%),
         linear-gradient(155deg, #070E1C 0%, #13203B 100%);
       color: #FFF;
-      padding: 42px 0 48px;
+      padding: 26px 0 32px;
     }
-    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: center; }
     .pill {
       display: inline-flex; align-items: center; gap: 7px;
       background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(52, 211, 153, 0.4);
-      color: #6EE7B7; padding: 5px 13px; border-radius: 999px;
-      font-size: 0.76rem; font-weight: 700; margin-bottom: 14px;
+      color: #6EE7B7; padding: 4px 12px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 700; margin-bottom: 12px;
     }
-    .hero h1 { color: #FFF; font-size: clamp(2rem, 5.5vw, 3.1rem); margin-bottom: 14px; }
+    .hero h1 { color: #FFF; font-size: clamp(1.72rem, 5.2vw, 3.05rem); margin-bottom: 10px; }
     .hero h1 span { color: #38BDF8; }
-    .hero p { color: #CBD5E1; max-width: 54ch; margin-bottom: 22px; font-size: 1rem; }
-    .hero-btns { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .hero p { color: #CBD5E1; max-width: 54ch; margin-bottom: 18px; font-size: 0.94rem; }
+    .hero-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .hero-btns .btn { padding: 10px 12px; font-size: 0.84rem; min-height: 44px; }
 
     .hero-showcase {
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 20px;
-      padding: 18px;
+      border-radius: 16px;
+      padding: 12px;
     }
     .hero-img-box {
+      display: none;
       background: #F8FAFC;
       border-radius: 14px;
       padding: 14px;
       margin-bottom: 14px;
-      display: grid;
       place-items: center;
       aspect-ratio: 16 / 10;
       overflow: hidden;
     }
     .hero-img-box img { width: 100%; height: 100%; object-fit: contain; }
-    .trust-mini { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .trust-mini { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     .trust-tile {
       background: rgba(255, 255, 255, 0.07);
-      border-radius: 11px; padding: 10px 12px;
+      border-radius: 10px; padding: 9px 11px;
     }
-    .trust-tile strong { display: block; font-family: var(--font-head); font-size: 1.05rem; color: #7DD3FC; }
-    .trust-tile span { font-size: 0.74rem; color: #CBD5E1; }
+    .trust-tile strong { display: block; font-family: var(--font-head); font-size: 0.96rem; color: #7DD3FC; }
+    .trust-tile span { font-size: 0.7rem; color: #CBD5E1; }
 
     /* Trust Strip */
     .trust-strip {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 14px 0;
+      padding: 12px 0;
     }
     .strip-in {
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 24px;
-      font-size: 0.82rem; font-weight: 700; color: var(--ink);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px;
+      font-size: 0.74rem; font-weight: 700; color: var(--ink);
     }
-    .strip-in span { display: inline-flex; align-items: center; gap: 6px; }
+    .strip-in span { display: inline-flex; align-items: center; gap: 5px; }
     .strip-in i { color: var(--emerald); font-style: normal; }
 
     /* Sections */
-    section.sec { padding: 52px 0; }
+    section.sec { padding: 38px 0; }
     section.sec-w { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .sec-h { margin-bottom: 24px; }
+    .sec-h { margin-bottom: 18px; }
     .eyebrow {
-      color: var(--blue); font-size: 0.76rem; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.1em; display: inline-block; margin-bottom: 8px;
+      color: var(--blue); font-size: 0.74rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.1em; display: inline-block; margin-bottom: 6px;
     }
-    .sec-h h2 { font-size: clamp(1.5rem, 4vw, 2.2rem); }
-    .sec-h p { color: var(--muted); margin-top: 6px; max-width: 58ch; font-size: 0.96rem; }
+    .sec-h h2 { font-size: clamp(1.38rem, 4vw, 2.2rem); }
+    .sec-h p { color: var(--muted); margin-top: 5px; max-width: 58ch; font-size: 0.9rem; }
 
-    /* Filter & Sort Bar (Edify / Cashify style) */
+    /* Filter & Sort Bar (Swipeable on Mobile) */
     .toolbar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-      margin-bottom: 24px;
+      display: flex; flex-direction: column; align-items: stretch; gap: 10px;
+      margin-bottom: 18px;
     }
-    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filters {
+      display: flex; flex-wrap: nowrap; gap: 8px;
+      overflow-x: auto; padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    }
+    .filters::-webkit-scrollbar { display: none; }
     .f-btn {
-      padding: 8px 15px; border-radius: 999px; border: 1.5px solid var(--border);
-      background: var(--surface); color: var(--muted); font-weight: 700; font-size: 0.84rem;
+      flex-shrink: 0; white-space: nowrap;
+      padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--border);
+      background: var(--surface); color: var(--muted); font-weight: 700; font-size: 0.82rem;
       cursor: pointer; transition: 0.15s;
     }
     .f-btn.active { background: var(--navy); color: #FFF; border-color: var(--navy); }
     .sort-sel {
       min-height: 40px; padding: 7px 12px; border-radius: 10px; border: 1.5px solid var(--border);
       background: var(--surface); color: var(--ink); font-weight: 600; font-size: 0.86rem;
+      align-self: flex-start;
     }
 
     /* Product Cards (Cashify & Edify inspired) */
@@ -255,6 +263,13 @@
     }
     .var-pill.active { border-color: var(--blue); background: #EFF6FF; color: var(--blue); }
 
+    .spec-chips {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; flex: 1; align-content: flex-start;
+    }
+    .s-chip {
+      font-size: 0.74rem; font-weight: 600; color: var(--muted);
+      background: #F1F5F9; padding: 4px 9px; border-radius: 7px;
+    }
     .spec-list { list-style: none; display: grid; gap: 5px; margin-bottom: 14px; flex: 1; font-size: 0.84rem; color: var(--muted); }
     .spec-list li { display: flex; justify-content: space-between; border-bottom: 1px dashed #E2E8F0; padding-bottom: 4px; }
     .spec-list strong { color: var(--ink); font-weight: 600; text-align: right; }
@@ -348,6 +363,10 @@
 
     @media (min-width: 640px) {
       .hero-btns { display: flex; flex-wrap: wrap; }
+      .hero-btns .btn { padding: 11px 20px; font-size: 0.92rem; min-height: 46px; }
+      .hero-img-box { display: grid; }
+      .strip-in { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 24px; font-size: 0.82rem; }
+      .toolbar { flex-direction: row; align-items: center; justify-content: space-between; }
       .form-grid.two { grid-template-columns: repeat(2, 1fr); }
       .form-box { padding: 30px; }
     }
@@ -619,11 +638,11 @@
             </div>
             <h3 data-qv="${l.id}">${l.name}</h3>
             <div class="var-row">${varHtml}</div>
-            <ul class="spec-list">
-              <li><span>Processor</span><strong>${l.cpu}</strong></li>
-              <li><span>Display</span><strong>${l.screen}</strong></li>
-              <li><span>Battery &amp; OS</span><strong>${l.battery}</strong></li>
-            </ul>
+            <div class="spec-chips">
+              <span class="s-chip">${l.cpu}</span>
+              <span class="s-chip">${l.screen}</span>
+              <span class="s-chip">${l.battery}</span>
+            </div>
             <div class="price-bar">
               <div><span class="price-now">${formatINR(v.price)}</span><span class="price-mrp">${formatINR(l.mrp)}</span></div>
               <span class="gst-note">GST Bill ✓</span>
@@ -843,6 +862,8 @@
         if (json.ok && Array.isArray(json.items)) {
           LAPTOPS = json.items;
           LAPTOPS.forEach(l => { if (selectedVariant[l.id] === undefined) selectedVariant[l.id] = 0; });
+          const heroImg = document.querySelector('.hero-img-box img');
+          if (heroImg && LAPTOPS[0] && LAPTOPS[0].img) heroImg.src = LAPTOPS[0].img;
         }
       } catch (e) {}
       isLoadingInventory = false;
